@@ -1,35 +1,35 @@
 :root {
-  /* Surfaces: Crisp, Airy, White & Clean */
-  --color-bg-light: #FFFFFF; /* Pure Clean White */
-  --color-bg-subtle: #F8FAFC; /* Crisp Technical Porcelain */
-  --color-bg-dark: #031433; /* Deep Structural Cobalt Navy (for grounded footer / dark hero) */
+  /* Surfaces: Crisp Cashfree-Grade White, Neutral Stone & Carbon Black */
+  --color-bg-light: #FFFFFF;
+  --color-bg-subtle: #F7F7F8;
+  --color-bg-dark: #0D0F12;
   
-  --color-surface-light: #FFFFFF; /* Pure White Card Face */
-  --color-surface-muted: #F1F5F9; /* Subtle Card Wells */
-  --color-surface-dark: #071E4A; /* Dark Accent Substrate */
+  --color-surface-light: #FFFFFF;
+  --color-surface-muted: #EFEFF2;
+  --color-surface-dark: #16191D;
   
-  /* Typographic Ink: Razor-Sharp Contrast */
-  --color-text-dark: #031D4D; /* Deep Cobalt Navy (authoritative, high contrast, on-brand) */
-  --color-text-light: #F8FAFC; /* Crisp White on dark surfaces */
+  /* Typographic Ink: Neutral High-Contrast Charcoal */
+  --color-text-dark: #111317;
+  --color-text-light: #FAFAFA;
   
-  --color-text-muted-dark: #475569; /* Balanced Slate for secondary copy on light */
-  --color-text-muted-light: rgba(248, 250, 252, 0.72); /* Muted White for dark surfaces */
+  --color-text-muted-dark: #52525B;
+  --color-text-muted-light: rgba(250, 250, 250, 0.72);
   
-  /* Brand Action Accents (Derived directly from Logo) */
-  --color-primary: #0066FA; /* Electric Cobalt — Primary CTA & Interactive Energy */
-  --color-primary-hover: #1A75FF; /* Luminous Lift */
-  --color-primary-active: #0052CC; /* Deep Press */
+  /* Brand Action Accents */
+  --color-primary: #0066FA;
+  --color-primary-hover: #1A75FF;
+  --color-primary-active: #0052CC;
   
-  --color-secondary: #032C77; /* Deep Brand Anchor */
-  --color-accent: #0066FA; /* Backward-compatible alias for primary */
+  --color-secondary: #111317;
+  --color-accent: #0066FA;
   --color-accent-hover: #1A75FF;
   
-  /* Technical CAD Blueprint Grid Tokens */
-  --color-grid: rgba(3, 44, 119, 0.045); /* Blueprint hairlines on white */
-  --color-grid-dark: rgba(255, 255, 255, 0.05); /* Hairlines on dark */
-  --color-grid-hairline: #E2E6EC; /* Exposed 1px Swiss Structural Grid Line */
-  --color-border: rgba(3, 44, 119, 0.09); /* Precision borders on white */
-  --color-highlight: #FEDF0C; /* Exact Qualitair Industrial Signal Yellow */
+  /* Technical Grid Tokens */
+  --color-grid: rgba(17, 19, 23, 0.04);
+  --color-grid-dark: rgba(255, 255, 255, 0.045);
+  --color-grid-hairline: #E5E7EB;
+  --color-border: rgba(17, 19, 23, 0.09);
+  --color-highlight: #FEDF0C;
   
   --color-error: #EF4444; 
   --color-success: #10B981;
@@ -53,16 +53,16 @@
   --border-radius-lg: 16px;
   --border-radius-full: 6px;
   
-  /* High-End Motion & Architectural Curves (Qualitair-Grade Physics) */
+  /* Motion & Architectural Curves */
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-architectural: cubic-bezier(0.38, 0.005, 0.215, 1); /* Sharp snap with long gliding tail */
-  --ease-out-smooth: cubic-bezier(0.215, 0.61, 0.355, 1);    /* Silky deceleration for hovers & curtains */
+  --ease-architectural: cubic-bezier(0.38, 0.005, 0.215, 1);
+  --ease-out-smooth: cubic-bezier(0.215, 0.61, 0.355, 1);
 
   /* Golden Gate Control-Layer Optical Separation */
   --gg-rim-light:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 0 rgba(3, 44, 119, 0.08),
-    0 8px 24px -6px rgba(3, 44, 119, 0.14);
+    inset 0 -1px 0 0 rgba(17, 19, 23, 0.08),
+    0 8px 24px -6px rgba(17, 19, 23, 0.14);
 }
 
 /* ── Qualitair-Inspired Architectural Utilities ── */

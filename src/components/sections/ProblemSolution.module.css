@@ -179,8 +179,8 @@
 }
 
 .benchmarkItem {
-  background: rgba(3, 44, 119, 0.025);
-  border: 1px solid rgba(3, 44, 119, 0.08);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-grid-hairline);
   border-radius: 6px;
   padding: 8px 12px;
   position: relative;
@@ -210,23 +210,22 @@
 }
 
 .stackCard:hover .benchmarkItem:not(:hover) {
-  border-color: rgba(0, 71, 187, 0.2);
-  background: rgba(0, 71, 187, 0.04);
+  border-color: rgba(17, 19, 23, 0.14);
+  background: var(--color-bg-subtle);
 }
 
 .bmLabel {
   font-family: var(--font-base);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--color-text-muted-dark);
   margin-bottom: 2px;
   transition: color 0.3s ease;
 }
 
 .benchmarkItem:hover .bmLabel {
-  color: #031433;
+  color: var(--color-text-dark);
 }
 
 .bmValue {
@@ -234,29 +233,29 @@
   font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
-  color: #0047BB;
+  color: var(--color-text-dark);
   letter-spacing: -0.2px;
   transition: color 0.3s ease;
 }
 
 .benchmarkItem:hover .bmValue {
-  color: #031433;
+  color: var(--color-text-dark);
 }
 
-/* ── Right Column: CAD Skeleton Stage ── */
+/* ── Right Column: Clean Visual Stage ── */
 .skeletonStage {
   width: 100%;
   height: clamp(190px, 20vw, 260px);
-  background-color: rgba(3, 44, 119, 0.02);
-  border: 1px solid rgba(3, 44, 119, 0.1);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-grid-hairline);
   border-radius: 10px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  color: #0047BB; /* Electric Cobalt Blue */
-  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--color-primary);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .stackCard:hover .skeletonStage {
@@ -364,8 +363,32 @@
   transition: stroke 0.3s ease;
 }
 
+.svgContainer svg [stroke-dasharray]:not([stroke-dasharray="450"]) {
+  animation: skeletonFlow 4.3s linear infinite;
+}
+
+/* Alive vector motion: moving force arrows, water droplets, laser reticles */
+.svgContainer svg [stroke-width="2.4"],
+.svgContainer svg [stroke-width="2.2"] {
+  animation: skeletonKineticStroke 3.1s ease-in-out infinite;
+}
+
+@keyframes skeletonFlow {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes skeletonKineticStroke {
+  0%, 100% { transform: translateY(-2px); opacity: 0.78; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
 .stackCard:hover .svgContainer svg {
-  filter: drop-shadow(0 0 6px rgba(0, 71, 187, 0.4));
+  filter: drop-shadow(0 8px 18px rgba(0, 102, 250, 0.18));
+}
+
+.benchmarkItem:active {
+  transform: scale(0.975);
 }
 
 /* ── Viewport Height Adaptability (Laptops / Small Screens) ── */

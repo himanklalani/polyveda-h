@@ -17,14 +17,14 @@ interface ProblemCard {
 const CARDS: ProblemCard[] = [
   {
     index: '01',
-    category: 'CRUSH RESISTANCE',
-    title: 'Unmatched Compression & Structural Load',
-    description: 'Engineered with twin-wall fluted vertical trusses that distribute dynamic downward kinetic force. Stack up to 5 tiers high without sidewall bulge, perimeter deformation, or joint fatigue.',
-    cadCode: '4.8 kN PEAK LOAD',
+    category: 'Stacking Strength',
+    title: 'Stack up to 5 tiers without crushing',
+    description: 'Twin-wall PP flutes distribute heavy warehouse loads evenly so containers keep their shape without bulging or collapsing.',
+    cadCode: '4.8 kN Peak Load',
     benchmarks: [
       { label: 'Load Capacity', value: '500+ kg / Unit' },
-      { label: 'Stacking Height', value: '5-Tier High Cube' },
-      { label: 'Sidewall Bulge', value: '0.0 mm Deflection' },
+      { label: 'Stacking Height', value: '5 Tiers High' },
+      { label: 'Wall Flex', value: 'Zero Bulging' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -72,14 +72,14 @@ const CARDS: ProblemCard[] = [
   },
   {
     index: '02',
-    category: 'BARRIER INTEGRITY',
-    title: '100% Moisture, Oil & Chemical Barrier',
-    description: 'High-density Polypropylene exhibits zero hygroscopic absorption. Sonic-sealed flutes eliminate capillary wicking, protecting sensitive cargo in humid monsoon storage, ocean freight, and cold-chain condensation.',
-    cadCode: '100% WATERPROOF',
+    category: 'Weather & Moisture',
+    title: '100% waterproof, oil-proof, and washable',
+    description: 'Sealed polypropylene blocks rain, dock humidity, oils, and solvents while standing up to cold storage or hot factory washdowns.',
+    cadCode: '100% Waterproof',
     benchmarks: [
-      { label: 'Water Absorption', value: '0.00% (Non-Porous)' },
-      { label: 'Thermal Window', value: '-40°C to +80°C' },
-      { label: 'Chemical Shield', value: 'Oils, Alkalis, Solvents' },
+      { label: 'Water Absorption', value: '0% Waterproof' },
+      { label: 'Temperature Range', value: '-40°C to +80°C' },
+      { label: 'Surface Care', value: 'Washable & Reusable' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -122,14 +122,14 @@ const CARDS: ProblemCard[] = [
   },
   {
     index: '03',
-    category: 'CIRCULAR LOGISTICS',
-    title: 'Closed-Loop Orbit & 75% Flat Backhaul',
-    description: 'A single Polyveda container delivers 50+ logistics turns, collapsing flat in seconds for reverse freight. Replaces thousands of single-use corrugated cardboard boxes and slashes recurring operational spend.',
-    cadCode: '50+ RETURN CYCLES',
+    category: 'Return Logistics',
+    title: 'Reuse 50+ times and fold flat in seconds',
+    description: 'Boxes fold flat after delivery to cut empty return freight by 75%, replacing dozens of single-use cardboard cartons.',
+    cadCode: '50+ Trips',
     benchmarks: [
-      { label: 'Lifecycle Turns', value: '50 to 80+ Cycles' },
-      { label: 'Backhaul Volume', value: '75% Space Reduction' },
-      { label: 'Cost Per Trip (CPT)', value: 'Plummets by 70%' },
+      { label: 'Service Life', value: '50 to 80+ Trips' },
+      { label: 'Return Space', value: '75% Less Volume' },
+      { label: 'Cost Per Trip', value: 'Up to 84% Lower' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -168,14 +168,14 @@ const CARDS: ProblemCard[] = [
   },
   {
     index: '04',
-    category: 'PRECISION CNC',
-    title: 'Custom Component Nesting & Zero Shift',
-    description: 'Sub-millimeter CNC routing creates tailored dunnage cavities lined with high-density cross-linked EVA and EPE foam. Secures precision automotive sub-assemblies, avionics, and sensitive components into zero-movement transit.',
-    cadCode: '±0.5MM CNC TOLERANCE',
+    category: 'Part Protection',
+    title: 'Custom dividers & foam prevent damage',
+    description: 'Precision-cut cavities lined with high-density EVA or EPE foam hold automotive and precision parts steady without scratches.',
+    cadCode: 'Custom Fit',
     benchmarks: [
-      { label: 'CNC Tolerance', value: '±0.5 mm Accuracy' },
-      { label: 'Dunnage Material', value: 'EVA / EPE / XLPE Foam' },
-      { label: 'Vibration Dampening', value: 'Zero Component Shift' },
+      { label: 'Cut Accuracy', value: '±0.5 mm Fit' },
+      { label: 'Lining Options', value: 'EVA / EPE Foam' },
+      { label: 'Part Safety', value: 'Zero Scratches' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -215,14 +215,14 @@ const CARDS: ProblemCard[] = [
   },
   {
     index: '05',
-    category: 'CLEANROOM COMPLIANCE',
-    title: 'Zero Particulate & Anti-Static Dissipation',
-    description: 'Unlike cellulose cardboard that continuously sheds dust and paper fibers, our sealed-edge corrugated polypropylene produces zero particulate contamination. Available in carbon-loaded ESD formulations.',
-    cadCode: 'CLASS 7 CLEANROOM',
+    category: 'Cleanroom & ESD',
+    title: 'Dust-free and static-safe for sensitive goods',
+    description: 'Sealed polypropylene sheds zero paper fibers and is available in conductive ESD grades for PCBs and medical components.',
+    cadCode: 'Cleanroom Safe',
     benchmarks: [
-      { label: 'Fiber Shedding', value: 'Zero (No Cellulose)' },
-      { label: 'Surface Resistivity', value: '10⁶ to 10⁹ Ω/sq' },
-      { label: 'Clean Environment', value: 'Class 7 Ready' },
+      { label: 'Dust Shedding', value: 'Zero Fibers' },
+      { label: 'ESD Shielding', value: '10⁶ to 10⁹ Ω/sq' },
+      { label: 'Environment', value: 'Class 7 Cleanroom' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -265,8 +265,6 @@ export function ProblemSolution() {
 
   return (
     <section className={styles.section} ref={sectionRef}>
-      <div className={styles.blueprintGrid} />
-      
       <div className={styles.container}>
         {/* Section Header */}
         <motion.div 
@@ -276,11 +274,9 @@ export function ProblemSolution() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className={styles.eyebrow}>The Polyveda Edge</span>
-          <h2>Engineered for extreme demands</h2>
+          <h2>Why teams switch from cardboard</h2>
           <p>
-            Traditional single-use cardboard absorbs moisture, sheds particulate dust, and collapses under heavy hydraulic loads. 
-            Wood requires ISPM-15 heat treatments and splinters. Explore our 5-pillar technical architecture built for zero failure.
+            Single-use cardboard crushes under load, absorbs moisture, and creates daily waste. Polyveda PP containers hold up reliably across 50+ trips.
           </p>
         </motion.div>
         
@@ -303,7 +299,6 @@ export function ProblemSolution() {
                 {/* Header Tab */}
                 <div className={styles.cardHeader}>
                   <div className={styles.headerLeft}>
-                    <span className={styles.cardIndexBadge}>{card.index}</span>
                     <span className={styles.cardCategory}>{card.category}</span>
                   </div>
                 </div>
@@ -325,13 +320,8 @@ export function ProblemSolution() {
                     </div>
                   </div>
 
-                  {/* Right Column: CAD Wireframe Skeleton Stage */}
+                  {/* Right Column: Visual Diagram */}
                   <div className={styles.skeletonStage}>
-                    <div className={styles.stageGrid} />
-                    <div className={styles.stageCornerTL} />
-                    <div className={styles.stageCornerBR} />
-                    <div className={styles.stageBadge}>{card.cadCode}</div>
-                    
                     <div className={styles.svgContainer}>
                       {card.illustration}
                     </div>

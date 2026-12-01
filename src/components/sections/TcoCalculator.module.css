@@ -92,12 +92,68 @@
 
 /* Inner Core (R_inner = 16 - 8 = 8px) */
 .calculatorCard {
+  position: relative;
+  overflow: visible;
   background-color: var(--color-surface-light);
   border-radius: 8px;
   padding: var(--spacing-5);
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.calculatorCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 102, 250, 0.045) 0%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.calculatorCard:hover::after {
+  opacity: 1;
+}
+
+.dropdownGroup {
+  position: relative;
+  z-index: 40;
+}
+
+.orbitDashFlow {
+  animation: calcOrbitDash 4.3s linear infinite;
+}
+
+@keyframes calcOrbitDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 382; }
+}
+
+.boxFloat {
+  animation: calcBoxFloat 6.7s ease-in-out infinite;
+}
+
+@keyframes calcBoxFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.chartSonarRing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: envChartSonar 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes envChartSonar {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
 }
 
 /* Widget Header */
@@ -127,7 +183,7 @@
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #031433;
+  color: var(--color-text-dark);
   background-color: #FEDF0C;
   padding: 4px 10px;
   border-radius: 4px;
@@ -198,9 +254,13 @@
   color: var(--color-primary);
 }
 
+.qtyBtn:active {
+  transform: scale(0.975);
+}
+
 .qtyBtnActive {
-  background-color: #031433;
-  border-color: #031433;
+  background-color: var(--color-bg-dark);
+  border-color: var(--color-bg-dark);
   color: #FFFFFF;
 }
 
@@ -277,6 +337,7 @@
   position: relative;
   width: 100%;
   display: flex;
+  z-index: 50;
 }
 
 .selectInput {
@@ -330,21 +391,23 @@
   top: calc(100% + 8px);
   left: 0;
   width: 100%;
-  background-color: var(--color-surface-light);
-  border: 1px solid rgba(6, 30, 41, 0.08);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(17, 19, 23, 0.12);
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(6, 30, 41, 0.12);
+  box-shadow: 0 16px 36px rgba(17, 19, 23, 0.16);
   padding: 6px;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(-8px);
   transition: all 0.2s var(--ease-spring);
-  z-index: 50;
+  z-index: 60;
 }
 
 .dropdownOpen {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
@@ -492,16 +555,16 @@
 }
 
 .polyvedaResult {
-  background: #031433;
-  border: 1px solid rgba(0, 102, 250, 0.25);
+  background: var(--color-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .polyvedaResult .resultLabel {
-  color: rgba(248, 250, 252, 0.78);
+  color: rgba(250, 250, 250, 0.78);
 }
 
 .polyvedaResult .resultPrice {
-  color: #38BDF8;
+  color: #FFFFFF;
 }
 
 .polyvedaResult .perTripUnit {
@@ -518,7 +581,7 @@
   align-items: center;
   width: fit-content;
   background-color: #FEDF0C;
-  color: #031433;
+  color: var(--color-text-dark);
   font-family: var(--font-heading);
   font-size: 11.5px;
   font-weight: 700;

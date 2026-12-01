@@ -49,24 +49,10 @@ export function ScrollZoomReveal() {
 
   return (
     <section ref={ref} className={styles.section}>
-      <div className={styles.gridBackground} />
-
       <div className={styles.stickyContainer}>
         {/* Left Text */}
         <motion.div className={styles.sideTextContainer} style={{ opacity: textOpacity, textAlign: 'right' }}>
-          <div className={styles.technicalFrame}>POLYVEDA</div>
-
-          <div className={styles.rotatingBadge}>
-            <svg viewBox="0 0 100 100" className={styles.badgeSvg} aria-hidden="true">
-              <path id="circlePath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none" />
-              <text>
-                <textPath href="#circlePath" startOffset="0%" className={styles.badgeText}>
-                  POLYVEDA ◆ PACKAGING ◆ ENGINEERED ◆
-                </textPath>
-              </text>
-            </svg>
-            <div className={styles.badgeCenter} />
-          </div>
+          <div className={styles.technicalFrame}>Polyveda</div>
         </motion.div>
 
         {/* Spacer maintaining centered flex alignment behind fixed clip-path stage */}
@@ -99,24 +85,7 @@ export function ScrollZoomReveal() {
 
         {/* Right Text */}
         <motion.div className={styles.sideTextContainer} style={{ opacity: textOpacity, textAlign: 'left' }}>
-          <div className={styles.technicalFrame}>Capabilities</div>
-
-          <div className={styles.dataPoints}>
-            <div className={styles.dataPoint}>
-              <span className={styles.dataLabel}>PROCESS</span>
-              <span className={styles.dataValue}>CNC &amp; Ultrasonic</span>
-            </div>
-            <div className={styles.dataPoint}>
-              <span className={styles.dataLabel}>OUTPUT</span>
-              <span className={styles.dataValue}>50+ Cycle RTP</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div className={styles.scrollIndicator} style={{ opacity: textOpacity }}>
-          <span className={styles.scrollText}>Keep on scrolling</span>
-          <div className={styles.scrollLine} />
+          <div className={styles.technicalFrame}>Built to reuse.</div>
         </motion.div>
       </div>
 

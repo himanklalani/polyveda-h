@@ -6,6 +6,7 @@ import { motion, useInView, Variants } from 'framer-motion';
 import { StatCounter } from '@/components/ui/StatCounter';
 import { FeatureFlipper } from '@/components/ui/FeatureFlipper';
 import { Recycle, Factory } from 'lucide-react';
+import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './About.module.css';
 
 const fadeUp: Variants = {
@@ -62,6 +63,7 @@ export default function AboutPage() {
 
       {/* ── Hero ── */}
       <section className={styles.hero} ref={heroRef}>
+        <div className={styles.heroAmbient} />
         <div className={styles.container}>
           <motion.span
             className={styles.eyebrow}
@@ -131,7 +133,13 @@ export default function AboutPage() {
                 { label: 'Cleanroom compatibility', body: 'Open paper flutes shed cellulose particles that contaminate semiconductor and pharmaceutical environments. Our sealed-edge PP sheets generate zero particulate and are cleanroom-compatible from day one.' },
                 { label: 'Wash-down resistance', body: 'PP withstands aggressive chemical sanitization and high-temperature steam cleaning. Food-grade and pharma-grade applications can run the same crates through a full industrial wash cycle without degradation.' },
               ].map((item, i) => (
-                <motion.div key={i} className={styles.ppCard} variants={fadeUp} custom={i + 1}>
+                <motion.div
+                  key={i}
+                  className={styles.ppCard}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  onPointerMove={handlePointerSheen}
+                >
                   <span className={styles.ppCardLabel}>{item.label}</span>
                   <p className={styles.ppCardBody}>{item.body}</p>
                 </motion.div>
@@ -171,17 +179,17 @@ export default function AboutPage() {
       <section className={styles.internalLinksSection}>
         <div className={styles.container}>
           <div className={styles.internalLinksGrid}>
-            <Link href="/capabilities" className={styles.internalLinkCard}>
+            <Link href="/capabilities" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
               <span className={styles.internalLinkLabel}>Manufacturing</span>
               <h3>See how we fabricate it →</h3>
               <p>Design, die-cutting, ultrasonic welding, and precision printing: our four core processes for PP corrugated.</p>
             </Link>
-            <Link href="/products" className={styles.internalLinkCard}>
+            <Link href="/products" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
               <span className={styles.internalLinkLabel}>Product Range</span>
               <h3>Browse the full range →</h3>
               <p>PP corrugated boxes, custom trays, heavy-duty crates, floor protection sheets, and retail displays.</p>
             </Link>
-            <Link href="/industries" className={styles.internalLinkCard}>
+            <Link href="/industries" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
               <span className={styles.internalLinkLabel}>Industries</span>
               <h3>Find your sector →</h3>
               <p>Automotive, electronics, e-commerce, healthcare, construction, and business logistics.</p>

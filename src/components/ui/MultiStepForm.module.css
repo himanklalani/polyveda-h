@@ -181,8 +181,8 @@
 }
 .themeDark .activeTile {
   border-color: var(--color-primary);
-  color: #38BDF8;
-  background-color: rgba(0, 102, 250, 0.16);
+  color: #FFFFFF;
+  background-color: rgba(0, 102, 250, 0.22);
 }
 .themeDark .textarea {
   background-color: rgba(0, 0, 0, 0.2);

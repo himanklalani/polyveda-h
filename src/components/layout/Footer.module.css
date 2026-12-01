@@ -1,175 +1,241 @@
 .footer {
-  background-color: var(--color-bg-dark);
-  padding: 100px 32px 40px;
-  color: var(--color-text-light);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #FFFFFF;
+  color: var(--color-text-dark);
+  border-top: 1px solid #E5E7EB;
+  padding-top: clamp(64px, 7vw, 96px);
+  position: relative;
+  overflow: hidden;
+}
+
+.innerWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 32px);
+  position: relative;
+  z-index: 2;
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 80px;
-  margin-bottom: 80px;
+  grid-template-columns: 1.25fr 2fr;
+  gap: clamp(40px, 6vw, 72px);
+  margin-bottom: clamp(48px, 6vw, 68px);
 }
 
 .brandColumn {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .brandLockup {
   display: inline-block;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   text-decoration: none;
 }
 
 .logoImg {
-  width: 190px;
+  width: 168px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
   display: block;
-  transition: opacity 0.25s ease;
-}
-
-.brandLockup:hover .logoImg {
-  opacity: 0.85;
-}
-
-.desc {
-  color: var(--color-text-muted-light);
-  font-family: var(--font-base);
-  font-size: 15px;
-  line-height: 1.6;
-  max-width: 300px;
-  margin: 0 0 32px;
-}
-
-.contactInfo {
-  font-family: var(--font-base);
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.8;
-}
-
-.contactInfo p {
-  margin: 0 0 12px;
-}
-
-.contactLink {
-  display: block;
-  color: var(--color-accent);
-  text-decoration: none;
-  margin-bottom: 4px;
   transition: opacity 200ms ease;
 }
 
-.contactLink:hover {
+.brandLockup:hover .logoImg {
   opacity: 0.8;
+}
+
+.desc {
+  color: var(--color-text-muted-dark);
+  font-family: var(--font-base);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 310px;
+  margin: 0 0 20px;
+}
+
+.metaPill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: #F7F7F8;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-family: var(--font-base);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-text-muted-dark);
+  line-height: 1.4;
+}
+
+.metaPill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.75) 50%, transparent 68%);
+  animation: footerBadgeGlint 9.7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes footerBadgeGlint {
+  0%, 75% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  85% { opacity: 1; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.metaAccent {
+  width: 6px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: var(--color-highlight);
+  flex-shrink: 0;
 }
 
 .links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
 }
 
 .column h3 {
   font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 24px;
+  letter-spacing: 0.1em;
+  color: #71717A;
+  margin: 0 0 18px;
 }
 
 .column a {
   display: block;
   font-family: var(--font-base);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--color-text-dark);
   text-decoration: none;
-  margin-bottom: 12px;
-  transition: color 200ms ease, transform 200ms ease;
+  margin-bottom: 11px;
+  transition: color 180ms ease, transform 180ms ease;
   width: fit-content;
+}
+
+.column a:hover {
+  color: var(--color-primary);
+  transform: translateX(2px);
 }
 
 .column a:focus-visible,
 .contactLink:focus-visible,
-.legal a:focus-visible {
+.brandLockup:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
-  border-radius: 2px;
-}
-
-.column a:hover {
-  color: var(--color-accent);
-  transform: translateX(2px);
+  border-radius: 3px;
 }
 
 .bottom {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid #EAECEF;
   font-family: var(--font-base);
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #71717A;
 }
 
-.legal {
+.copyright {
+  margin: 0;
+}
+
+.bottomRight {
   display: flex;
-  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.legal a {
-  color: rgba(255, 255, 255, 0.4);
+.contactLink {
+  color: #52525B;
   text-decoration: none;
-  transition: color 200ms ease;
+  transition: color 180ms ease;
 }
 
-.legal a:hover {
-  color: var(--color-accent);
+.contactLink:hover {
+  color: var(--color-primary);
+}
+
+.dotSep {
+  color: #A1A1AA;
+}
+
+/* ── Edge-to-Edge Miniature Diorama Artwork ── */
+.dioramaStage {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(16px, 3vw, 32px);
+  max-height: clamp(220px, 28vw, 410px);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dioramaImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.dioramaFadeTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  background: linear-gradient(to bottom, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
 }
 
 @media (max-width: 1024px) {
   .container {
     grid-template-columns: 1fr;
-    gap: 60px;
+    gap: 44px;
   }
+
   .brandColumn {
-    max-width: 400px;
+    max-width: 440px;
   }
 }
 
 @media (max-width: 768px) {
-  .footer {
-    padding: 80px 24px 32px;
-  }
   .links {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 48px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
   }
+
   .bottom {
     flex-direction: column;
-    gap: 16px;
-    text-align: center;
     align-items: flex-start;
   }
-  .legal {
-    flex-wrap: wrap;
-    gap: 16px;
+
+  .dioramaStage {
+    max-height: 220px;
   }
 }
 
 @media (max-width: 480px) {
   .links {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }

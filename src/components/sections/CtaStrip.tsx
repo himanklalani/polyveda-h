@@ -1,20 +1,46 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import styles from './CtaStrip.module.css';
 
+const SHOWCASE_PRODUCTS = [
+  { src: '/products/prod-box.png', label: 'PP Corrugated Boxes · 50+ Trips' },
+  { src: '/products/prod-tray.png', label: 'Custom CNC Trays · ESD Safe' },
+  { src: '/products/prod-crate.png', label: 'Collapsible Crates · 500+ kg' },
+  { src: '/products/prod-floor-sheet.png', label: 'Floor Protection · Reusable' },
+  { src: '/products/prod-display.png', label: 'Display Stands · UV Printed' },
+];
+
 export function CtaStrip() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % SHOWCASE_PRODUCTS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [shouldReduceMotion]);
+
+  const handlePointerMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+
+  const currentItem = SHOWCASE_PRODUCTS[activeIdx];
+
   return (
-    <div className={styles.ctaStrip}>
+    <div className={styles.ctaStrip} onMouseMove={handlePointerMove}>
       <div className={styles.ctaCopy}>
-        <span className={styles.ctaEyebrow}>Custom Fabrication Protocol</span>
         <h2>Ready to upgrade your packaging?</h2>
         <p>
-          Custom-engineered PP corrugated solutions. From single-unit CNC trays to
-          high-volume returnable logistics systems, we build packaging that lasts.
+          Custom PP corrugated boxes, trays, and returnable crates engineered to replace single-use cardboard.
         </p>
         <div className={styles.ctaButtons}>
           <Link href="/contact">
@@ -26,16 +52,52 @@ export function CtaStrip() {
         </div>
       </div>
 
+      {/* Backgroundless Auto-Cycling 3D Product Stage */}
       <div className={styles.stageVisual} aria-hidden="true">
         <div className={styles.stageDisc} />
-        <Image 
-          src="/products/prod-box.png" 
-          alt="Polyveda Returnable Container" 
-          width={195}
-          height={195}
-          className={styles.stageImage} 
-        />
-        <div className={styles.stageBadge}>50+ REUSE CYCLES</div>
+        <svg className={styles.orbitBeamSvg} viewBox="0 0 240 240" fill="none">
+          <circle
+            cx="120"
+            cy="120"
+            r="108"
+            stroke="rgba(0, 102, 250, 0.14)"
+            strokeWidth="1"
+            strokeDasharray="4 4"
+          />
+          <circle
+            cx="120"
+            cy="120"
+            r="108"
+            stroke="#0066FA"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeDasharray="64 614"
+            className={styles.orbitBeamArc}
+          />
+        </svg>
+
+        <div className={styles.stageProductFrame}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentItem.src}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12, scale: 0.94 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className={styles.stageMotionInner}
+            >
+              <Image
+                src={currentItem.src}
+                alt={currentItem.label}
+                width={205}
+                height={205}
+                className={styles.stageImage}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className={styles.stageCaptionPill}>{currentItem.label}</div>
       </div>
     </div>
   );

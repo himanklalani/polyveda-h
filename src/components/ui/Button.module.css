@@ -48,24 +48,40 @@
   transition: color 0.25s var(--ease-out-smooth);
 }
 
-/* Primary Button: Electric Cobalt base with Corporate Navy sliding curtain */
+/* Primary Button: Electric Cobalt with carbon sliding curtain & subtle optical glint */
 .primary {
-  background-color: var(--color-primary); /* #0066FA */
+  background-color: var(--color-primary);
   color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(0, 102, 250, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(0, 102, 250, 0.22);
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.26) 50%, transparent 70%);
+  animation: btnGlint 7.9s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes btnGlint {
+  0%, 74% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  84% { opacity: 1; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
 }
 
 .primary .buttonBg {
-  background-color: var(--color-secondary); /* #032C77 slides up */
+  background-color: var(--color-bg-dark);
 }
 
 .primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(3, 44, 119, 0.28);
+  box-shadow: 0 8px 24px rgba(17, 19, 23, 0.24);
 }
 
 .primary:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 /* Outline Button: Liquid Glass substrate with Electric Cobalt sliding curtain */
@@ -73,8 +89,8 @@
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--color-text-dark); /* #031D4D */
-  border: 1px solid rgba(0, 102, 250, 0.22);
+  color: var(--color-text-dark);
+  border: 1px solid rgba(17, 19, 23, 0.16);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

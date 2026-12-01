@@ -180,9 +180,6 @@ export function ScrollSyncedText() {
 
   return (
     <section ref={containerRef} className={styles.section}>
-      <div className={styles.gridBackground} />
-      <div className={styles.ambientSpotlight} />
-
       <div className={styles.stickyContainer}>
         <div className={styles.contentWrapper}>
           
@@ -213,21 +210,14 @@ export function ScrollSyncedText() {
                   transition={{ duration: 0.3 }}
                   className={styles.microCopy}
                 >
-                  <div className={styles.specLabel}>{(activeIndex + 1).toString().padStart(2, '0')}</div>
                   <p>{currentItem.desc}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Axonometric Blueprint Drafting Stage */}
+          {/* Right Column: Clean Product Blueprint Visual */}
           <div className={styles.blueprintStage}>
-            <div className={styles.stageReticle} />
-            <div className={styles.stageCornerTL} />
-            <div className={styles.stageCornerBR} />
-            <div className={styles.stageBadge}>{currentItem.badge}</div>
-            <div className={styles.stageCoordinate}>{currentItem.coord}</div>
-
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex}

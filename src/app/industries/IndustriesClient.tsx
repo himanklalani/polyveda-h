@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Car, ShoppingCart, Cpu, ShieldPlus, HardHat, Briefcase } from 'lucide-react';
+import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './Industries.module.css';
 
 const INDUSTRIES = [
@@ -39,7 +40,7 @@ const INDUSTRIES = [
     body2: 'Our carbon-loaded conductive PP corrugated bins and slotted divider trays safely dissipate static before it reaches your boards. Ultrasonically sealed edges prevent particle shedding and drop straight onto automated electronics assembly lines.', 
     stat: '10⁴–10⁸ Ω', 
     statLabel: 'Surface resistivity of our ESD conductive PP sheet',
-    image: '/products/prod-tray.png'
+    image: '/products/pp_trays.png'
   },
   { 
     id: 'healthcare', 
@@ -72,7 +73,7 @@ const INDUSTRIES = [
     body2: 'We design the full loop: outbound crate, return journey, wash cycle, redeployment. Collapsible designs cut return freight volumes by 80%. Custom printing enables fleet-wide asset tracking.', 
     stat: '30–40%', 
     statLabel: 'Typical packaging cost reduction in first year',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8ed74514f4?auto=format&fit=crop&q=80&w=1200'
+    image: '/products/pp_trunks.png'
   },
 ];
 
@@ -109,6 +110,14 @@ export default function IndustriesPage() {
             transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}>
             PP corrugated works across industries because the core problem is always the same: cardboard isn&apos;t built for the conditions your supply chain actually operates in.
           </motion.p>
+
+          <nav className={styles.sectorJumpRow} aria-label="Sector directory">
+            {INDUSTRIES.map((ind) => (
+              <a key={ind.id} href={`#${ind.id}`} className={styles.sectorJumpPill}>
+                {ind.title}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -155,6 +164,7 @@ export default function IndustriesPage() {
                   <motion.div 
                     key={`img-${ind.id}`}
                     className={styles.imageWrapper}
+                    data-cutout={ind.image.endsWith('.png') ? 'true' : undefined}
                     style={{ opacity, scale }}
                   >
                     <div className={styles.imageOverlay} />
@@ -165,6 +175,7 @@ export default function IndustriesPage() {
                       sizes="(max-width: 1024px) 100vw, 45vw"
                       className={styles.industryImage}
                     />
+                    <span className={styles.imageTagBadge}>{ind.title}</span>
                   </motion.div>
                 );
               })}
@@ -175,10 +186,14 @@ export default function IndustriesPage() {
           <div className={styles.contentColumn}>
             {INDUSTRIES.map((ind) => {
               const Icon = ind.icon;
+              const isCutout = ind.image.endsWith('.png');
               return (
-                <div key={ind.id} className={styles.contentBlock}>
-                  <div className={styles.blockInner}>
-                    <div className={styles.mobileImageWrapper}>
+                <div key={ind.id} id={ind.id} className={styles.contentBlock}>
+                  <div className={styles.blockInner} onPointerMove={handlePointerSheen}>
+                    <div
+                      className={styles.mobileImageWrapper}
+                      data-cutout={isCutout ? 'true' : undefined}
+                    >
                       <Image
                         src={ind.image}
                         alt={ind.title}

@@ -1,18 +1,49 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import styles from './Article.module.css';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
+import { editorialBlogPosts, type EditorialPost } from '@/data/blogPosts';
+
+async function resolveArticle(slug: string): Promise<{ post: EditorialPost; morePosts: EditorialPost[] } | null> {
+  let dbPost: EditorialPost | null = null;
+  let dbOthers: EditorialPost[] = [];
+
+  try {
+    await dbConnect();
+    const rawPost = await Post.findOne({ slug, published: true }).lean();
+    if (rawPost) {
+      dbPost = JSON.parse(JSON.stringify(rawPost));
+    }
+    const rawOthers = await Post.find({ slug: { $ne: slug }, published: true })
+      .sort({ createdAt: -1 })
+      .limit(3)
+      .lean();
+    dbOthers = JSON.parse(JSON.stringify(rawOthers));
+  } catch {
+    // DB unavailable: fallback gracefully to curated local articles
+  }
+
+  const post = dbPost || editorialBlogPosts.find((p) => p.slug === slug) || null;
+  if (!post) return null;
+
+  const seen = new Set([post.slug, ...dbOthers.map((o) => o.slug)]);
+  const morePosts = [
+    ...dbOthers,
+    ...editorialBlogPosts.filter((p) => !seen.has(p.slug)),
+  ].slice(0, 3);
+
+  return { post, morePosts };
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  await dbConnect();
-  
-  const post = await Post.findOne({ slug: id, published: true }).lean();
-  
-  if (!post) return { title: 'Article Not Found | Polyveda' };
-  
+  const resolved = await resolveArticle(id);
+  if (!resolved) return { title: 'Article Not Found | Polyveda' };
+
+  const { post } = resolved;
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -27,38 +58,29 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  await dbConnect();
-  
-  // Fetch current post
-  const rawPost = await Post.findOne({ slug: id, published: true }).lean();
-  
-  if (!rawPost) {
+  const resolved = await resolveArticle(id);
+
+  if (!resolved) {
     notFound();
   }
 
-  // Fetch more articles (excluding current)
-  const moreRawPosts = await Post.find({ slug: { $ne: id }, published: true }).sort({ createdAt: -1 }).limit(3).lean();
-  
-  // Strip mongoose objects
-  const post = JSON.parse(JSON.stringify(rawPost));
-  const morePosts = JSON.parse(JSON.stringify(moreRawPosts));
+  const { post, morePosts } = resolved;
 
-  // Estimate read time (roughly 200 words per min)
-  const wordCount = post.content.replace(/<[^>]*>?/gm, '').split(/\s+/).length;
-  const readTime = Math.ceil(wordCount / 200) + ' min read';
+  const wordCount = post.content.replace(/<[^>]*>?/gm, '').split(/\s+/).filter(Boolean).length;
+  const readTime = Math.max(1, Math.ceil(wordCount / 200)) + ' min read';
 
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": post.title,
-    "datePublished": post.createdAt,
-    "publisher": {
-      "@type": "Organization",
-      "name": "Polyveda",
-      "url": "https://polyveda.com"
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    datePublished: post.createdAt,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Polyveda',
+      url: 'https://polyveda.com',
     },
-    "description": post.metaDescription,
-    "url": `https://polyveda.com/blog/${id}`,
+    description: post.metaDescription,
+    url: `https://polyveda.com/blog/${id}`,
   };
 
   return (
@@ -83,7 +105,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         <div className={styles.container}>
           <div className={styles.metaRow}>
             <span className={styles.categoryBadge}>{post.category}</span>
-            <span className={styles.dateLine}>{new Date(post.createdAt).toLocaleDateString()} · {readTime}</span>
+            <span className={styles.dateLine}>
+              {new Date(post.createdAt).toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}{' '}
+              · {readTime}
+            </span>
           </div>
           <h1 className={styles.articleTitle}>{post.title}</h1>
         </div>
@@ -92,10 +121,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       {post.coverImage && (
         <div className={styles.coverImageContainer}>
           <div className={styles.coverImageWrapper}>
-            <img
+            <Image
               src={post.coverImage}
               alt={post.title}
-              style={{ width: '100%', height: 'auto', borderRadius: '4px', display: 'block', maxWidth: '100%' }}
+              width={1200}
+              height={750}
+              sizes="(max-width: 780px) 100vw, 780px"
             />
           </div>
         </div>
@@ -104,28 +135,30 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       {/* Article Body */}
       <article className={styles.articleBody}>
         <div className={styles.container}>
-          <div 
-            className={styles.prose} 
-            dangerouslySetInnerHTML={{ __html: post.content }} 
+          <div
+            className={styles.prose}
+            dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </div>
       </article>
 
       {/* More Articles */}
-      <section className={styles.moreSection}>
-        <div className={styles.container}>
-          <h2 className={styles.moreHeading}>More from Polyveda Insights</h2>
-          <div className={styles.moreGrid}>
-            {morePosts.map((a: any) => (
-              <Link key={a.slug} href={`/blog/${a.slug}`} className={styles.moreCard}>
-                <span className={styles.moreCategory}>{a.category}</span>
-                <h3 className={styles.moreTitle}>{a.title}</h3>
-                <span className={styles.moreCta}>Read article →</span>
-              </Link>
-            ))}
+      {morePosts.length > 0 && (
+        <section className={styles.moreSection}>
+          <div className={styles.container}>
+            <h2 className={styles.moreHeading}>More from Polyveda Insights</h2>
+            <div className={styles.moreGrid}>
+              {morePosts.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className={styles.moreCard}>
+                  <span className={styles.moreCategory}>{a.category}</span>
+                  <h3 className={styles.moreTitle}>{a.title}</h3>
+                  <span className={styles.moreCta}>Read article →</span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background-color: var(--color-bg-dark);
+  background-color: #ffffff;
 }
 
 .container {
@@ -11,83 +11,159 @@
   z-index: 2;
 }
 
-/* ── Hero ── */
+/* ── Airy Cashfree Hero ── */
 .hero {
-  padding: 100px 0 100px;
+  padding: 132px 0 76px;
   position: relative;
   overflow: hidden;
-  background-color: var(--color-bg-dark);
+  background:
+    radial-gradient(64% 85% at 86% 14%, rgba(237, 255, 244, 0.95) 0%, rgba(237, 255, 244, 0) 70%),
+    radial-gradient(50% 72% at 14% 82%, rgba(235, 254, 176, 0.65) 0%, rgba(235, 254, 176, 0) 72%),
+    #ffffff;
+  border-bottom: 1px solid rgba(17, 19, 23, 0.06);
 }
 
 .heroGridBackground {
   position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+  inset: -12% -6%;
+  background:
+    radial-gradient(44% 52% at 78% 24%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
+    radial-gradient(40% 50% at 20% 76%, rgba(132, 204, 22, 0.07) 0%, transparent 65%);
   pointer-events: none;
   z-index: 1;
+  animation: ecoAmbientDrift 11.3s ease-in-out infinite alternate;
+}
+
+@keyframes ecoAmbientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(16px, 10px, 0) scale(1.04);
+    opacity: 1;
+  }
 }
 
 .eyebrow {
-  display: inline-block;
+  display: block;
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--color-success);
-  margin-bottom: 24px;
+  color: #059669;
+  margin-bottom: 18px;
   text-transform: uppercase;
 }
 
 .heroTitle {
   font-family: var(--font-heading);
-  font-size: clamp(48px, 8vw, 96px);
-  letter-spacing: -2px;
-  line-height: 1.05;
-  color: var(--color-text-light);
-  margin: 0 0 32px;
+  font-size: clamp(44px, 6.5vw, 82px);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: #111317;
+  margin: 0 0 24px;
 }
 
 .heroSub {
   font-family: var(--font-base);
   font-size: clamp(16px, 2vw, 20px);
-  color: var(--color-text-muted-light);
-  max-width: 700px;
-  line-height: 1.6;
+  color: #52525b;
+  max-width: 680px;
+  line-height: 1.65;
   margin: 0;
 }
 
-/* ── Core Principles ── */
+.impactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(17, 19, 23, 0.08);
+}
+
+.impactPill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #111317;
+}
+
+.impactDot {
+  display: none;
+}
+
+/* ── Core Principles Bento Grid ── */
 .principlesSection {
-  padding: 80px 0 120px;
-  background-color: var(--color-bg-light); /* Light linen to balance the dark hero */
+  padding: 72px 0 112px;
+  background-color: #ffffff;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  background-color: rgba(11, 18, 21, 0.08);
-  border: 1px solid rgba(11, 18, 21, 0.08);
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 20px;
 }
 
 .card {
-  background-color: #FFFFFF;
-  padding: 64px 48px;
+  --mx: 50%;
+  --my: 15%;
+  position: relative;
+  background: linear-gradient(155deg, #ffffff 0%, #f1fdf6 55%, #edfff4 100%);
+  border: 1px solid rgba(17, 19, 23, 0.08);
+  border-radius: 20px;
+  padding: 44px 40px;
   display: flex;
   flex-direction: column;
-  transition: transform 250ms ease, box-shadow 250ms ease;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 18px 42px -18px rgba(17, 19, 23, 0.08);
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.card:nth-child(2) {
+  background: linear-gradient(155deg, #ffffff 0%, #fafee8 55%, #ebfeb0 100%);
+}
+
+.card:nth-child(3) {
+  background: linear-gradient(155deg, #ffffff 0%, #f3f9ff 55%, #e2f3ff 100%);
+}
+
+.card:nth-child(4) {
+  background: linear-gradient(155deg, #ffffff 0%, #fffaf2 55%, #fff2df 100%);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.78), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+  z-index: 1;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-  z-index: 2;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 24px 52px -18px rgba(17, 19, 23, 0.14);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
   position: relative;
+  z-index: 2;
 }
 
 .cardNumber {
@@ -97,46 +173,49 @@
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.08em;
   color: #059669;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: 28px;
-  letter-spacing: -0.5px;
-  color: var(--color-text-dark);
-  margin: 0 0 16px;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  color: #111317;
+  margin: 0 0 14px;
 }
 
 .cardText {
   font-family: var(--font-base);
   font-size: 16px;
   line-height: 1.7;
-  color: var(--color-text-muted-dark);
+  color: #52525b;
   margin: 0;
 }
 
 /* ── Closing CTA ── */
 .ctaSection {
-  padding: 120px 0;
-  background-color: var(--color-bg-dark);
+  position: relative;
+  overflow: hidden;
+  padding: 112px 0;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%),
+    #0d0f12;
   text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .ctaTitle {
   font-family: var(--font-heading);
   font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: -1px;
-  color: var(--color-text-light);
+  letter-spacing: -0.03em;
+  color: #ffffff;
   margin: 0 0 16px;
 }
 
 .ctaText {
   font-family: var(--font-base);
   font-size: 18px;
-  color: var(--color-text-muted-light);
-  margin: 0 auto 40px;
+  color: #a1a1aa;
+  margin: 0 auto 36px;
   max-width: 600px;
 }
 
@@ -144,32 +223,51 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 50px;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #031433;
-  background-color: var(--color-success);
-  padding: 16px 40px;
-  border-radius: 4px;
+  letter-spacing: 0.03em;
+  color: #0d0f12;
+  background-color: #10b981;
+  padding: 14px 36px;
+  border-radius: 9999px;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 200ms ease, transform 200ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 28px rgba(16, 185, 129, 0.25);
+  transition: background-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ctaButton:hover {
-  background-color: #34D399;
+  background-color: #34d399;
   transform: translateY(-2px);
+}
+
+.ctaButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 140px 0 60px;
+    padding: 112px 0 48px;
   }
+
   .grid {
     grid-template-columns: 1fr;
   }
+
   .card {
-    padding: 40px 24px;
+    padding: 32px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroGridBackground {
+    animation: none;
+  }
+
+  .card,
+  .ctaButton {
+    transition: none;
   }
 }

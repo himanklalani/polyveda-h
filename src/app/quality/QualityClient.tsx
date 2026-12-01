@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import Link from 'next/link';
+import { motion, useInView, type Variants } from 'framer-motion';
+import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './Quality.module.css';
 
-const fadeUp: any = {
-  hidden: { opacity: 0, y: 30 },
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
 };
 
@@ -22,15 +24,15 @@ export default function QualityClient() {
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroGridBackground} />
         <div className={styles.container}>
-          <motion.span 
+          <motion.span
             className={styles.eyebrow}
             initial={{ opacity: 0 }}
             animate={heroInView ? { opacity: 1 } : {}}
             transition={{ delay: 0.1 }}
           >
-            Quality & Compliance
+            Quality &amp; Compliance
           </motion.span>
-          <motion.h1 
+          <motion.h1
             className={styles.heroTitle}
             initial={{ opacity: 0, y: 48 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
@@ -38,7 +40,7 @@ export default function QualityClient() {
           >
             Zero tolerance <br />for failure.
           </motion.h1>
-          <motion.p 
+          <motion.p
             className={styles.heroSub}
             initial={{ opacity: 0, y: 24 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
@@ -46,6 +48,21 @@ export default function QualityClient() {
           >
             From raw resin inspection to CNC precision cutting and electrostatic discharge (ESD) testing, our manufacturing process adheres to the strictest global standards.
           </motion.p>
+
+          <div className={styles.telemetryStrip}>
+            <span className={styles.telemetryPill}>
+              <span className={styles.telemetryDot} />
+              Automated CNC Die &amp; Cavity Cutting
+            </span>
+            <span className={styles.telemetryPill}>
+              <span className={styles.telemetryDot} />
+              Batch ESD Resistivity Verification
+            </span>
+            <span className={styles.telemetryPill}>
+              <span className={styles.telemetryDot} />
+              ECT, FCT &amp; Drop QA Lab
+            </span>
+          </div>
         </div>
       </section>
 
@@ -54,10 +71,16 @@ export default function QualityClient() {
         <div className={styles.gridBackground} />
         <div className={styles.container}>
           <div className={styles.grid}>
-            
-            <motion.div className={styles.card} variants={fadeUp} initial="hidden" animate={contentInView ? "visible" : "hidden"} transition={{ delay: 0.1 }}>
+            <motion.div
+              className={styles.card}
+              variants={fadeUp}
+              initial="hidden"
+              animate={contentInView ? 'visible' : 'hidden'}
+              transition={{ delay: 0.08 }}
+              onPointerMove={handlePointerSheen}
+            >
               <div className={styles.iconWrapper}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="M9 12l2 2 4-4" />
                 </svg>
@@ -68,9 +91,16 @@ export default function QualityClient() {
               </p>
             </motion.div>
 
-            <motion.div className={styles.card} variants={fadeUp} initial="hidden" animate={contentInView ? "visible" : "hidden"} transition={{ delay: 0.2 }}>
+            <motion.div
+              className={styles.card}
+              variants={fadeUp}
+              initial="hidden"
+              animate={contentInView ? 'visible' : 'hidden'}
+              transition={{ delay: 0.16 }}
+              onPointerMove={handlePointerSheen}
+            >
               <div className={styles.iconWrapper}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
               </div>
@@ -80,9 +110,16 @@ export default function QualityClient() {
               </p>
             </motion.div>
 
-            <motion.div className={styles.card} variants={fadeUp} initial="hidden" animate={contentInView ? "visible" : "hidden"} transition={{ delay: 0.3 }}>
+            <motion.div
+              className={styles.card}
+              variants={fadeUp}
+              initial="hidden"
+              animate={contentInView ? 'visible' : 'hidden'}
+              transition={{ delay: 0.24 }}
+              onPointerMove={handlePointerSheen}
+            >
               <div className={styles.iconWrapper}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                   <path d="M3 9h18" />
                   <path d="M9 21V9" />
@@ -94,9 +131,16 @@ export default function QualityClient() {
               </p>
             </motion.div>
 
-            <motion.div className={styles.card} variants={fadeUp} initial="hidden" animate={contentInView ? "visible" : "hidden"} transition={{ delay: 0.4 }}>
+            <motion.div
+              className={styles.card}
+              variants={fadeUp}
+              initial="hidden"
+              animate={contentInView ? 'visible' : 'hidden'}
+              transition={{ delay: 0.32 }}
+              onPointerMove={handlePointerSheen}
+            >
               <div className={styles.iconWrapper}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                   <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
                   <path d="M22 12A10 10 0 0 0 12 2v10z" />
                 </svg>
@@ -106,17 +150,16 @@ export default function QualityClient() {
                 Our in-house QA lab performs edge crush tests (ECT), flat crush tests (FCT), and dynamic drop testing to validate the structural integrity of every prototype before mass production.
               </p>
             </motion.div>
-
           </div>
         </div>
       </section>
-      
+
       {/* ── Closing CTA ── */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
           <h2 className={styles.ctaTitle}>Require specialized compliance?</h2>
           <p className={styles.ctaText}>Whether you need food-grade materials or specialized military-spec packaging, our engineers can formulate the exact PP blend you need.</p>
-          <a href="/contact" className={styles.ctaButton}>Speak with an Engineer</a>
+          <Link href="/contact" className={styles.ctaButton}>Speak with an Engineer</Link>
         </div>
       </section>
     </main>

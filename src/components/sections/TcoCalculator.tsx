@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { animate } from 'framer-motion';
 import styles from './TcoCalculator.module.css';
 
@@ -82,8 +82,8 @@ function BoxSizeIllustration({ tierId }: { tierId: PricingTier['id'] }) {
           <path d="M66 24 L66 44 L44 55 L44 35 Z" fill="#BFDBFE" stroke="#0066FA" strokeWidth="1.5" strokeLinejoin="round" />
           {/* Twin-wall top seam & handle slot */}
           <path d="M33 18.5 L55 29.5" stroke="#0066FA" strokeWidth="1.1" strokeOpacity="0.5" />
-          <path d="M29 33 L37 37" stroke="#031433" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.65" />
-          <path d="M51 37 L59 33" stroke="#031433" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.65" />
+          <path d="M29 33 L37 37" stroke="#111317" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.65" />
+          <path d="M51 37 L59 33" stroke="#111317" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.65" />
           {/* Subtle flute lines */}
           <line x1="22" y1="30" x2="44" y2="41" stroke="#0066FA" strokeWidth="0.9" strokeOpacity="0.25" />
           <line x1="66" y1="30" x2="44" y2="41" stroke="#0066FA" strokeWidth="0.9" strokeOpacity="0.25" />
@@ -94,16 +94,16 @@ function BoxSizeIllustration({ tierId }: { tierId: PricingTier['id'] }) {
 
   return (
     <svg viewBox="0 0 88 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10 49 L44 62 L78 49" stroke="rgba(3, 44, 119, 0.16)" strokeWidth="1" strokeDasharray="2 2" />
+      <path d="M10 49 L44 62 L78 49" stroke="rgba(17, 19, 23, 0.16)" strokeWidth="1" strokeDasharray="2 2" />
       <g>
         <path d="M15 19 L44 6 L73 19 L44 32 Z" fill="#DBEAFE" stroke="#0066FA" strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M15 19 L15 45 L44 58 L44 32 Z" fill="#EFF6FF" stroke="#0066FA" strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M73 19 L73 45 L44 58 L44 32 Z" fill="#BFDBFE" stroke="#0066FA" strokeWidth="1.6" strokeLinejoin="round" />
         {/* Reinforced corner collars & 7-ply ribs */}
-        <path d="M15 40 L44 53 L73 40" stroke="#031433" strokeWidth="1.4" strokeOpacity="0.55" />
+        <path d="M15 40 L44 53 L73 40" stroke="#111317" strokeWidth="1.4" strokeOpacity="0.55" />
         <path d="M29.5 12.5 L58.5 25.5" stroke="#0066FA" strokeWidth="1.2" strokeOpacity="0.5" />
-        <path d="M24 29 L35 34" stroke="#031433" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
-        <path d="M53 34 L64 29" stroke="#031433" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
+        <path d="M24 29 L35 34" stroke="#111317" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
+        <path d="M53 34 L64 29" stroke="#111317" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.7" />
         <line x1="15" y1="26" x2="44" y2="39" stroke="#0066FA" strokeWidth="1" strokeOpacity="0.3" />
         <line x1="73" y1="26" x2="44" y2="39" stroke="#0066FA" strokeWidth="1" strokeOpacity="0.3" />
       </g>
@@ -135,6 +135,18 @@ export function TcoCalculator() {
   const [trips, setTrips] = useState<number>(50);
   const [quantity, setQuantity] = useState<number>(50);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDropdownOpen]);
 
   const selectedTier = pricingTiers.find((t) => t.id === selectedTierId) || pricingTiers[1];
 
@@ -179,12 +191,17 @@ export function TcoCalculator() {
   const crossX = Number((chartX0 + crossFraction * (chartX1 - chartX0)).toFixed(1));
   const midTrips = Math.round(trips / 2);
 
+  const handleWidgetPointerMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+
   return (
     <section className={styles.calculatorSection}>
       <div className={styles.container}>
         {/* Left Column: Typography */}
         <div className={styles.leftCol}>
-          <span className={styles.eyebrow}>Cardboard vs. PP Cost Analysis</span>
           <h2 className={styles.heading}>Stop Repurchasing. Start Reusing.</h2>
           <p className={styles.description}>
             Cardboard costs ₹{selectedTier.cardboardCost} on every single dispatch, totaling ₹
@@ -206,16 +223,29 @@ export function TcoCalculator() {
                 <text x="35" y="105" fill="#EF4444" fontSize="10" fontFamily="var(--font-heading)" letterSpacing="1">1 TRIP: LANDFILL</text>
               </g>
 
-              {/* Polyveda 50+ Loop Orbit (Cobalt #0047BB) */}
+              {/* Polyveda 50+ Loop Orbit (Cobalt #0066FA) */}
               <g>
-                <ellipse cx="250" cy="58" rx="80" ry="38" stroke="#0047BB" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.4" />
-                <path d="M170 58 C170 78 205 96 250 96 C295 96 330 78 330 58" stroke="#0047BB" strokeWidth="2" />
-                <path d="M324 63 L330 58 L332 66" stroke="#0047BB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M225 50 L250 64 L275 50 L250 36 Z" stroke="#0047BB" strokeWidth="1.6" fill="rgba(255,255,255,0.85)" />
-                <path d="M225 50 L225 66 L250 80 L250 64 M275 50 L275 66 L250 80" stroke="#0047BB" strokeWidth="1.6" />
-                <line x1="238" y1="58" x2="238" y2="74" stroke="#0047BB" strokeWidth="1.1" opacity="0.5" />
-                <line x1="262" y1="58" x2="262" y2="74" stroke="#0047BB" strokeWidth="1.1" opacity="0.5" />
-                <text x="212" y="105" fill="#0047BB" fontSize="10" fontWeight="600" fontFamily="var(--font-heading)" letterSpacing="1">50+ TRIPS REUSE</text>
+                <ellipse cx="250" cy="58" rx="80" ry="38" stroke="#0066FA" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.25" />
+                <ellipse
+                  cx="250"
+                  cy="58"
+                  rx="80"
+                  ry="38"
+                  stroke="#0066FA"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeDasharray="44 338"
+                  className={styles.orbitDashFlow}
+                />
+                <path d="M170 58 C170 78 205 96 250 96 C295 96 330 78 330 58" stroke="#0066FA" strokeWidth="2" />
+                <path d="M324 63 L330 58 L332 66" stroke="#0066FA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <g className={styles.boxFloat}>
+                  <path d="M225 50 L250 64 L275 50 L250 36 Z" stroke="#0066FA" strokeWidth="1.6" fill="rgba(255,255,255,0.9)" />
+                  <path d="M225 50 L225 66 L250 80 L250 64 M275 50 L275 66 L250 80" stroke="#0066FA" strokeWidth="1.6" />
+                  <line x1="238" y1="58" x2="238" y2="74" stroke="#0066FA" strokeWidth="1.1" opacity="0.5" />
+                  <line x1="262" y1="58" x2="262" y2="74" stroke="#0066FA" strokeWidth="1.1" opacity="0.5" />
+                </g>
+                <text x="212" y="105" fill="#0066FA" fontSize="10" fontWeight="600" fontFamily="var(--font-heading)" letterSpacing="1">50+ TRIPS REUSE</text>
               </g>
             </svg>
           </div>
@@ -223,7 +253,7 @@ export function TcoCalculator() {
 
         {/* Right Column: Double-Bezel Interactive Widget */}
         <div className={styles.rightCol}>
-          <div className={styles.calculatorCard}>
+          <div className={styles.calculatorCard} onMouseMove={handleWidgetPointerMove}>
             {/* Widget Header */}
             <div className={styles.widgetHeader}>
               <span className={styles.widgetTitle}>Cardboard vs. PP Cost Calculator</span>
@@ -233,7 +263,7 @@ export function TcoCalculator() {
             </div>
 
             {/* Controls */}
-            <div className={styles.inputGroup}>
+            <div className={`${styles.inputGroup} ${styles.dropdownGroup}`}>
               <div className={styles.labelRow}>
                 <span className={styles.label}>Box Type / Size</span>
                 <span className={styles.qtyHint}>{selectedTier.wallSpec}</span>
@@ -245,15 +275,14 @@ export function TcoCalculator() {
                   <span className={styles.boxDimensionsText}>{selectedTier.dimensions}</span>
                 </div>
 
-                <div className={styles.customSelectWrapper}>
+                <div className={styles.customSelectWrapper} ref={dropdownRef}>
                   <button
                     type="button"
                     className={`${styles.selectInput} ${isDropdownOpen ? styles.selectInputActive : ''}`}
-                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    onClick={() => setIsDropdownOpen((prev) => !prev)}
                     onKeyDown={(e) => {
                       if (e.key === 'Escape') setIsDropdownOpen(false);
                     }}
-                    onBlur={() => setTimeout(() => setIsDropdownOpen(false), 150)}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="listbox"
                   >
@@ -275,11 +304,6 @@ export function TcoCalculator() {
                         aria-selected={tier.id === selectedTierId}
                         key={tier.id}
                         className={`${styles.dropdownOption} ${tier.id === selectedTierId ? styles.dropdownOptionSelected : ''}`}
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          setSelectedTierId(tier.id);
-                          setIsDropdownOpen(false);
-                        }}
                         onClick={() => {
                           setSelectedTierId(tier.id);
                           setIsDropdownOpen(false);
@@ -447,9 +471,10 @@ export function TcoCalculator() {
                     strokeLinecap="round"
                   />
 
-                  {/* End Nodes */}
+                  {/* End Nodes with Live Emerald Sonar Ring */}
                   <circle cx={chartX1} cy={chartYTop} r="3.5" fill="#EF4444" />
                   <circle cx={chartX1} cy={ppLineY} r="3.5" fill="#059669" />
+                  <circle cx={chartX1} cy={ppLineY} r="3.5" stroke="#10B981" strokeWidth="1.5" className={styles.chartSonarRing} />
 
                   {/* Callout Inside Preserved Zone */}
                   <text
@@ -471,7 +496,7 @@ export function TcoCalculator() {
                   <text x="210" y="90" textAnchor="middle" fill="#475569" fontSize="9.5" fontWeight="600" fontFamily="var(--font-base)">
                     Trip {midTrips}
                   </text>
-                  <text x={chartX1} y="90" textAnchor="end" fill="#031433" fontSize="9.5" fontWeight="700" fontFamily="var(--font-base)">
+                  <text x={chartX1} y="90" textAnchor="end" fill="#111317" fontSize="9.5" fontWeight="700" fontFamily="var(--font-base)">
                     Trip {trips}
                   </text>
                 </svg>

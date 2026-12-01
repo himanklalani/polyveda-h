@@ -151,7 +151,6 @@ function CoverFlowCard({
   absIndex, 
   rawActive, 
   ind, 
-  realIndex,
   isDragging,
   onClick,
   isActive
@@ -159,13 +158,11 @@ function CoverFlowCard({
   absIndex: number, 
   rawActive: MotionValue<number>, 
   ind: typeof industries[0], 
-  realIndex: number,
   isDragging: React.MutableRefObject<boolean>,
   onClick: () => void,
   isActive: boolean
 }) {
   const Icon = ind.icon;
-  const indexStr = String(realIndex + 1).padStart(2, '0');
 
   // Continuous offset calculation
   const offsetValue = useTransform(rawActive, (currentActive) => absIndex - currentActive);
@@ -229,13 +226,10 @@ function CoverFlowCard({
       <div
         className={styles.cardInner}
       >
-        <span className={styles.ghostIndex} aria-hidden>{indexStr}</span>
-
         <div className={styles.cardTop}>
           <div className={styles.iconWrapper}>
             <Icon size={22} strokeWidth={1.5} className={styles.vectorIcon} />
           </div>
-          <span className={styles.indexLabel}>{indexStr}</span>
         </div>
 
         <div className={styles.cardSchematic}>
@@ -324,8 +318,7 @@ export function IndustryGrid() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className={styles.eyebrow}>Industry Applications</span>
-          <h2 className={styles.heading}>Built for the sectors<br />that can&apos;t afford failure</h2>
+          <h2 className={styles.heading}>Built for sectors<br />that can&apos;t afford failure</h2>
         </motion.div>
 
         {/* 3D Cover Flow Stage */}
@@ -358,7 +351,6 @@ export function IndustryGrid() {
                 absIndex={absIndex}
                 rawActive={rawActive}
                 ind={ind}
-                realIndex={realIndex}
                 isDragging={hasDragged} // Pass hasDragged to the card instead of isDragging
                 onClick={() => goTo(absIndex)}
                 isActive={active === absIndex}

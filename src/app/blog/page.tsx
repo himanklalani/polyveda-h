@@ -1,31 +1,39 @@
 import type { Metadata } from 'next';
 import BlogClient from './BlogClient';
+import dbConnect from '@/lib/mongoose';
+import { Post } from '@/models/Post';
+import { editorialBlogPosts } from '@/data/blogPosts';
 
 export const metadata: Metadata = {
   title: 'Engineering Insights & Blog | Polyveda',
-  description: 'Technical perspectives on industrial packaging, supply chain durability, and the shift to returnable logistics.',
+  description:
+    'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and returnable logistics.',
   openGraph: {
     title: 'Engineering Insights & Blog | Polyveda',
-    description: 'Technical perspectives on industrial packaging, supply chain durability, and the shift to returnable logistics.',
+    description:
+      'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and returnable logistics.',
     url: 'https://polyveda.com/blog',
   },
 };
 
 export const dynamic = 'force-dynamic';
 
-import dbConnect from '@/lib/mongoose';
-import { Post } from '@/models/Post';
-
 export default async function BlogPage() {
-  let posts = [];
+  let dbPosts: typeof editorialBlogPosts = [];
   try {
     await dbConnect();
-    // Fetch published posts and convert to POJOs with lean()
     const rawPosts = await Post.find({ published: true }).sort({ createdAt: -1 }).lean();
-    posts = JSON.parse(JSON.stringify(rawPosts));
+    dbPosts = JSON.parse(JSON.stringify(rawPosts));
   } catch (e) {
-    console.warn('Could not fetch blog posts during build/render (DB offline):', e);
+    console.warn('Using curated editorial blog posts (DB offline or unconfigured):', e);
   }
 
-  return <BlogClient posts={posts} />;
+  // Merge DB posts first (allowing portal overrides by slug) with local editorial articles
+  const seenSlugs = new Set(dbPosts.map((p) => p.slug));
+  const mergedPosts = [
+    ...dbPosts,
+    ...editorialBlogPosts.filter((ep) => !seenSlugs.has(ep.slug)),
+  ];
+
+  return <BlogClient posts={mergedPosts} />;
 }
