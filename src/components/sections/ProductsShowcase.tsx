@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, Variants } from 'framer-motion';
 import styles from './ProductsShowcase.module.css';
 
 const products = [
@@ -258,14 +258,14 @@ const marqueeItems: MarqueeItem[] = [
   },
 ];
 
-const containerVariants: any = {
+const containerVariants: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.1 }
   }
 };
 
-const cardVariants: any = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1, y: 0,
@@ -286,11 +286,7 @@ export function ProductsShowcase() {
           {/* Primary Stream */}
           <div className={styles.marqueeGroup}>
             <div className={styles.leadTelemetryNode}>
-              <span className={styles.leadPulseRing}>
-                <span className={styles.leadPulseDot} />
-              </span>
               <span className={styles.leadTitle}>MATERIAL INTELLIGENCE</span>
-              <span className={styles.leadDivider}>//</span>
               <span className={styles.leadSub}>FLUTE BOARD TELEMETRY</span>
             </div>
 
@@ -316,7 +312,6 @@ export function ProductsShowcase() {
                       <span className={styles.highlightNumber}>{item.highlightNumber}</span>
                     )}
                     <span className={styles.capsuleHeadline}>{item.headline}</span>
-                    <span className={styles.capsuleDivider}>//</span>
                     <span className={styles.capsuleDetail}>{item.detail}</span>
                   </div>
                 </div>
@@ -327,11 +322,7 @@ export function ProductsShowcase() {
           {/* Secondary Stream (Infinite Seamless Duplicate) */}
           <div className={styles.marqueeGroup} aria-hidden="true">
             <div className={styles.leadTelemetryNode}>
-              <span className={styles.leadPulseRing}>
-                <span className={styles.leadPulseDot} />
-              </span>
               <span className={styles.leadTitle}>MATERIAL INTELLIGENCE</span>
-              <span className={styles.leadDivider}>//</span>
               <span className={styles.leadSub}>FLUTE BOARD TELEMETRY</span>
             </div>
 
@@ -357,7 +348,6 @@ export function ProductsShowcase() {
                       <span className={styles.highlightNumber}>{item.highlightNumber}</span>
                     )}
                     <span className={styles.capsuleHeadline}>{item.headline}</span>
-                    <span className={styles.capsuleDivider}>//</span>
                     <span className={styles.capsuleDetail}>{item.detail}</span>
                   </div>
                 </div>
@@ -392,7 +382,7 @@ export function ProductsShowcase() {
             <span className={styles.labelLine} />
           </div>
           <h2 className={styles.heading}>
-            What we <span className={styles.accent}>fabricate.</span>
+            What we <span className={styles.accent}>fabricate</span>
           </h2>
           <p className={styles.subheading}>
             Every product is custom-engineered to your load requirements, industry standards, and dimensional specifications.

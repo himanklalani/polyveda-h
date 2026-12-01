@@ -70,6 +70,15 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
+  position: relative;
+  z-index: 4;
+}
+
+.centerSpacer {
+  width: 15vw;
+  height: 25vh;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .technicalFrame {
@@ -136,6 +145,9 @@
 }
 
 .dataPoint {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   font-family: var(--font-base);
   font-size: 14px;
   color: var(--color-bg-dark);
@@ -143,30 +155,35 @@
 
 .dataLabel {
   color: var(--color-accent);
-  letter-spacing: 2px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .dataValue {
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .imageContainer {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  will-change: width, height, border-radius;
+  will-change: clip-path;
   z-index: 5;
+  pointer-events: none;
 }
 
 .image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100vw;
-  height: 100vh;
   object-fit: cover;
-  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.imageScrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 20, 51, 0.28);
   pointer-events: none;
 }
 
@@ -175,17 +192,26 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   background-color: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
   color: var(--color-bg-light);
-  font-family: var(--font-base);
-  font-size: 56px;
-  font-weight: 500;
-  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 4vw, 56px);
+  font-weight: 600;
   white-space: nowrap;
   letter-spacing: -1px;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+.playButton:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
 }
 
 .iconCircle {
@@ -220,16 +246,63 @@
 
 .scrollText {
   font-family: var(--font-base);
-  font-size: 10px;
-  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(6, 30, 41, 0.5); /* dark color to contrast light background */
+  color: rgba(6, 30, 41, 0.58);
 }
 
 .scrollLine {
   width: 1px;
   height: 40px;
   background: linear-gradient(to bottom, rgba(6, 30, 41, 0.5), transparent);
+}
+
+/* ── Showreel Modal ── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(1, 10, 26, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalPanel {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  background: #031433;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.modalClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(3, 20, 51, 0.9);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modalVideo {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
 }
 
 @media (max-width: 1024px) {

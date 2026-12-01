@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Car, ShoppingCart, Cpu, ShieldPlus, HardHat, Briefcase } from 'lucide-react';
 import styles from './Industries.module.css';
@@ -56,10 +57,10 @@ const INDUSTRIES = [
     icon: HardHat, 
     title: 'Construction', 
     headline: 'Protect the surface, not just the component.', 
-    body1: 'Marble, hardwood, epoxy resin — high-value floors get scratched by scaffolding feet and dropped tools before the client ever sets foot inside.', 
+    body1: 'Marble, hardwood, and epoxy resin: high-value floors get scratched by scaffolding feet and dropped tools before the client ever sets foot inside.', 
     body2: 'Our PP corrugated floor protection sheets absorb impact, spread load, and leave no marks. They cut easily on-site, lay flat without adhesive, and get reused across multiple projects.', 
     stat: '0 marks', 
-    statLabel: 'Non-marking — tested on marble and hardwood',
+    statLabel: 'Non-marking, tested on marble and hardwood',
     image: '/industries/construction.jpg'
   },
   { 
@@ -106,7 +107,7 @@ export default function IndustriesPage() {
           <motion.p className={styles.heroSub} 
             initial={{ opacity: 0, y: 24 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} 
             transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}>
-            PP corrugated works across industries because the core problem is always the same: cardboard isn't built for the conditions your supply chain actually operates in.
+            PP corrugated works across industries because the core problem is always the same: cardboard isn&apos;t built for the conditions your supply chain actually operates in.
           </motion.p>
         </div>
       </section>
@@ -157,8 +158,13 @@ export default function IndustriesPage() {
                     style={{ opacity, scale }}
                   >
                     <div className={styles.imageOverlay} />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ind.image} alt={ind.title} className={styles.industryImage} />
+                    <Image
+                      src={ind.image}
+                      alt={ind.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className={styles.industryImage}
+                    />
                   </motion.div>
                 );
               })}
@@ -167,12 +173,20 @@ export default function IndustriesPage() {
 
           {/* Right: Scrolling Content Blocks */}
           <div className={styles.contentColumn}>
-            {INDUSTRIES.map((ind, i) => {
+            {INDUSTRIES.map((ind) => {
               const Icon = ind.icon;
               return (
                 <div key={ind.id} className={styles.contentBlock}>
                   <div className={styles.blockInner}>
-                    
+                    <div className={styles.mobileImageWrapper}>
+                      <Image
+                        src={ind.image}
+                        alt={ind.title}
+                        fill
+                        sizes="100vw"
+                        className={styles.industryImage}
+                      />
+                    </div>
                     <div className={styles.blockHeader}>
                       <div className={styles.blockTitleWrap}>
                         <Icon className={styles.blockIcon} size={24} strokeWidth={1.5} />
@@ -202,7 +216,7 @@ export default function IndustriesPage() {
       {/* ── CTA ── */}
       <section className={styles.cta}>
         <div className={styles.container}>
-          <h2 className={styles.ctaHeading}>Don't see your sector?</h2>
+          <h2 className={styles.ctaHeading}>Don&apos;t see your sector?</h2>
           <p className={styles.ctaSub}>If you move physical goods, we can likely improve how you pack them.</p>
           <Link href="/contact" className={styles.ctaBtn}>Talk to an engineer</Link>
         </div>

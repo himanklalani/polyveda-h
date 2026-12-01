@@ -72,8 +72,18 @@
 .outline {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--color-text-dark); /* #031D4D */
   border: 1px solid rgba(0, 102, 250, 0.22);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .outline {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: #FFFFFF;
+    border-color: var(--color-text-dark);
+  }
 }
 
 .outline .buttonBg {

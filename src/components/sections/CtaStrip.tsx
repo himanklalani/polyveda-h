@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import styles from './CtaStrip.module.css';
 
@@ -25,12 +26,13 @@ export function CtaStrip() {
         </div>
       </div>
 
-      <div className={styles.stageVisual} aria-hidden>
+      <div className={styles.stageVisual} aria-hidden="true">
         <div className={styles.stageDisc} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img 
+        <Image 
           src="/products/prod-box.png" 
           alt="Polyveda Returnable Container" 
+          width={195}
+          height={195}
           className={styles.stageImage} 
         />
         <div className={styles.stageBadge}>50+ REUSE CYCLES</div>

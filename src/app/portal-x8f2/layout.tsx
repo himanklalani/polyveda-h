@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './AdminLayout.module.css';
 
 export default function AdminLayout({
@@ -10,10 +11,12 @@ export default function AdminLayout({
     <div className={styles.adminLayout}>
       <aside className={styles.sidebar}>
         <div className={styles.logo}>
-          <img 
+          <Image 
             src="/PV_Logo_Blue_Color_wo_Name_Transparent_Final.png" 
             alt="Polyveda" 
-            style={{ width: 28, height: 'auto', display: 'block' }} 
+            width={28}
+            height={28}
+            style={{ height: 'auto', display: 'block' }} 
           />
           <span>Polyveda Admin</span>
         </div>

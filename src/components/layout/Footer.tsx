@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -8,14 +9,17 @@ export function Footer() {
       <div className={styles.container}>
         <div className={styles.brandColumn}>
           <Link href="/" className={styles.brandLockup} aria-label="Polyveda Packaging Solutions Home">
-            <img 
+            <Image 
               src="/Polyveda_Logo_Blue_Color_Transparent_Logo_v2.png" 
               alt="Polyveda Packaging Solutions" 
+              width={190}
+              height={54}
+              style={{ height: 'auto' }}
               className={styles.logoImg} 
             />
           </Link>
           <p className={styles.desc}>
-            Innovative Polypropylene (PP) Corrugated Packaging Solutions.
+            Innovative Polypropylene (PP) Corrugated Packaging Solutions
           </p>
           <div className={styles.contactInfo}>
             <p>123 Industrial Tech Park<br />Mumbai, IN 400001</p>
@@ -59,7 +63,7 @@ export function Footer() {
       <div className={styles.bottom}>
         <p>&copy; {new Date().getFullYear()} Polyveda. All rights reserved.</p>
         <div className={styles.legal}>
-          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms & Conditions</Link>
           <Link href="/cookies-policy">Cookies Policy</Link>
         </div>

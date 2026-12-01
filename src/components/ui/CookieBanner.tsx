@@ -50,6 +50,8 @@ export function CookieBanner() {
       {showBanner && (
         <motion.div
           className={styles.bannerContainer}
+          role="dialog"
+          aria-label="Cookie preferences"
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
@@ -61,7 +63,7 @@ export function CookieBanner() {
                 <h4>We value your privacy</h4>
                 <p>
                   We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
-                  By clicking "Accept All", you consent to our use of cookies. 
+                  By clicking &ldquo;Accept All&rdquo;, you consent to our use of cookies. 
                   Read our <Link href="/cookies-policy">Cookies Policy</Link> and <Link href="/privacy-policy">Privacy Policy</Link> for more information.
                 </p>
               </div>

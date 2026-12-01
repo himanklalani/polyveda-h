@@ -27,7 +27,9 @@ export default function PostEditor({ postId }: { postId?: string }) {
   const [loading, setLoading] = useState(postId ? true : false);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [error, setError] = useState('');
+  const [uploadError, setUploadError] = useState('');
 
   useEffect(() => {
     if (postId) {
@@ -65,6 +67,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
       const fd = new FormData();
       fd.append('image', file);
 
+      setUploadError('');
       try {
         const res = await fetch('/api/portal-x8f2/upload', {
           method: 'POST',
@@ -76,10 +79,12 @@ export default function PostEditor({ postId }: { postId?: string }) {
           const quill = quillRef.current.getEditor();
           const range = quill.getSelection(true);
           quill.insertEmbed(range.index, 'image', data.url);
+        } else {
+          setUploadError('Inline image upload failed: ' + (data.error || 'Unknown error'));
         }
       } catch (err) {
         console.error('Image upload failed', err);
-        alert('Image upload failed');
+        setUploadError('Inline image upload failed. Please try again.');
       }
     };
   };
@@ -89,6 +94,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
     if (!file) return;
 
     setUploading(true);
+    setUploadError('');
     const fd = new FormData();
     fd.append('image', file);
     try {
@@ -101,11 +107,11 @@ export default function PostEditor({ postId }: { postId?: string }) {
         // Save the full optimized URL (already has f_auto,q_auto injected server-side)
         setFormData(prev => ({ ...prev, coverImage: data.url }));
       } else {
-        alert('Upload failed: ' + (data.error || 'Unknown error'));
+        setUploadError('Cover upload failed: ' + (data.error || 'Unknown error'));
       }
     } catch (err) {
       console.error('Cover upload failed', err);
-      alert('Cover upload failed — check that CLOUDINARY_URL is set in Vercel environment variables.');
+      setUploadError('Cover upload failed. Check that CLOUDINARY_URL is configured.');
     } finally {
       setUploading(false);
     }
@@ -126,7 +132,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
     },
   }), []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -162,7 +168,9 @@ export default function PostEditor({ postId }: { postId?: string }) {
     }
   };
 
-  if (loading) return <p>Loading editor...</p>;
+  if (loading) return <p>Loading editor</p>;
+
+  const categories = ['Sustainability', 'Engineering', 'Logistics'];
 
   return (
     <div className={styles.container}>
@@ -170,7 +178,8 @@ export default function PostEditor({ postId }: { postId?: string }) {
         <h1>{postId ? 'Edit Post' : 'Create New Post'}</h1>
       </header>
 
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <div role="alert" className={styles.uploadError}>{error}</div>}
+      {uploadError && <div role="alert" className={styles.uploadError}>{uploadError}</div>}
 
       <form onSubmit={handleSubmit} className={styles.editorForm}>
         <div className={styles.formGroup}>
@@ -184,12 +193,48 @@ export default function PostEditor({ postId }: { postId?: string }) {
         </div>
 
         <div className={styles.formGroup}>
-          <label>Category</label>
-          <select name="category" value={formData.category} onChange={handleChange}>
-            <option value="Sustainability">Sustainability</option>
-            <option value="Engineering">Engineering</option>
-            <option value="Logistics">Logistics</option>
-          </select>
+          <label id="post-category-label">Category</label>
+          <div className={styles.customSelectWrapper}>
+            <button
+              type="button"
+              aria-labelledby="post-category-label"
+              aria-expanded={isCategoryOpen}
+              aria-haspopup="listbox"
+              className={styles.customSelectTrigger}
+              onClick={() => setIsCategoryOpen((prev) => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setIsCategoryOpen(false);
+              }}
+              onBlur={() => setTimeout(() => setIsCategoryOpen(false), 150)}
+            >
+              <span>{formData.category}</span>
+              <span aria-hidden="true">{isCategoryOpen ? '▲' : '▼'}</span>
+            </button>
+            {isCategoryOpen && (
+              <div role="listbox" aria-labelledby="post-category-label" className={styles.customSelectMenu}>
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="option"
+                    aria-selected={formData.category === cat}
+                    className={`${styles.customSelectOption} ${formData.category === cat ? styles.customSelectOptionActive : ''}`}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      setFormData((prev) => ({ ...prev, category: cat }));
+                      setIsCategoryOpen(false);
+                    }}
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, category: cat }));
+                      setIsCategoryOpen(false);
+                    }}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className={styles.formGroup}>
@@ -200,11 +245,11 @@ export default function PostEditor({ postId }: { postId?: string }) {
         <div className={styles.formGroup}>
           <label>Cover Image <span className={styles.hint}>(Displays on the blog list and top of the article)</span></label>
           <input type="file" accept="image/*" onChange={handleCoverUpload} disabled={uploading} />
-          {uploading && <p style={{ marginTop: '8px', color: 'var(--color-accent)', fontSize: '13px' }}>⏳ Uploading to Cloudinary...</p>}
+          {uploading && <p style={{ marginTop: '8px', color: 'var(--color-accent)', fontSize: '13px' }}>Uploading to Cloudinary</p>}
           {formData.coverImage && !uploading && (
             <div style={{ marginTop: '12px' }}>
               <img src={formData.coverImage} alt="Cover preview" style={{ maxWidth: '300px', borderRadius: '4px', display: 'block' }} />
-              <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.4)', marginTop: '4px' }}>✓ Cover image uploaded</p>
+              <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.55)', marginTop: '4px' }}>Cover image uploaded</p>
             </div>
           )}
         </div>
@@ -237,7 +282,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
         </div>
 
         <button type="submit" className={styles.btnPrimary} disabled={saving}>
-          {saving ? 'Saving...' : 'Save Post'}
+          {saving ? 'Saving' : 'Save Post'}
         </button>
       </form>
     </div>

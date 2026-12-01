@@ -7,6 +7,7 @@ import styles from './Posts.module.css';
 export default function PostsAdmin() {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/portal-x8f2/posts')
@@ -18,10 +19,9 @@ export default function PostsAdmin() {
   }, []);
 
   const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this post?')) {
-      await fetch(`/api/portal-x8f2/posts/${id}`, { method: 'DELETE' });
-      setPosts(posts.filter((p) => p._id !== id));
-    }
+    await fetch(`/api/portal-x8f2/posts/${id}`, { method: 'DELETE' });
+    setPosts(posts.filter((p) => p._id !== id));
+    setConfirmDeleteId(null);
   };
 
   return (
@@ -34,7 +34,7 @@ export default function PostsAdmin() {
       </header>
 
       {loading ? (
-        <p>Loading posts...</p>
+        <p>Loading posts</p>
       ) : (
         <table className={styles.table}>
           <thead>
@@ -56,14 +56,37 @@ export default function PostsAdmin() {
                     {post.published ? 'Published' : 'Draft'}
                   </span>
                 </td>
-                <td>{new Date(post.createdAt).toLocaleDateString()}</td>
+                <td className={styles.dateCell}>{new Date(post.createdAt).toLocaleDateString()}</td>
                 <td className={styles.actions}>
                   <Link href={`/portal-x8f2/posts/${post._id}`} className={styles.btnSecondary}>
                     Edit
                   </Link>
-                  <button onClick={() => handleDelete(post._id)} className={styles.btnDanger}>
-                    Delete
-                  </button>
+                  {confirmDeleteId === post._id ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(post._id)}
+                        className={styles.btnDanger}
+                      >
+                        Confirm Delete
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className={styles.btnSecondary}
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(post._id)}
+                      className={styles.btnDanger}
+                    >
+                      Delete
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

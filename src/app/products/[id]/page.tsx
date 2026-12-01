@@ -1,6 +1,7 @@
 import { productsData } from '@/data/products';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Metadata } from 'next';
 import styles from './ProductDetail.module.css';
 
@@ -103,8 +104,13 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className={styles.imageCol}>
               <div className={styles.imageWrapper}>
                 <div className={styles.hudOverlay} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={product.image} alt={`${product.name} - Reusable PP Corrugated Packaging by Polyveda`} className={styles.mainImage} />
+                <Image
+                  src={product.image}
+                  alt={`${product.name} - Reusable PP Corrugated Packaging by Polyveda`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={styles.mainImage}
+                />
               </div>
             </div>
 

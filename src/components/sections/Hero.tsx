@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { Button } from '../ui/Button';
-import Link from 'next/link';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { ScrollSequenceCanvas } from '../ui/ScrollSequenceCanvas';
 import styles from './Hero.module.css';
 
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   // Track scroll progress over the 400vh container
   const { scrollYProgress } = useScroll({
@@ -60,7 +59,7 @@ export function Hero() {
           <div className={styles.canvasContainer}>
             <ScrollSequenceCanvas 
               frameCount={frameCount} 
-              progress={isMobile ? canvasProgress : smoothProgress} 
+              progress={isMobile || shouldReduceMotion ? canvasProgress : smoothProgress} 
               imagePathPrefix={imagePathPrefix}
             />
           </div>

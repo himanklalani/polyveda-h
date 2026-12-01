@@ -33,8 +33,9 @@
 .eyebrow {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--color-accent);
   margin-bottom: 24px;
   text-transform: uppercase;
@@ -155,9 +156,10 @@
   justify-content: center;
   font-family: var(--font-heading);
   font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--color-bg-dark);
-  background-color: var(--color-accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  background-color: var(--color-primary);
   padding: 16px 40px;
   border-radius: 4px;
   text-decoration: none;
@@ -166,7 +168,7 @@
 }
 
 .ctaButton:hover {
-  background-color: #4b7a7c;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
 }
 

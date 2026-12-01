@@ -51,18 +51,18 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid rgba(3, 44, 119, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   pointer-events: auto;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .fabSmall:hover {
-  transform: scale(1.1);
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 .fabForm {
@@ -87,13 +87,13 @@
 .popupCard {
   width: calc(100vw - 32px);
   max-width: 420px;
-  background-color: rgba(6, 30, 41, 1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--color-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   margin-bottom: 20px;
   overflow: hidden;
   pointer-events: auto;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 48px rgba(1, 10, 26, 0.55);
   display: flex;
   flex-direction: column;
 }
@@ -102,7 +102,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px;
+  padding: 16px 16px 16px 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(0, 0, 0, 0.2);
 }
@@ -120,11 +120,12 @@
   border: none;
   color: var(--color-text-muted-light);
   cursor: pointer;
-  padding: 4px;
+  min-width: 44px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: color 0.2s ease, background 0.2s ease;
 }
 

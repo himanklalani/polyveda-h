@@ -2,11 +2,12 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
+import Image from 'next/image';
+import { motion, useInView, Variants } from 'framer-motion';
 import styles from './Products.module.css';
 import { productsData } from '@/data/products';
 
-const fadeUp: any = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
     opacity: 1, y: 0,
@@ -61,8 +62,13 @@ export default function ProductsPage() {
                   <motion.div className={styles.productCard} variants={fadeUp} custom={i % 2}>
                     
                     <div className={styles.imageWrapper}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.image} alt={p.name} className={styles.productImage} />
+                      <Image
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className={styles.productImage}
+                      />
                     </div>
 
                     <div className={styles.cardContent}>

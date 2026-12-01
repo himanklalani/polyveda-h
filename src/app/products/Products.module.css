@@ -18,8 +18,9 @@
 .eyebrow {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--color-accent);
   margin-bottom: 24px;
   text-transform: uppercase;
@@ -133,7 +134,8 @@
 .categoryPill {
   font-family: var(--font-heading);
   font-size: 11px;
-  letter-spacing: 2px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--color-primary);
   background: none;
   border: none;

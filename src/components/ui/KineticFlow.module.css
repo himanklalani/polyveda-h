@@ -76,11 +76,11 @@
   padding: 0;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-base);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   user-select: none;
 }
@@ -111,29 +111,26 @@
   will-change: transform;
 }
 
-/* ── Architectural CAD Cards (Zero Pill, Clean Architectural Surfaces) ── */
+/* ── Solid Opaque Content Cards (Two-Layer Rule: zero glass blur on Content Layer) ── */
 .card {
   width: clamp(320px, 32vw, 400px);
   flex-shrink: 0;
   position: relative;
   user-select: none;
-  border-radius: 6px; /* Clean industrial corner */
-  background: rgba(7, 30, 74, 0.60);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  background: var(--color-surface-dark);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: border-color 0.25s var(--ease-out-smooth), transform 0.25s var(--ease-out-smooth), box-shadow 0.25s var(--ease-out-smooth);
 }
 
 .card:hover {
   border-color: var(--color-primary);
   transform: translateY(-4px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-primary);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--color-primary);
 }
 
 .cardInner {
-  border-radius: 5px;
+  border-radius: 7px;
   padding: clamp(28px, 3vw, 36px);
   display: flex;
   flex-direction: column;
@@ -159,11 +156,11 @@
   padding: 0;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-base);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

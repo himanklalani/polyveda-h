@@ -18,17 +18,8 @@
   pointer-events: none;
 }
 
-/* Ambient Spotlight */
 .ambientSpotlight {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 60vw;
-  height: 60vh;
-  background: radial-gradient(circle, rgba(0, 102, 250, 0.06) 0%, transparent 70%);
-  z-index: 0;
-  pointer-events: none;
+  display: none;
 }
 
 /* HUD Reticles */
@@ -151,8 +142,7 @@
   gap: 16px;
   background-color: var(--color-bg-dark);
   padding: 14px 22px;
-  border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(6, 30, 41, 0.1);
+  border-radius: 6px;
   max-width: 540px;
   width: 100%;
   box-sizing: border-box;
@@ -160,8 +150,9 @@
 
 .specLabel {
   font-family: var(--font-heading);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.08em;
   color: var(--color-accent);
   border-right: 1px solid rgba(255,255,255,0.2);
   padding-right: 16px;
@@ -183,7 +174,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   max-width: 440px;
-  background: radial-gradient(circle at center, rgba(0, 102, 250, 0.05) 0%, rgba(255, 255, 255, 0.9) 75%);
+  background: #FFFFFF;
   border: 1px solid rgba(3, 44, 119, 0.12);
   border-radius: 12px;
   display: flex;
@@ -191,7 +182,6 @@
   justify-content: center;
   padding: 36px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(3, 44, 119, 0.06);
 }
 
 .stageReticle {
@@ -229,12 +219,13 @@
   bottom: 12px;
   left: 14px;
   font-family: var(--font-heading);
-  font-size: 9.5px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-primary);
-  opacity: 0.75;
+  opacity: 0.8;
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .stageCoordinate {
@@ -242,10 +233,11 @@
   top: 12px;
   right: 14px;
   font-family: var(--font-heading);
-  font-size: 9.5px;
-  letter-spacing: 1.5px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   color: var(--color-text-muted-dark);
-  opacity: 0.6;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .blueprintSvgContainer {

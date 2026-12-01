@@ -18,9 +18,9 @@ const navLinks = [
 
 const footerLinks = [
   { title: "Request Quote", url: "/contact" },
-  { title: "LinkedIn", url: "#" },
-  { title: "Twitter", url: "#" },
-  { title: "Contact", url: "/contact" }
+  { title: "Capabilities", url: "/capabilities" },
+  { title: "Quality", url: "/quality" },
+  { title: "Sustainability", url: "/sustainability" }
 ];
 
 export function Navbar() {
@@ -76,7 +76,7 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Close menu on click outside
+  // Close menu on click outside or Escape key
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (btnRef.current && btnRef.current.contains(e.target as Node)) {
@@ -86,9 +86,19 @@ export function Navbar() {
         setIsOpen(false);
       }
     };
+    const keyHandler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        btnRef.current?.focus();
+      }
+    };
     document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
+    document.addEventListener("keydown", keyHandler);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      document.removeEventListener("keydown", keyHandler);
+    };
+  }, [isOpen]);
 
   const menuAnimation: Variants = {
     open: {
@@ -156,10 +166,13 @@ export function Navbar() {
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.2 }}
             >
-              <img
+              <Image
                 src="/PV_Logo_Blue_Color_wo_Name_Transparent_Final.png"
                 alt="Polyveda"
+                width={38}
+                height={38}
                 className={styles.logoImg}
+                priority
                 draggable={false}
               />
               <span className={styles.logoText}>Polyveda</span>
@@ -240,9 +253,10 @@ export function Navbar() {
                         </Link>
                         <motion.div 
                           className={styles.footerHoverLine}
-                          animate={{ width: isHovered ? "100%" : "0%" }}
-                          initial={{ width: "0%" }}
-                          transition={{ type: "spring", stiffness: 200, damping: 25 }}
+                          animate={{ scaleX: isHovered ? 1 : 0 }}
+                          initial={{ scaleX: 0 }}
+                          style={{ transformOrigin: 'left' }}
+                          transition={{ type: "spring", stiffness: 260, damping: 26 }}
                         />
                       </motion.div>
                     );
@@ -258,6 +272,7 @@ export function Navbar() {
           className={styles.menuToggleBtn}
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
           <motion.div 
             animate={{ y: isOpen ? "-100%" : "0%" }}

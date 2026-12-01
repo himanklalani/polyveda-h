@@ -7,7 +7,7 @@ const items = [
   {
     word: "durability",
     desc: "Engineered for heavy loads and 50+ transit cycles.",
-    badge: "30° AXONOMETRIC // COMPRESSION",
+    badge: "30° Axonometric Compression",
     coord: "AXIS [Z: -5kN]",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,7 @@ const items = [
   {
     word: "sustainability",
     desc: "100% recyclable PP material replacing single-use waste.",
-    badge: "CLOSED-LOOP // 100% CIRCULAR",
+    badge: "Closed-Loop Circularity",
     coord: "CATEGORY 5 [PP]",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@ const items = [
   {
     word: "efficiency",
     desc: "Collapsible designs saving up to 75% in return logistics.",
-    badge: "VOLUME RATIO // 1:4 COLLAPSED",
+    badge: "Volume Ratio 1:4 Collapsed",
     coord: "VOL [-75% FREIGHT]",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -97,7 +97,7 @@ const items = [
   {
     word: "protection",
     desc: "Moisture-proof and impact-resistant for sensitive goods.",
-    badge: "HERMETIC // FLUTE BARRIER",
+    badge: "Hermetic Flute Barrier",
     coord: "SEAL [0.00% H2O]",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +127,7 @@ const items = [
   {
     word: "performance",
     desc: "Custom cavities ensuring zero movement during transit.",
-    badge: "CNC TOLERANCE // ±0.5MM",
+    badge: "CNC Tolerance ±0.5mm",
     coord: "DOCKING [ZERO VIBE]",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">

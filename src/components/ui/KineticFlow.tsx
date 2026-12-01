@@ -8,6 +8,7 @@ import {
   useSpring,
   useTransform,
   useInView,
+  useReducedMotion,
 } from 'framer-motion';
 import styles from './KineticFlow.module.css';
 
@@ -26,7 +27,7 @@ const CARDS: CardData[] = [
     eyebrow: 'Material',
     number: '50×',
     title: 'Zero Landfill',
-    desc: 'Category 5 PP corrugated designed for 50+ reuse cycles. At end of life, it becomes new product — not waste.',
+    desc: 'Category 5 PP corrugated designed for 50+ reuse cycles. At end of life, it becomes new product, not waste.',
     tag: '50+ Turn Trips',
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -78,7 +79,7 @@ const CARDS: CardData[] = [
     eyebrow: 'Cleanroom',
     number: '0',
     title: 'Zero Particulate',
-    desc: 'Sealed edge designs generate no cellulose or fibre particles — fully compatible with Class 7 clean environments.',
+    desc: 'Sealed edge designs generate no cellulose or fibre particles, making them fully compatible with Class 7 clean environments.',
     tag: 'Class 7 Ready',
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -139,8 +140,8 @@ function useScramble(target: string, trigger: boolean) {
   return display;
 }
 
-// ─── Single Card Component (with iOS Liquid Glass + 3D Tilt) ────────────────
-function KineticCard({ card, index }: { card: CardData; index: number }) {
+// ─── Single Card Component (Solid Opaque Content Surface + 3D Tilt) ─────────
+function KineticCard({ card, index, reducedMotion }: { card: CardData; index: number; reducedMotion: boolean }) {
   const [hovered, setHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -151,12 +152,8 @@ function KineticCard({ card, index }: { card: CardData; index: number }) {
   const springConfig = { stiffness: 220, damping: 22, mass: 0.4 };
   const rotateX = useSpring(useTransform(my, [-0.5, 0.5], ['8deg', '-8deg']), springConfig);
   const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], ['-8deg', '8deg']), springConfig);
-  
-  // Spotlight position as percentage strings for reactive motion style
-  const glowXPct = useSpring(useTransform(mx, [-0.5, 0.5], ['0%', '100%']), { stiffness: 120, damping: 20 });
-  const glowYPct = useSpring(useTransform(my, [-0.5, 0.5], ['0%', '100%']), { stiffness: 120, damping: 20 });
 
-  const scrambledTitle = useScramble(card.title, hovered);
+  const scrambledTitle = useScramble(card.title, hovered && !reducedMotion);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -232,6 +229,7 @@ function KineticCard({ card, index }: { card: CardData; index: number }) {
 
 // ─── Main Export ─────────────────────────────────────────────────────────────
 export function KineticFlow() {
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const [isDragging, setIsDragging] = useState(false);
   const x = useMotionValue(0);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -273,11 +271,11 @@ export function KineticFlow() {
     mouseY.set((e.clientY - rect.top) / rect.height);
   }, [mouseX, mouseY]);
 
-  // Auto-scroll with gentle sinusoidal speed variation (organic fluid glide)
+  // Auto-scroll with gentle sinusoidal speed variation (paused when reduced motion is enabled)
   const timeRef = useRef(0);
   useAnimationFrame((t, delta) => {
     timeRef.current += delta;
-    if (!isDragging && isInView && setWidth > 0) {
+    if (!shouldReduceMotion && !isDragging && isInView && setWidth > 0) {
       // Speed varies smoothly between 0.45 and 0.85 px/frame
       const speed = 0.55 + 0.20 * Math.sin(timeRef.current / 3200);
       const current = x.get();
@@ -323,7 +321,7 @@ export function KineticFlow() {
           transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.15 }}
         >
           Six reasons cardboard<br />
-          <span className={styles.titleAccent}>is the wrong choice.</span>
+          <span className={styles.titleAccent}>is the wrong choice</span>
         </motion.h2>
 
         {/* Liquid Drag Controller */}
@@ -365,7 +363,7 @@ export function KineticFlow() {
           whileTap={{ cursor: 'grabbing' }}
         >
           {[...CARDS, ...CARDS, ...CARDS].map((card, i) => (
-            <KineticCard key={i} card={card} index={i} />
+            <KineticCard key={i} card={card} index={i} reducedMotion={shouldReduceMotion} />
           ))}
         </motion.div>
       </div>

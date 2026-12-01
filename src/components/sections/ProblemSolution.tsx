@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import styles from './ProblemSolution.module.css';
 
 interface ProblemCard {
@@ -277,7 +277,7 @@ export function ProblemSolution() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className={styles.eyebrow}>The Polyveda Edge</span>
-          <h2>Engineered for extreme demands.</h2>
+          <h2>Engineered for extreme demands</h2>
           <p>
             Traditional single-use cardboard absorbs moisture, sheds particulate dust, and collapses under heavy hydraulic loads. 
             Wood requires ISPM-15 heat treatments and splinters. Explore our 5-pillar technical architecture built for zero failure.
@@ -291,7 +291,7 @@ export function ProblemSolution() {
               key={card.index}
               className={styles.stackCard}
               style={{
-                ['--stack-offset' as any]: `${index * 16}px`,
+                ['--stack-offset' as string]: `${index * 16}px`,
                 zIndex: index + 1,
               }}
               initial={{ opacity: 0, y: 40 }}

@@ -269,6 +269,8 @@ export function IndustryGrid() {
   const isDragging = useRef(false);
   const hasDragged = useRef(false);
 
+  const [draggingCursor, setDraggingCursor] = useState(false);
+
   const goTo = useCallback((newActive: number) => {
     setActive(newActive);
     animate(rawActive, newActive, { type: 'spring', stiffness: 180, damping: 24, mass: 0.8 });
@@ -276,6 +278,7 @@ export function IndustryGrid() {
 
   const handlePointerDown = (e: React.PointerEvent) => {
     isDragging.current = true;
+    setDraggingCursor(true);
     hasDragged.current = false;
     dragStartX.current = e.clientX;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -294,6 +297,7 @@ export function IndustryGrid() {
   const handlePointerUp = (e: React.PointerEvent) => {
     if (!isDragging.current) return;
     isDragging.current = false;
+    setDraggingCursor(false);
     const deltaX = e.clientX - dragStartX.current;
     const swipeThreshold = 40;
     
@@ -321,12 +325,20 @@ export function IndustryGrid() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className={styles.eyebrow}>Industry Applications</span>
-          <h2 className={styles.heading}>Built for the sectors<br />that can't afford failure.</h2>
+          <h2 className={styles.heading}>Built for the sectors<br />that can&apos;t afford failure</h2>
         </motion.div>
 
         {/* 3D Cover Flow Stage */}
         <motion.div
           className={styles.carouselTrack}
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Industry Applications"
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') goTo(active + 1);
+            if (e.key === 'ArrowLeft') goTo(active - 1);
+          }}
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.3 }}
@@ -334,7 +346,7 @@ export function IndustryGrid() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          style={{ cursor: isDragging.current ? 'grabbing' : 'grab' }}
+          style={{ cursor: draggingCursor ? 'grabbing' : 'grab' }}
         >
           {visibleIndices.map(absIndex => {
             const realIndex = ((absIndex % TOTAL) + TOTAL) % TOTAL;

@@ -9,7 +9,7 @@ export default function Contact() {
     <div className={styles.container}>
       <div className={styles.split}>
         <div className={styles.info}>
-          <h1>Request a Custom Quote.</h1>
+          <h1>Request a Custom Quote</h1>
           <p>Tell us about your packaging challenges. Our engineering team will review your specifications and provide a detailed solution.</p>
           
           <div className={styles.contactDetails}>
@@ -19,11 +19,11 @@ export default function Contact() {
             </div>
             <div>
               <strong>Phone</strong>
-              <span>+1 (800) 123-4567</span>
+              <span>+91 98765 43210</span>
             </div>
             <div>
               <strong>Headquarters</strong>
-              <span>Industrial Tech Park, Building 4</span>
+              <span>Industrial Tech Park, Building 4, Mumbai, IN 400001</span>
             </div>
           </div>
         </div>

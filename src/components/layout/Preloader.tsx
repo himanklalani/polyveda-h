@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { usePreloader } from '@/context/PreloaderContext';
 import { usePathname } from 'next/navigation';
@@ -140,7 +141,10 @@ export function Preloader() {
                 <div className={styles.progressContainer}>
                   <div
                     className={styles.progressFill}
-                    style={{ width: `${pathname === '/' ? loadProgress : 100}%` }}
+                    style={{
+                      transform: `scaleX(${(pathname === '/' ? loadProgress : 100) / 100})`,
+                      transformOrigin: 'left center',
+                    }}
                   />
                 </div>
               </motion.div>
@@ -195,10 +199,13 @@ export function Preloader() {
           }
         }}
       >
-        <img
+        <Image
           src="/PV_Logo_Blue_Color_wo_Name_Transparent_Final.png"
           alt="Polyveda"
+          width={38}
+          height={38}
           className={styles.nakedLogoImg}
+          priority
           draggable={false}
         />
         <span className={styles.nakedLogoText}>Polyveda</span>

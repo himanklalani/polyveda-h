@@ -85,7 +85,7 @@ export default function AboutPage() {
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
             transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.36 }}
           >
-            Single-use cardboard works fine until it doesn't. Moisture, weight, and repeated handling cause cardboard to fail at exactly the moment your supply chain cannot afford it.
+            Single-use cardboard works fine until it doesn&apos;t. Moisture, weight, and repeated handling cause cardboard to fail at exactly the moment your supply chain cannot afford it.
           </motion.p>
         </div>
       </section>
@@ -110,7 +110,7 @@ export default function AboutPage() {
             <StatCounter
               value="100%"
               label="Recyclable at end of life"
-              note="Category 5 PP — fully closed-loop"
+              note="Category 5 PP, fully closed-loop"
             />
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function AboutPage() {
               {[
                 { label: 'Moisture', body: 'PP absorbs zero moisture. Cardboard can absorb up to 30% of its own weight in water, which causes collapse, mold, and load damage. In humid shipping containers, this is a frequent source of costly claims.' },
                 { label: 'International shipping', body: 'Wood packaging requires heat treatment and ISPM 15 certification for cross-border shipments. PP corrugated requires neither. No quarantine delays, no compliance paperwork, no fumigation costs.' },
-                { label: 'Cleanroom compatibility', body: 'Open paper flutes shed cellulose particles that contaminate semiconductor and pharmaceutical environments. Our sealed-edge PP sheets generate zero particulate — fully cleanroom-compatible from day one.' },
+                { label: 'Cleanroom compatibility', body: 'Open paper flutes shed cellulose particles that contaminate semiconductor and pharmaceutical environments. Our sealed-edge PP sheets generate zero particulate and are cleanroom-compatible from day one.' },
                 { label: 'Wash-down resistance', body: 'PP withstands aggressive chemical sanitization and high-temperature steam cleaning. Food-grade and pharma-grade applications can run the same crates through a full industrial wash cycle without degradation.' },
               ].map((item, i) => (
                 <motion.div key={i} className={styles.ppCard} variants={fadeUp} custom={i + 1}>
@@ -149,18 +149,18 @@ export default function AboutPage() {
               item1={{
                 id: 'sustain',
                 eyebrow: 'Sustainability',
-                title: 'Zero to Landfill.',
+                title: 'Zero to Landfill',
                 description: 'The most eco-friendly packaging is the one that doesn\'t get thrown away after a single use. Polypropylene is a Category 5 recyclable plastic. At the end of its working life, it gets ground down and remoulded into new products. This means no landfill and no incineration.',
                 icon: Recycle,
-                imageSrc: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200&auto=format&fit=crop'
+                imageSrc: '/polyveda_facility.jpg'
               }}
               item2={{
                 id: 'engineer',
                 eyebrow: 'Engineering',
-                title: 'Built to Survive.',
+                title: 'Built to Survive',
                 description: 'Cardboard fails when it gets wet or stacked too high. We engineer PP corrugated to survive aggressive chemical wash-downs, high-humidity cold chains, and cross-border transport without quarantine delays.',
                 icon: Factory,
-                imageSrc: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop'
+                imageSrc: '/capabilities/ultrasonic_welding.jpg'
               }}
             />
           </AnimatedSection>
@@ -174,7 +174,7 @@ export default function AboutPage() {
             <Link href="/capabilities" className={styles.internalLinkCard}>
               <span className={styles.internalLinkLabel}>Manufacturing</span>
               <h3>See how we fabricate it →</h3>
-              <p>CAD design, die-cutting, ultrasonic welding, and precision printing — our four core processes for PP corrugated.</p>
+              <p>Design, die-cutting, ultrasonic welding, and precision printing: our four core processes for PP corrugated.</p>
             </Link>
             <Link href="/products" className={styles.internalLinkCard}>
               <span className={styles.internalLinkLabel}>Product Range</span>

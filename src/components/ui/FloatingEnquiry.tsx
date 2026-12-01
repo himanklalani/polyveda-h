@@ -77,6 +77,7 @@ export function FloatingEnquiry() {
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          aria-expanded={isMenuOpen}
           aria-label="Toggle Contact Menu"
         >
           <motion.div animate={{ rotate: isMenuOpen ? 90 : 0 }}>

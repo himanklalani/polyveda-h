@@ -85,21 +85,19 @@
 .rightCol {
   flex: 1;
   background-color: rgba(6, 30, 41, 0.03);
-  border-radius: 12px;
-  padding: var(--spacing-2);
-  border: 1px solid rgba(6, 30, 41, 0.06);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+  border-radius: 16px;
+  padding: 8px;
+  border: 1px solid rgba(6, 30, 41, 0.08);
 }
 
-/* Inner Core */
+/* Inner Core (R_inner = 16 - 8 = 8px) */
 .calculatorCard {
   background-color: var(--color-surface-light);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: var(--spacing-5);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 /* Widget Header */
@@ -126,6 +124,7 @@
   font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #031433;
@@ -156,6 +155,7 @@
 .valueDisplay {
   font-family: var(--font-base);
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-primary);
   background: rgba(0, 102, 250, 0.08);
   border: 1px solid rgba(0, 102, 250, 0.15);
@@ -167,6 +167,7 @@
 .qtyHint {
   font-family: var(--font-base);
   font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-text-muted-dark);
   font-weight: 500;
 }
@@ -178,10 +179,12 @@
 }
 
 .qtyBtn {
+  min-height: 44px;
   padding: 9px 10px;
   font-family: var(--font-heading);
   font-size: 12.5px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-text-muted-dark);
   background-color: var(--color-bg-subtle);
   border: 1px solid rgba(3, 44, 119, 0.1);
@@ -234,14 +237,51 @@
   transform: scale(1.15);
 }
 
-/* Custom Dropdown */
+/* Custom Dropdown + Isometric Box Illustration */
+.boxSelectorRow {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.boxIllustrationCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid rgba(3, 44, 119, 0.1);
+  border-radius: 6px;
+}
+
+.boxIllustrationCard svg {
+  width: 76px;
+  height: 54px;
+  display: block;
+}
+
+.boxDimensionsText {
+  font-family: var(--font-base);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-text-muted-dark);
+  text-align: center;
+  line-height: 1.2;
+}
+
 .customSelectWrapper {
   position: relative;
   width: 100%;
+  display: flex;
 }
 
 .selectInput {
   width: 100%;
+  min-height: 44px;
   padding: 12px 16px;
   padding-right: 40px;
   font-family: var(--font-base);
@@ -273,13 +313,15 @@
 .selectArrow {
   position: absolute;
   right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
   pointer-events: none;
   color: var(--color-text-muted-dark);
   transition: transform 0.2s var(--ease-spring), color 0.2s var(--ease-spring);
 }
 
 .arrowOpen {
-  transform: rotate(180deg);
+  transform: translateY(-50%) rotate(180deg);
   color: var(--color-accent);
 }
 
@@ -307,6 +349,14 @@
 }
 
 .dropdownOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  background: transparent;
+  border: none;
   padding: 11px 14px;
   font-family: var(--font-base);
   font-weight: 500;
@@ -315,6 +365,13 @@
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.optionDimensions {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-text-muted-dark);
 }
 
 .dropdownOption:hover {
@@ -349,6 +406,7 @@
   font-family: var(--font-base);
   font-size: 12px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-text-dark);
 }
 
@@ -427,6 +485,7 @@
 .resultSubtext {
   font-family: var(--font-base);
   font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-text-muted-dark);
   line-height: 1.4;
   margin-top: 2px;
@@ -435,7 +494,6 @@
 .polyvedaResult {
   background: #031433;
   border: 1px solid rgba(0, 102, 250, 0.25);
-  box-shadow: 0 8px 32px rgba(3, 20, 51, 0.16);
 }
 
 .polyvedaResult .resultLabel {
@@ -444,7 +502,6 @@
 
 .polyvedaResult .resultPrice {
   color: #38BDF8;
-  text-shadow: 0 0 20px rgba(0, 102, 250, 0.5);
 }
 
 .polyvedaResult .perTripUnit {
@@ -465,26 +522,148 @@
   font-family: var(--font-heading);
   font-size: 11.5px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 4px;
 }
 
-.savingsPillNeutral {
-  margin-top: 8px;
+/* Environmental Preservation Impact Chart */
+.envImpactCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background-color: rgba(16, 185, 129, 0.04);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  border-radius: 8px;
+}
+
+.envHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.envTitle {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #064E3B;
+}
+
+.envBadge {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #064E3B;
+  background-color: rgba(16, 185, 129, 0.16);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.envLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
   display: inline-flex;
   align-items: center;
-  width: fit-content;
-  background-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.85);
-  font-family: var(--font-heading);
+  gap: 6px;
+  font-family: var(--font-base);
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 4px;
+  color: var(--color-text-muted-dark);
+}
+
+.legendSwatchCardboard {
+  width: 14px;
+  height: 2px;
+  border-top: 2px dashed #EF4444;
+  display: inline-block;
+}
+
+.legendSwatchPolyveda {
+  width: 14px;
+  height: 2.5px;
+  background-color: #059669;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legendSwatchSaved {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.envChartWrap {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(3, 44, 119, 0.08);
+  border-radius: 6px;
+  padding: 6px 8px 4px;
+}
+
+.envChartWrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.envMetricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.envMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(5, 150, 105, 0.14);
+  border-radius: 6px;
+}
+
+.envMetricValue {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #065F46;
+  line-height: 1.2;
+}
+
+.envMetricLabel {
+  font-family: var(--font-base);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted-dark);
+}
+
+.envFootnote {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #065F46;
+  line-height: 1.4;
 }
 
 @media (max-width: 992px) {
@@ -505,9 +684,17 @@
 }
 
 @media (max-width: 540px) {
+  .boxSelectorRow {
+    grid-template-columns: 1fr;
+  }
+
   .resultsGrid {
     grid-template-columns: 1fr;
     gap: var(--spacing-3);
+  }
+
+  .envMetricsGrid {
+    grid-template-columns: 1fr;
   }
 
   .qtyPresets {

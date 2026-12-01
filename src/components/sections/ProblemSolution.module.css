@@ -31,20 +31,14 @@
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
   font-family: var(--font-base);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-primary);
-  margin-bottom: 16px;
-  background: rgba(0, 71, 187, 0.06);
-  padding: 4px 12px;
-  border-radius: 9999px;
-  border: 1px solid rgba(0, 71, 187, 0.14);
+  margin-bottom: 14px;
 }
 
 .header h2 {
@@ -78,10 +72,7 @@
   max-height: calc(100dvh - clamp(16px, 2.4vh, 28px) - var(--stack-offset, 0px) - 20px);
   background: #FFFFFF;
   border: 1px solid rgba(3, 44, 119, 0.12);
-  border-radius: 18px;
-  box-shadow: 
-    0 -4px 20px rgba(3, 44, 119, 0.04),
-    0 16px 44px rgba(3, 44, 119, 0.08);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -91,16 +82,14 @@
 
 .stackCard:hover {
   border-color: rgba(0, 71, 187, 0.28);
-  box-shadow: 
-    0 -4px 20px rgba(3, 44, 119, 0.06),
-    0 24px 56px rgba(0, 71, 187, 0.12);
+  box-shadow: 0 20px 48px rgba(0, 71, 187, 0.12);
 }
 
 .cardInner {
   display: flex;
   flex-direction: column;
   position: relative;
-  background: radial-gradient(circle at 90% 10%, rgba(0, 71, 187, 0.03) 0%, transparent 60%);
+  background: #FFFFFF;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -131,12 +120,12 @@
   font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
   color: #FFFFFF;
   background: #0047BB;
   padding: 3px 10px;
-  border-radius: 6px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(0, 71, 187, 0.3);
+  border-radius: 4px;
+  letter-spacing: 0.04em;
 }
 
 .cardCategory {
@@ -192,7 +181,7 @@
 .benchmarkItem {
   background: rgba(3, 44, 119, 0.025);
   border: 1px solid rgba(3, 44, 119, 0.08);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 8px 12px;
   position: relative;
   overflow: hidden;
@@ -244,6 +233,7 @@
   font-family: var(--font-heading);
   font-size: 13.5px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
   color: #0047BB;
   letter-spacing: -0.2px;
   transition: color 0.3s ease;
@@ -259,7 +249,7 @@
   height: clamp(190px, 20vw, 260px);
   background-color: rgba(3, 44, 119, 0.02);
   border: 1px solid rgba(3, 44, 119, 0.1);
-  border-radius: 12px;
+  border-radius: 10px;
   position: relative;
   display: flex;
   align-items: center;
@@ -313,15 +303,15 @@
   bottom: 12px;
   left: 14px;
   font-family: var(--font-heading);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.08em;
   color: #0047BB;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid rgba(0, 71, 187, 0.2);
-  box-shadow: 0 2px 8px rgba(3, 44, 119, 0.06);
   z-index: 2;
 }
 

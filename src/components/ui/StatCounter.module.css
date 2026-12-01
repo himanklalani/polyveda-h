@@ -16,6 +16,7 @@
   font-family: var(--font-heading);
   font-size: clamp(52px, 8vw, 96px);
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -3px;
   line-height: 1;
   color: var(--color-accent);

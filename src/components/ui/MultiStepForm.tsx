@@ -30,6 +30,7 @@ interface MultiStepFormProps {
 export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepFormProps) {
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [submitError, setSubmitError] = useState('');
   
   const [answers, setAnswers] = useState<StepAnswers>({
     industry: '',
@@ -62,6 +63,7 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('submitting');
+    setSubmitError('');
     
     const finalIndustry = answers.industry === 'Other' ? answers.customIndustry : answers.industry;
     const finalChallenge = answers.primaryChallenge === 'Other' ? answers.customPrimaryChallenge : answers.primaryChallenge;
@@ -90,11 +92,11 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
         setStatus('success');
       } else {
         const errorData = await res.json();
-        alert(errorData.error || 'Failed to submit. Please try again.');
+        setSubmitError(errorData.error || 'Failed to submit. Please try again.');
         setStatus('idle');
       }
-    } catch (error) {
-      alert('Network error. Please check your connection.');
+    } catch {
+      setSubmitError('Network error. Please check your connection.');
       setStatus('idle');
     }
   };
@@ -255,7 +257,7 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                         name="projectDetails"
                         className={styles.textarea} 
                         rows={5} 
-                        placeholder="Describe your load requirements, dimensions, or current packaging pain points..."
+                        placeholder="Describe your load requirements, dimensions, or current packaging pain points"
                         value={answers.projectDetails}
                         onChange={(e) => updateAnswer('projectDetails', e.target.value)}
                       />
@@ -305,8 +307,13 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                         required 
                       />
                     </div>
+                    {submitError && (
+                      <div role="alert" className={styles.formError}>
+                        {submitError}
+                      </div>
+                    )}
                     <Button type="submit" disabled={status === 'submitting'} className={styles.submitBtn}>
-                      {status === 'submitting' ? 'Submitting...' : 'Request Quote'}
+                      {status === 'submitting' ? 'Submitting' : 'Request Quote'}
                     </Button>
                   </motion.div>
                 )}

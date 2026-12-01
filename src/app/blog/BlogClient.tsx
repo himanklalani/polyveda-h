@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import styles from './page.module.css';
@@ -70,10 +71,12 @@ export default function BlogPage({ posts }: { posts: any[] }) {
               </div>
               {featured.coverImage && (
                 <div className={styles.featuredImage}>
-                  <img
+                  <Image
                     src={featured.coverImage}
                     alt={featured.title}
-                    style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: '4px' }}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    style={{ objectFit: 'cover' }}
                   />
                 </div>
               )}
@@ -104,10 +107,12 @@ export default function BlogPage({ posts }: { posts: any[] }) {
                 <Link href={`/blog/${post.slug}`} className={styles.card}>
                   {post.coverImage && (
                     <div className={styles.cardImage}>
-                      <img
+                      <Image
                         src={post.coverImage}
                         alt={post.title}
-                        style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        style={{ objectFit: 'cover' }}
                       />
                     </div>
                   )}

@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import styles from './Capabilities.module.css';
 
@@ -15,7 +16,7 @@ const STEPS = [
   { 
     num: '02', 
     title: 'Custom Die-Cutting', 
-    body: 'Flatbed and rotary die-cutting machines hold exact tolerances for complex shapes. Intricate folds, precision locking tabs, custom internal dividers — every cut is engineered around the flute orientation to preserve structural integrity.',
+    body: 'Flatbed and rotary die-cutting machines hold exact tolerances for complex shapes. Intricate folds, precision locking tabs, and custom internal dividers are all engineered around the flute orientation to preserve structural integrity.',
     image: '/capabilities/custom_die_cutting.jpg'
   },
   { 
@@ -57,8 +58,13 @@ function TimelineItem({ step, i }: { step: typeof STEPS[0]; i: number }) {
         
         {/* Image */}
         <div className={styles.imageContent}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={step.image} alt={step.title} className={styles.stepImage} />
+          <Image
+            src={step.image}
+            alt={step.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 42vw"
+            className={styles.stepImage}
+          />
           <div className={styles.imageHud} />
         </div>
       </div>
@@ -178,7 +184,7 @@ export default function CapabilitiesPage() {
       <section className={styles.cta}>
         <div className={styles.container}>
           <h2 className={styles.ctaHeading}>Have a complex packaging challenge?</h2>
-          <p className={styles.ctaSub}>Send us your component. We'll build a prototype that solves it.</p>
+          <p className={styles.ctaSub}>Send us your component. We&apos;ll build a prototype that solves it.</p>
           <Link href="/contact" className={styles.ctaBtn}>Request a prototype</Link>
         </div>
       </section>

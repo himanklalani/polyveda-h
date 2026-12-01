@@ -21,17 +21,23 @@
   border-bottom: 1px solid rgba(11, 18, 21, 0.08);
 }
 .stepIndicator {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--color-accent);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
 }
 .backButton {
   background: none;
   border: none;
   color: var(--color-text-muted-dark);
   font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
   cursor: pointer;
   transition: color 150ms ease;
   font-family: var(--font-base);
@@ -67,34 +73,24 @@
   background-color: var(--color-bg-light);
   border: 1px solid rgba(11, 18, 21, 0.15);
   padding: var(--spacing-3);
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--color-text-dark);
   font-family: var(--font-base);
   font-size: 15px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: all 0.5s var(--ease-spring);
-  box-shadow: 
-    0 0 0 4px rgba(11, 18, 21, 0.02),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-spring);
 }
 .optionTile:hover {
   border-color: var(--color-primary);
   background-color: rgba(0, 102, 250, 0.04);
   transform: translateY(-2px);
-  box-shadow: 
-    0 0 0 4px rgba(0, 102, 250, 0.08),
-    0 8px 16px rgba(0, 0, 0, 0.05),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 .activeTile {
   border-color: var(--color-primary);
   background-color: rgba(0, 102, 250, 0.08);
   color: var(--color-primary);
-  box-shadow: 
-    0 0 0 4px rgba(0, 102, 250, 0.15),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 .customInputWrapper {
   display: flex;
@@ -133,6 +129,20 @@
   margin-top: auto;
   align-self: flex-start;
 }
+.formError {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background-color: rgba(239, 68, 68, 0.08);
+  color: #B91C1C;
+  font-family: var(--font-base);
+  font-size: 14px;
+  font-weight: 500;
+}
+.themeDark .formError {
+  color: #FCA5A5;
+  background-color: rgba(239, 68, 68, 0.16);
+}
 .successState {
   display: flex;
   flex-direction: column;
@@ -162,25 +172,17 @@
 .themeDark .progressHeader { border-bottom-color: rgba(255,255,255,0.1); }
 .themeDark .optionTile {
   background-color: rgba(0, 0, 0, 0.2);
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
   color: var(--color-text-light);
-  box-shadow: 
-    0 0 0 4px rgba(255, 255, 255, 0.02),
-    inset 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 .themeDark .optionTile:hover {
   border-color: var(--color-primary);
-  box-shadow: 
-    0 0 0 4px rgba(0, 102, 250, 0.15),
-    0 8px 16px rgba(0, 0, 0, 0.2),
-    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  background-color: rgba(0, 102, 250, 0.1);
 }
 .themeDark .activeTile {
   border-color: var(--color-primary);
   color: #38BDF8;
-  box-shadow: 
-    0 0 0 4px rgba(0, 102, 250, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  background-color: rgba(0, 102, 250, 0.16);
 }
 .themeDark .textarea {
   background-color: rgba(0, 0, 0, 0.2);
