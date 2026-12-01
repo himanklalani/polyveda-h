@@ -46,7 +46,7 @@ export default function SustainabilityClient() {
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
             transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}
           >
-            Switching from single-use corrugated cardboard to Polyveda&apos;s Returnable Transit Packaging (RTP) eliminates tons of supply chain waste while dramatically lowering long-term packaging costs.
+            Switching from single-use corrugated cardboard to Polyveda&apos;s reusable PP corrugated packaging eliminates tons of supply chain waste while dramatically lowering long-term packaging costs.
           </motion.p>
 
           <div className={styles.impactRow}>
@@ -137,7 +137,7 @@ export default function SustainabilityClient() {
       <section className={styles.ctaSection}>
         <div className={styles.container}>
           <h2 className={styles.ctaTitle}>Ready to audit your packaging waste?</h2>
-          <p className={styles.ctaText}>Contact our engineering team to calculate the ROI and carbon reduction of switching your logistics loop to Polyveda RTP.</p>
+          <p className={styles.ctaText}>Contact our engineering team to calculate the ROI and carbon reduction of moving your logistics loop to reusable PP packaging.</p>
           <Link href="/contact" className={styles.ctaButton}>Request an Audit</Link>
         </div>
       </section>

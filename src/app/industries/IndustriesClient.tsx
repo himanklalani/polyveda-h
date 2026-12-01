@@ -15,9 +15,9 @@ const INDUSTRIES = [
     title: 'Automotive', 
     headline: 'Just-In-Time means zero tolerance for damaged parts.', 
     body1: 'Engine blocks, transmission gears, and alternators. The components that feed assembly lines are heavy, irregularly shaped, and expensive to replace. Standard cardboard collapses under load and absorbs moisture, which corrodes metal surfaces in transit.', 
-    body2: 'Our PP returnable crates are rated for these loads. Paired with custom die-cut dividers, they eliminate metal-on-metal contact and deliver consistent part presentation to robotic assembly systems.', 
+    body2: 'Our multi-trip PP crates are rated for these loads. Paired with custom die-cut dividers, they eliminate metal-on-metal contact and deliver consistent part presentation to robotic assembly systems.', 
     stat: '60 cycles', 
-    statLabel: 'Typical RTP service life per unit',
+    statLabel: 'Typical multi-trip service life per unit',
     image: '/industries/automotive.jpg'
   },
   { 
@@ -68,8 +68,8 @@ const INDUSTRIES = [
     id: 'logistics', 
     icon: Briefcase, 
     title: 'Business Workflow', 
-    headline: 'Returnable packaging is a system, not a product.', 
-    body1: "The real saving isn't the crate itself. It's eliminating the procurement cycle that buys fresh cardboard every week. Companies that switch to RTP typically see packaging costs fall 30–40% in year one.", 
+    headline: 'Reusable PP packaging is a system, not a product.', 
+    body1: "The real saving isn't the crate itself. It's eliminating the procurement cycle that buys fresh cardboard every week. Companies that switch to reusable PP typically see packaging costs fall 30–40% in year one.", 
     body2: 'We design the full loop: outbound crate, return journey, wash cycle, redeployment. Collapsible designs cut return freight volumes by 80%. Custom printing enables fleet-wide asset tracking.', 
     stat: '30–40%', 
     statLabel: 'Typical packaging cost reduction in first year',

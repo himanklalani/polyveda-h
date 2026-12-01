@@ -13,13 +13,13 @@ export interface EditorialPost {
 
 export const editorialBlogPosts: EditorialPost[] = [
   {
-    slug: 'when-returnable-pp-beats-cardboard-on-cost',
-    title: 'When Returnable PP Corrugated Beats Cardboard on Unit Economics',
+    slug: 'when-reusable-pp-beats-cardboard-on-cost',
+    title: 'When Reusable PP Corrugated Beats Cardboard on Unit Economics',
     category: 'Logistics',
     excerpt:
       'Single-use cartons stay cheaper only when boxes never come back. On closed-loop factory routes, corrugated polypropylene pays back its upfront tooling within the first circulation cycle.',
     coverImage: '/polyveda_facility.jpg',
-    metaTitle: 'Returnable PP Corrugated vs Cardboard Cost Math | Polyveda',
+    metaTitle: 'Reusable PP Corrugated vs Cardboard Cost Math | Polyveda',
     metaDescription:
       'How closed-loop PP corrugated boxes compare against single-use cardboard on cycle count, moisture damage, and 1:4 fold-flat return freight.',
     published: true,
@@ -35,7 +35,7 @@ export const editorialBlogPosts: EditorialPost[] = [
       <p>A rigid plastic crate that ships empty back to the plant wastes trailer space. Collapsible PP corrugated boxes and heavy-duty trunks fold flat at a 1:4 return ratio, reducing return freight volume by up to 80% compared with rigid fixed-wall containers.</p>
 
       <h3>Checks before switching a route</h3>
-      <p>Returnable transit packaging (RTP) works best when you control the reverse path and asset tracking. Before replacing paper on a lane, confirm average monthly trip count, storage exposure to forklift rain aprons, and barcoding or stencil rules for empty backhauls.</p>
+      <p>Multi-trip PP packaging works best when you control the reverse path and asset tracking. Before replacing paper on a lane, confirm average monthly trip count, storage exposure to forklift rain aprons, and barcoding or stencil rules for empty backhauls.</p>
 
       <div class="article-cta">
         <h3>Model your lane savings</h3>

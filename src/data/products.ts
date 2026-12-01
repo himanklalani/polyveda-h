@@ -75,9 +75,9 @@ export const productsData: Product[] = [
     category: 'Heavy-Duty',
     tagline: 'Industrial strength. Reusable by design.',
     description: 'Collapsible heavy-duty trunks fitted with custom handles, lids, and EVA/EPE foam padding. Built for just-in-time automotive supply chains.',
-    longDescription: 'When transporting heavy automotive components, metal castings, or bulk raw materials, Polyveda PP Trunks & Crates offer unparalleled strength-to-weight performance. Reinforced with metal or hard plastic corner extrusions, these returnable plastic crates withstand immense stacking pressure. The interiors can be customized with cross-link PE or EVA foam dunnage to protect class-A surfaces during every transit cycle.',
+    longDescription: 'When transporting heavy automotive components, metal castings, or bulk raw materials, Polyveda PP Trunks & Crates offer unparalleled strength-to-weight performance. Reinforced with metal or hard plastic corner extrusions, these reusable plastic crates withstand immense stacking pressure. The interiors can be customized with cross-link PE or EVA foam dunnage to protect class-A surfaces during every transit cycle.',
     image: 'https://res.cloudinary.com/kouanazg/image/upload/f_auto,q_auto/v1782977438/Corrugated_polypropylene_trunks___2K_202607011117_mwdigt.jpg',
-    metaTitle: 'PP Trunks & Crates | Heavy-Duty Returnable Packaging | Polyveda',
+    metaTitle: 'PP Trunks & Crates | Heavy-Duty Reusable Packaging | Polyveda',
     metaDescription: 'Heavy-duty PP corrugated crates and trunks for automotive and industrial use. Load capacity up to 500kg. Collapsible, reusable, and reinforced. Made in India.',
     specs: [
       { label: 'Load Capacity', value: 'Up to 500kg (Depending on design)' },

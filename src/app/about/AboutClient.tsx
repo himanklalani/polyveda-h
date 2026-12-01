@@ -107,7 +107,7 @@ export default function AboutPage() {
             <StatCounter
               value="80%"
               label="Return freight volume saved"
-              note="With our collapsible RTP designs"
+              note="With our collapsible PP designs"
             />
             <StatCounter
               value="100%"
@@ -206,7 +206,7 @@ export default function AboutPage() {
               Ready to stop buying boxes?
             </motion.h2>
             <motion.p className={styles.ctaSub} variants={fadeUp} custom={1}>
-              Talk to our team about a returnable packaging system built around your load.
+              Talk to our team about a reusable PP packaging system built around your load.
             </motion.p>
             <motion.div variants={fadeUp} custom={2}>
               <Link href="/contact" className={styles.ctaBtn}>Talk to an engineer</Link>

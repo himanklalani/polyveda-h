@@ -7,11 +7,11 @@ import { editorialBlogPosts } from '@/data/blogPosts';
 export const metadata: Metadata = {
   title: 'Engineering Insights & Blog | Polyveda',
   description:
-    'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and returnable logistics.',
+    'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and closed-loop factory logistics.',
   openGraph: {
     title: 'Engineering Insights & Blog | Polyveda',
     description:
-      'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and returnable logistics.',
+      'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and closed-loop factory logistics.',
     url: 'https://polyveda.com/blog',
   },
 };

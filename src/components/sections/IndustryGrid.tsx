@@ -8,12 +8,12 @@ import { motion, useInView, useMotionValue, animate, useTransform, MotionValue }
 import { HardHat, Briefcase, Car, ShoppingCart, Cpu, ShieldPlus } from 'lucide-react';
 
 const industries = [
-  { id: 'automotive',   title: 'Automotive',       desc: 'Returnable packaging for just-in-time delivery systems.',            icon: Car },
+  { id: 'automotive',   title: 'Automotive',       desc: 'Heavy-duty multi-trip crates for just-in-time assembly.',          icon: Car },
   { id: 'ecommerce',    title: 'E-Commerce',        desc: 'Lightweight shipping containers reducing freight costs.',             icon: ShoppingCart },
   { id: 'electronics',  title: 'Electronics',       desc: 'ESD-safe conductive PP boxes and anti-static trays.',                icon: Cpu },
   { id: 'healthcare',   title: 'Healthcare',        desc: 'Food-grade PP boxes with water-resistant surfaces.',                 icon: ShieldPlus },
   { id: 'construction', title: 'Construction',      desc: 'Heavy-duty impact resistant corrugated sheets for site protection.', icon: HardHat },
-  { id: 'logistics',    title: 'Business Workflow', desc: 'Streamlined B2B logistics and automated returnable supply chains.',  icon: Briefcase },
+  { id: 'logistics',    title: 'Business Workflow', desc: 'Streamlined B2B logistics and closed-loop supply chains.',           icon: Briefcase },
 ];
 
 const TOTAL = industries.length;

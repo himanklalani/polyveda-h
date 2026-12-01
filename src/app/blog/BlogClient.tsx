@@ -78,7 +78,7 @@ export default function BlogClient({ posts }: { posts: BlogPostItem[] }) {
                 Notes from the factory floor.
               </h1>
               <p className={styles.subtitle}>
-                Practical engineering specifications, material trade-offs, and loop economics behind returnable polypropylene packaging.
+                Practical engineering specifications, material trade-offs, and loop economics behind reusable polypropylene packaging.
               </p>
             </div>
 

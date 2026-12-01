@@ -183,12 +183,12 @@ export default function PostEditor({ postId }: { postId?: string }) {
 
       <form onSubmit={handleSubmit} className={styles.editorForm}>
         <div className={styles.formGroup}>
-          <label>Title <span className={styles.hint}>(e.g., How Returnable Packaging Reduces TCO)</span></label>
+          <label>Title <span className={styles.hint}>(e.g., How Reusable PP Packaging Reduces TCO)</span></label>
           <input name="title" value={formData.title} onChange={handleChange} required placeholder="Enter the main headline of your blog post" />
         </div>
 
         <div className={styles.formGroup}>
-          <label>Slug <span className={styles.hint}>(Auto-generated from title if left blank. e.g., returnable-packaging-tco)</span></label>
+          <label>Slug <span className={styles.hint}>(Auto-generated from title if left blank. e.g., reusable-pp-packaging-tco)</span></label>
           <input name="slug" value={formData.slug} onChange={handleChange} placeholder="Custom URL slug (optional)" />
         </div>
 
@@ -268,12 +268,12 @@ export default function PostEditor({ postId }: { postId?: string }) {
 
         <div className={styles.formGroup}>
           <label>SEO Meta Title <span className={styles.hint}>(What shows up in Google search tabs. Keep under 60 chars)</span></label>
-          <input name="metaTitle" value={formData.metaTitle} onChange={handleChange} required placeholder="e.g., Polyveda | Returnable Packaging TCO Guide" />
+          <input name="metaTitle" value={formData.metaTitle} onChange={handleChange} required placeholder="e.g., Polyveda | Reusable PP Packaging TCO Guide" />
         </div>
 
         <div className={styles.formGroup}>
           <label>SEO Meta Description <span className={styles.hint}>(What shows up under the link in Google/LinkedIn. Keep under 160 chars)</span></label>
-          <textarea name="metaDescription" value={formData.metaDescription} onChange={handleChange} required placeholder="e.g., Learn how switching to PP Corrugated returnable packaging can cut your logistics costs while improving ESG compliance." />
+          <textarea name="metaDescription" value={formData.metaDescription} onChange={handleChange} required placeholder="e.g., Learn how switching to PP Corrugated reusable packaging can cut your logistics costs while improving ESG compliance." />
         </div>
 
         <div className={`${styles.formGroup} ${styles.checkbox}`}>

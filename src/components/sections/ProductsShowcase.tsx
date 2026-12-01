@@ -97,7 +97,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>PP Corrugated Boxes</h3>
                     <p className={styles.description}>
-                      Moisture-proof returnable boxes that survive 50+ factory trips and cut packaging spend dramatically.
+                      Waterproof multi-trip boxes built for 50+ factory runs.
                     </p>
                   </div>
                   <span className={styles.arrowCircle} aria-hidden="true">

@@ -72,7 +72,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            Polyveda · Returnable Packaging
+            Polyveda · Reusable PP Systems
           </motion.span>
 
           <motion.h1
