@@ -7,6 +7,7 @@ import { IndustryGrid } from "@/components/sections/IndustryGrid";
 import { ProductsShowcase } from "@/components/sections/ProductsShowcase";
 import { CtaStrip } from "@/components/sections/CtaStrip";
 import { TcoCalculator } from "@/components/sections/TcoCalculator";
+import { LifecycleShowcase } from "@/components/sections/LifecycleShowcase";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <ProductsShowcase />
       <CtaStrip />
       <TcoCalculator />
+      <LifecycleShowcase />
       <KineticFlow />
       <ScrollSyncedText />
       <ScrollZoomReveal />

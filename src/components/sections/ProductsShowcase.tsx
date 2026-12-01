@@ -71,7 +71,7 @@ export function ProductsShowcase() {
         };
 
   return (
-    <section className={styles.section}>
+    <section id="products-showcase" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
           <h2 className={styles.heading}>The complete PP packaging lineup, built to reuse.</h2>
