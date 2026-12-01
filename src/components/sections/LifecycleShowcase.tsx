@@ -20,28 +20,28 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
     num: '01',
     label: 'Extrude Twin-Wall PP',
     spec: '2mm – 20mm',
-    detail: 'Waterproof virgin or recycled polypropylene corrugated sheet extruded with structural flutes.',
+    detail: 'Waterproof virgin or recycled PP sheet extruded with structural flutes.',
   },
   {
     id: 'fabricate',
     num: '02',
     label: 'CNC Cut & Ultrasonic Seal',
     spec: '±0.5mm Fit',
-    detail: 'Automated CNC cavities and welded edges eliminate glue joints and open paper fibers.',
+    detail: 'CNC cavities and welded seams remove glue and open paper dust.',
   },
   {
     id: 'circulate',
     num: '03',
     label: 'Closed-Loop Transit',
     spec: '50+ Trips',
-    detail: 'Runs through wet docks, cleanrooms, and factory shuttles where cartons crush or soak.',
+    detail: 'Survives wet docks, cleanrooms, and automated factory shuttles.',
   },
   {
     id: 'recycle',
     num: '04',
     label: 'Fold Flat & Regrind',
     spec: '1:4 Return',
-    detail: 'Collapses flat for return freight and shreds into Category 5 feedstock after retirement.',
+    detail: 'Folds flat for return trucks, then regrinds into Category 5 sheet.',
   },
 ];
 
@@ -57,10 +57,10 @@ export function LifecycleShowcase() {
           <div className={styles.copyCol}>
             <span className={styles.eyebrow}>Closed-Loop Process</span>
             <h2 className={styles.heading}>
-              Four stages from extruded sheet to circular regrind.
+              From extruded sheet to circular regrind.
             </h2>
             <p className={styles.sub}>
-              Select any stage to inspect how our twin-wall polypropylene boards move through fabrication, plant shuttles, collapsed return freight, and end-of-life granulation.
+              Click any stage to inspect the twin-wall PP loop.
             </p>
 
             <div className={styles.stageList} role="tablist" aria-label="Lifecycle stages">

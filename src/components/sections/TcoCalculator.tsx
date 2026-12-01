@@ -204,10 +204,10 @@ export function TcoCalculator() {
         <div className={styles.leftCol}>
           <h2 className={styles.heading}>Stop Repurchasing. Start Reusing.</h2>
           <p className={styles.description}>
-            Cardboard costs ₹{selectedTier.cardboardCost} on every single dispatch, totaling ₹
-            {totalCardboardSpend.toLocaleString('en-IN')} over {trips} trips for a {quantity.toLocaleString('en-IN')}-box fleet.
-            Reusable Polyveda PP corrugated boxes cut your per-trip cost to ₹{polyvedaCostPerTrip.toFixed(1)}, saving{' '}
-            {savingsPercent}% right from {trips} trips onward.
+            Cardboard costs ₹{selectedTier.cardboardCost} per dispatch (₹
+            {totalCardboardSpend.toLocaleString('en-IN')} over {trips} trips across{' '}
+            {quantity.toLocaleString('en-IN')} boxes). Polyveda PP drops per-trip cost to ₹
+            {polyvedaCostPerTrip.toFixed(1)}, saving {savingsPercent}%.
           </p>
 
           {/* Technical Lifecycle Comparison Schematic */}

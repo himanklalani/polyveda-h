@@ -61,7 +61,7 @@ export function KineticFlow() {
         <div className={styles.header}>
           <h2 className={styles.heading}>Six reasons teams replace cardboard</h2>
           <p className={styles.subheading}>
-            Built from real floor challenges across automotive plants, pharma cold chains, and busy warehouses.
+            Common failure points across plants, cold chains, and warehouses.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export function KineticFlow() {
             className={`${styles.card} ${styles.cardDarkAnchor}`}
           >
             <p className={styles.anchorStatement}>
-              We work with plant managers, warehouse heads, and buyers across India. The same six packaging failures come up every time.
+              Across plant floors and warehouses, the same six paper carton failures repeat every dispatch.
             </p>
             <span className={styles.anchorCaption}>Where single-use cardboard fails</span>
           </motion.div>
@@ -91,7 +91,7 @@ export function KineticFlow() {
               </div>
               <h3 className={styles.cardTitle}>Higher repeat cost</h3>
               <p className={styles.cardDesc}>
-                Buying single-use cartons on every shipment empties budgets quickly across 50+ return trips.
+                Rebuying cartons every dispatch compounds quickly across 50+ return trips.
               </p>
             </div>
             <div className={styles.artHeroWrap} aria-hidden="true">
@@ -169,7 +169,7 @@ export function KineticFlow() {
               </div>
               <h3 className={styles.cardTitle}>Return space saved</h3>
               <p className={styles.cardDesc}>
-                Boxes fold flat in seconds after unloading, fitting 4× more empties on every return truck.
+                Fold flat after unloading to fit 4× more empties per return truck.
               </p>
             </div>
             <div className={styles.artWideWrap} aria-hidden="true">

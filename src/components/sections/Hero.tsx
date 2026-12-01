@@ -72,7 +72,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            Polyveda · Industrial Returnable Systems
+            Polyveda · Returnable Packaging
           </motion.span>
 
           <motion.h1
@@ -91,7 +91,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            Twin-wall polypropylene crates, CNC-milled ESD trays, and floor protection sheets built to replace single-use cardboard across 50+ factory trips.
+            Reusable twin-wall PP crates, CNC-cut ESD trays, and floor sheets built for 50+ factory trips.
           </motion.p>
 
           <motion.div

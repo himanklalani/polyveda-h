@@ -38,9 +38,9 @@ export function CtaStrip() {
   return (
     <div className={styles.ctaStrip} onMouseMove={handlePointerMove}>
       <div className={styles.ctaCopy}>
-        <h2>Ready to upgrade your packaging?</h2>
+        <h2>Ready to replace cardboard?</h2>
         <p>
-          Custom PP corrugated boxes, trays, and returnable crates engineered to replace single-use cardboard.
+          Custom PP boxes, trays, and crates built for closed-loop routes.
         </p>
         <div className={styles.ctaButtons}>
           <Link href="/contact">

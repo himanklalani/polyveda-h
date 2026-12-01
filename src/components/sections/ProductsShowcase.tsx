@@ -74,9 +74,9 @@ export function ProductsShowcase() {
     <section id="products-showcase" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2 className={styles.heading}>The complete PP packaging lineup, built to reuse.</h2>
+          <h2 className={styles.heading}>The complete PP packaging lineup.</h2>
           <p className={styles.subheading}>
-            Every box, tray, crate, and sheet is custom-sized for your loads, wash cycles, and shipping lanes.
+            Custom-sized for your loads, washdowns, and lanes.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>Custom PP Trays</h3>
                     <p className={styles.description}>
-                      CNC-cut cavities and dividers built to cradle parts cleanly with zero transit shift or dust.
+                      CNC-cut cavities keeping parts clean and static-safe.
                     </p>
                   </div>
                   <span className={`${styles.arrowCircle} ${styles.arrowCircleDark}`} aria-hidden="true">
@@ -223,7 +223,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>PP Trunks &amp; Crates</h3>
                     <p className={styles.description}>
-                      Collapsible heavy-duty crates with lids, handles, and foam padding.
+                      Collapsible crates with lids and foam padding.
                     </p>
                   </div>
                   <span className={styles.arrowCircle} aria-hidden="true">
@@ -283,7 +283,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>Floor Protection Sheets</h3>
                     <p className={styles.description}>
-                      Shield marble, tile, and hardwood during heavy site renovation.
+                      Impact protection for marble, tile, and hardwood.
                     </p>
                   </div>
                   <span className={styles.arrowCircle} aria-hidden="true">
@@ -330,7 +330,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>Signage &amp; Displays</h3>
                     <p className={styles.description}>
-                      Weatherproof printed PP display boards and retail POS stands.
+                      Weatherproof printed PP boards and POS stands.
                     </p>
                   </div>
                   <span className={styles.arrowCircle} aria-hidden="true">

@@ -19,7 +19,7 @@ const CARDS: ProblemCard[] = [
     index: '01',
     category: 'Stacking Strength',
     title: 'Stack up to 5 tiers without crushing',
-    description: 'Twin-wall PP flutes distribute heavy warehouse loads evenly so containers keep their shape without bulging or collapsing.',
+    description: 'Twin-wall PP flutes distribute heavy loads without bulging or collapsing.',
     cadCode: '4.8 kN Peak Load',
     benchmarks: [
       { label: 'Load Capacity', value: '500+ kg / Unit' },
@@ -74,7 +74,7 @@ const CARDS: ProblemCard[] = [
     index: '02',
     category: 'Weather & Moisture',
     title: '100% waterproof, oil-proof, and washable',
-    description: 'Sealed polypropylene blocks rain, dock humidity, oils, and solvents while standing up to cold storage or hot factory washdowns.',
+    description: 'Sealed PP blocks rain, humidity, oils, and factory washdowns.',
     cadCode: '100% Waterproof',
     benchmarks: [
       { label: 'Water Absorption', value: '0% Waterproof' },
@@ -124,7 +124,7 @@ const CARDS: ProblemCard[] = [
     index: '03',
     category: 'Return Logistics',
     title: 'Reuse 50+ times and fold flat in seconds',
-    description: 'Boxes fold flat after delivery to cut empty return freight by 75%, replacing dozens of single-use cardboard cartons.',
+    description: 'Folds flat after delivery to cut empty return freight by 75%.',
     cadCode: '50+ Trips',
     benchmarks: [
       { label: 'Service Life', value: '50 to 80+ Trips' },
@@ -170,7 +170,7 @@ const CARDS: ProblemCard[] = [
     index: '04',
     category: 'Part Protection',
     title: 'Custom dividers & foam prevent damage',
-    description: 'Precision-cut cavities lined with high-density EVA or EPE foam hold automotive and precision parts steady without scratches.',
+    description: 'CNC cavities with EVA/EPE foam hold parts cleanly with zero scratches.',
     cadCode: 'Custom Fit',
     benchmarks: [
       { label: 'Cut Accuracy', value: '±0.5 mm Fit' },
@@ -217,7 +217,7 @@ const CARDS: ProblemCard[] = [
     index: '05',
     category: 'Cleanroom & ESD',
     title: 'Dust-free and static-safe for sensitive goods',
-    description: 'Sealed polypropylene sheds zero paper fibers and is available in conductive ESD grades for PCBs and medical components.',
+    description: 'Sheds zero paper fiber, with conductive ESD grades for PCBs and cleanrooms.',
     cadCode: 'Cleanroom Safe',
     benchmarks: [
       { label: 'Dust Shedding', value: 'Zero Fibers' },
@@ -276,7 +276,7 @@ export function ProblemSolution() {
         >
           <h2>Why teams switch from cardboard</h2>
           <p>
-            Single-use cardboard crushes under load, absorbs moisture, and creates daily waste. Polyveda PP containers hold up reliably across 50+ trips.
+            Paper crushes, soaks, and adds scrap. PP holds up across 50+ trips.
           </p>
         </motion.div>
         
