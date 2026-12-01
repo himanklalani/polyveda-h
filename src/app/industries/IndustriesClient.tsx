@@ -16,7 +16,7 @@ const INDUSTRIES = [
     body2: 'Our PP returnable crates are rated for these loads. Paired with custom die-cut dividers, they eliminate metal-on-metal contact and deliver consistent part presentation to robotic assembly systems.', 
     stat: '60 cycles', 
     statLabel: 'Typical RTP service life per unit',
-    image: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&q=80&w=1200'
+    image: '/industries/automotive.jpg'
   },
   { 
     id: 'ecommerce', 
@@ -27,18 +27,18 @@ const INDUSTRIES = [
     body2: 'Our stack-and-nest PP bins reduce empty storage volume by up to 70%. They integrate directly with ASRS robotic retrieval systems and standard Euro pallet grids.', 
     stat: '70%', 
     statLabel: 'Floor space saved when empty bins are nested',
-    image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&q=80&w=1200'
+    image: '/industries/ecommerce.jpg'
   },
   { 
     id: 'electronics', 
     icon: Cpu, 
     title: 'Electronics & Semiconductor', 
-    headline: 'One static discharge can write off a PCB worth thousands.', 
-    body1: 'Cellulose fibres from cardboard shed particles that contaminate semiconductor cleanrooms. Standard plastics build up electrostatic charge that destroys sensitive circuitry.', 
-    body2: 'Our ESD-safe packaging uses carbon-loaded PP to dissipate static charges. Sealed edges generate zero particulate matter, qualifying for Class 5 cleanroom environments.', 
-    stat: '10⁶–10⁸ Ω', 
-    statLabel: 'Surface resistance of our ESD-safe PP sheet',
-    image: 'https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&q=80&w=1200'
+    headline: 'Static-safe, dust-free protection for sensitive assemblies.', 
+    body1: 'Cardboard sheds cellulose fibres that foul SMT lines and clean areas, while ordinary plastics build up electrostatic charge that damages PCBs, sensors, and control modules in transit.', 
+    body2: 'Our carbon-loaded conductive PP corrugated bins and slotted divider trays safely dissipate static before it reaches your boards. Ultrasonically sealed edges prevent particle shedding and drop straight onto automated electronics assembly lines.', 
+    stat: '10⁴–10⁸ Ω', 
+    statLabel: 'Surface resistivity of our ESD conductive PP sheet',
+    image: '/products/prod-tray.png'
   },
   { 
     id: 'healthcare', 
@@ -49,7 +49,7 @@ const INDUSTRIES = [
     body2: 'Our food-grade PP boxes remain structurally sound from -20°C to +80°C. They withstand aggressive chemical wash-down and steam sanitization with no degradation or contamination risk.', 
     stat: '-20°C to +80°C', 
     statLabel: 'Operational temperature range, no degradation',
-    image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=1200'
+    image: '/industries/healthcare.jpg'
   },
   { 
     id: 'construction', 
@@ -60,7 +60,7 @@ const INDUSTRIES = [
     body2: 'Our PP corrugated floor protection sheets absorb impact, spread load, and leave no marks. They cut easily on-site, lay flat without adhesive, and get reused across multiple projects.', 
     stat: '0 marks', 
     statLabel: 'Non-marking — tested on marble and hardwood',
-    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=1200'
+    image: '/industries/construction.jpg'
   },
   { 
     id: 'logistics', 

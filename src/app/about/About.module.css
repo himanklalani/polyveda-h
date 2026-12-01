@@ -51,12 +51,42 @@
   font-weight: 600; letter-spacing: -1px; line-height: 1.15; color: var(--color-text-dark); margin: 0 0 40px;
 }
 .ppCards { display: grid; grid-template-columns: 1fr; gap: 2px; background: rgba(11,18,21,0.12); border-top: 1.5px solid var(--color-bg-dark); }
-.ppCard { background: #FFFFFF; padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px); }
+.ppCard {
+  background: #FFFFFF;
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ppCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FEDF0C;
+  transform: translateY(101%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+.ppCard:hover::before {
+  transform: translateY(0);
+}
 .ppCardLabel {
   display: block; font-family: var(--font-base); font-size: 11px; font-weight: 700;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 14px;
+  transition: color 0.35s ease;
 }
-.ppCardBody { font-family: var(--font-base); font-size: clamp(14px, 1.4vw, 16px); line-height: 1.7; color: var(--color-text-muted-dark); margin: 0; }
+.ppCard:hover .ppCardLabel {
+  color: #0047BB;
+}
+.ppCardBody {
+  font-family: var(--font-base); font-size: clamp(14px, 1.4vw, 16px); line-height: 1.7;
+  color: var(--color-text-muted-dark); margin: 0;
+  transition: color 0.35s ease;
+}
+.ppCard:hover .ppCardBody {
+  color: #031433;
+}
 
 /* ── Sustainability ── */
 .sustainSection { background: var(--color-bg-dark); padding: clamp(64px, 9vw, 120px) 0; }

@@ -194,10 +194,33 @@
   border: 1px solid rgba(3, 44, 119, 0.08);
   border-radius: 8px;
   padding: 8px 12px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.stackCard:hover .benchmarkItem {
+.benchmarkItem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #FEDF0C;
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.benchmarkItem:hover::before {
+  transform: translateY(0);
+}
+
+.benchmarkItem:hover {
+  border-color: rgba(254, 223, 12, 0.9);
+  transform: translateY(-2px);
+}
+
+.stackCard:hover .benchmarkItem:not(:hover) {
   border-color: rgba(0, 71, 187, 0.2);
   background: rgba(0, 71, 187, 0.04);
 }
@@ -210,6 +233,11 @@
   text-transform: uppercase;
   color: var(--color-text-muted-dark);
   margin-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.benchmarkItem:hover .bmLabel {
+  color: #031433;
 }
 
 .bmValue {
@@ -218,6 +246,11 @@
   font-weight: 700;
   color: #0047BB;
   letter-spacing: -0.2px;
+  transition: color 0.3s ease;
+}
+
+.benchmarkItem:hover .bmValue {
+  color: #031433;
 }
 
 /* ── Right Column: CAD Skeleton Stage ── */

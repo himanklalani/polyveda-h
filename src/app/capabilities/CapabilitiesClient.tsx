@@ -8,15 +8,15 @@ import styles from './Capabilities.module.css';
 const STEPS = [
   { 
     num: '01', 
-    title: 'CAD Design & Prototyping', 
-    body: 'Bring us your heaviest, most awkward component. Our engineers model a custom solution around it using CAD software and digital cutting tables. You get a fully functional physical prototype within days, well before we touch production tooling.',
-    image: '/capabilities/cad_prototyping.jpg'
+    title: 'Design & Prototyping', 
+    body: 'Bring us your heaviest, most awkward component. Our engineers model a custom solution around it using 3D design software and digital cutting tables. You get a fully functional physical prototype within days, well before we touch production tooling.',
+    image: '/capabilities/design_prototyping.jpg'
   },
   { 
     num: '02', 
     title: 'Custom Die-Cutting', 
     body: 'Flatbed and rotary die-cutting machines hold exact tolerances for complex shapes. Intricate folds, precision locking tabs, custom internal dividers — every cut is engineered around the flute orientation to preserve structural integrity.',
-    image: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&q=80&w=1200'
+    image: '/capabilities/custom_die_cutting.jpg'
   },
   { 
     num: '03', 
@@ -28,7 +28,7 @@ const STEPS = [
     num: '04', 
     title: 'Screen & Digital Printing', 
     body: 'Multi-color screen printing for high-volume runs, high-resolution digital printing for complex graphics or serialized data. UV-cured inks bond directly to the PP substrate and remain legible after years of industrial washing and harsh handling.',
-    image: 'https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&q=80&w=1200'
+    image: '/capabilities/screen_digital_printing.jpg'
   },
 ];
 
@@ -83,7 +83,7 @@ export default function CapabilitiesPage() {
         <div className={styles.container}>
           <motion.span className={styles.eyebrow} initial={{ opacity: 0 }} animate={heroInView ? { opacity: 1 } : {}} transition={{ delay: 0.1 }}>Conversion Capabilities</motion.span>
           <motion.h1 className={styles.heroTitle} initial={{ opacity: 0, y: 48 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.2 }}>
-            From CAD file<br />to factory floor.
+            From design file<br />to factory floor.
           </motion.h1>
           <motion.p className={styles.heroSub} initial={{ opacity: 0, y: 24 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}>
             Four core manufacturing processes. Each one optimized specifically for Polypropylene corrugated. We do not adapt methods from generalist sheet-metal or cardboard operations.
@@ -126,31 +126,23 @@ export default function CapabilitiesPage() {
             
             <motion.div className={styles.bentoCard}
               initial={{ opacity: 0, scale: 0.95 }} animate={specsInView ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.1 }}>
+              <div className={styles.cardFill} aria-hidden="true" />
               <div className={styles.bentoIcon}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
               </div>
               <h3>Thickness Range</h3>
-              <p className={styles.bentoLargeText}>2mm - 20mm</p>
+              <div className={styles.bentoLargeText}>2mm – 20mm</div>
               <p>Available in various grammages (GSM) to balance structural integrity with overall tare weight.</p>
             </motion.div>
 
-            <motion.div className={`${styles.bentoCard} ${styles.bentoCardDark}`}
-              initial={{ opacity: 0, scale: 0.95 }} animate={specsInView ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.2 }}>
-              <h3>Color Systems</h3>
-              <div className={styles.colorSwatches}>
-                <div className={styles.swatch} style={{ backgroundColor: '#1A365D' }} title="Blue" />
-                <div className={styles.swatch} style={{ backgroundColor: '#171923' }} title="Black" />
-                <div className={styles.swatch} style={{ backgroundColor: '#718096' }} title="Grey" />
-                <div className={styles.swatch} style={{ backgroundColor: '#C53030' }} title="Red" />
-                <div className={styles.swatch} style={{ backgroundColor: '#F7FAFC' }} title="White" />
-              </div>
-              <p>Standard and custom pantone matching available for visual factory (5S) and brand compliance.</p>
-            </motion.div>
-
             <motion.div className={styles.bentoCard}
-              initial={{ opacity: 0, scale: 0.95 }} animate={specsInView ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.3 }}>
+              initial={{ opacity: 0, scale: 0.95 }} animate={specsInView ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.2 }}>
+              <div className={styles.cardFill} aria-hidden="true" />
+              <div className={styles.bentoIcon}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
               <h3>Surface Treatment</h3>
-              <p className={styles.bentoLargeText}>Corona Treated</p>
+              <div className={styles.bentoLargeText}>Corona Treated</div>
               <p>All sheets are electrically treated to increase surface energy, allowing screen and digital inks to bond permanently to the substrate.</p>
             </motion.div>
 
