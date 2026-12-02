@@ -180,6 +180,19 @@
   pointer-events: none;
 }
 
+.mobileParallaxLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mobileAmbientSheen,
+.mobileTelemetryPill {
+  display: none;
+}
+
 .imageScrim {
   position: absolute;
   inset: 0;
@@ -344,15 +357,20 @@
 @media (max-width: 768px) {
   .section {
     height: auto;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     padding: 52px 16px;
+    box-sizing: border-box;
   }
 
   .stickyContainer {
     position: relative;
     height: auto;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     padding: 0;
+    overflow: visible;
   }
 
   .centerSpacer,
@@ -362,6 +380,7 @@
 
   .sideTextContainer {
     width: 100%;
+    min-width: 0;
     text-align: center !important;
     gap: 0;
   }
@@ -374,33 +393,126 @@
   .imageContainer {
     position: relative;
     inset: auto;
-    width: 92%;
+    width: 100%;
+    max-width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     margin: 0 auto;
     border-radius: 22px;
     clip-path: none !important;
     pointer-events: auto;
-    box-shadow: 0 20px 44px -16px rgba(17, 19, 23, 0.25);
+    border: 1px solid rgba(17, 19, 23, 0.08);
+    box-shadow: 0 22px 48px -16px rgba(17, 19, 23, 0.28);
+    will-change: transform;
+  }
+
+  .mobileParallaxLayer {
+    inset: -8% 0;
+    height: 116%;
+    will-change: transform;
+  }
+
+  .mobileAmbientSheen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 70%
+    );
+    animation: mobileCardSheen 8.5s ease-in-out infinite;
+  }
+
+  .mobileTelemetryPill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    background: rgba(13, 15, 18, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.94);
+    pointer-events: none;
+  }
+
+  .mobileTelemetryDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    animation: telemetryDotPulse 2.6s ease-out infinite;
   }
 
   .playButton {
-    font-size: 14px;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    font-size: 13.5px;
     letter-spacing: 0.01em;
     gap: 10px;
-    padding: 8px 10px 8px 18px;
+    padding: 7px 9px 7px 16px;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(18px) saturate(180%);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 10px 28px rgba(17, 19, 23, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 10px 28px rgba(17, 19, 23, 0.26);
     color: #111317;
   }
 
   .iconCircle {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     background-color: #ffffff;
+  }
+}
+
+@keyframes mobileCardSheen {
+  0%, 62% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes telemetryDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileAmbientSheen,
+  .mobileTelemetryDot,
+  .iconCircle::after {
+    animation: none;
   }
 }

@@ -24,27 +24,47 @@ export function ScrollZoomReveal() {
     offset: ['start start', 'end end'],
   });
 
+  // Gentle scroll-linked motion across the normal mobile viewport pass (no scroll-jacking)
+  const { scrollYProgress: mobileScrollProgress } = useScroll({
+    target: ref,
+    offset: ['start 92%', 'end 12%'],
+  });
+
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 90,
     damping: 25,
     mass: 0.6,
   });
 
-  const progressSource = shouldReduceMotion ? scrollYProgress : smoothProgress;
+  const smoothMobileProgress = useSpring(mobileScrollProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.5,
+  });
 
-  // GPU-composited clip-path expansion (zero width/height layout recalculation)
+  const progressSource = shouldReduceMotion ? scrollYProgress : smoothProgress;
+  const mobileSource = shouldReduceMotion ? mobileScrollProgress : smoothMobileProgress;
+
+  // Desktop GPU-composited clip-path expansion (zero width/height layout recalculation)
   const clipPath = useTransform(
     progressSource,
     [0.1, 0.7],
     ['inset(37.5vh 42.5vw 37.5vh 42.5vw round 24px)', 'inset(0vh 0vw 0vh 0vw round 0px)']
   );
 
-  // Crossfade side texts out
+  // Desktop crossfade side texts out
   const textOpacity = useTransform(progressSource, [0.2, 0.4], [1, 0]);
 
-  // Fade button in towards the end of the zoom
+  // Desktop fade button in towards the end of the zoom
   const buttonOpacity = useTransform(progressSource, [0.5, 0.8], [0, 1]);
   const buttonY = useTransform(progressSource, [0.5, 0.8], [60, 0]);
+
+  // Mobile lowkey parallax & gentle breathe while scrolling past section
+  const mobileCardScale = useTransform(mobileSource, [0, 0.45, 1], [0.94, 1, 0.97]);
+  const mobilePhotoY = useTransform(mobileSource, [0, 1], ['-4%', '4%']);
+  const mobileTopX = useTransform(mobileSource, [0, 0.45, 1], [-14, 0, 6]);
+  const mobileBottomX = useTransform(mobileSource, [0, 0.45, 1], [14, 0, -6]);
+  const mobileCaptionOpacity = useTransform(mobileSource, [0, 0.28, 0.85, 1], [0.65, 1, 1, 0.82]);
 
   useEffect(() => {
     if (!showreelOpen) return;
@@ -61,7 +81,13 @@ export function ScrollZoomReveal() {
         {/* Left / Top Text */}
         <motion.div
           className={styles.sideTextContainer}
-          style={isMobile ? undefined : { opacity: textOpacity, textAlign: 'right' }}
+          style={
+            isMobile
+              ? shouldReduceMotion
+                ? undefined
+                : { x: mobileTopX, opacity: mobileCaptionOpacity }
+              : { opacity: textOpacity, textAlign: 'right' }
+          }
         >
           <div className={styles.technicalFrame}>Polyveda</div>
         </motion.div>
@@ -69,24 +95,49 @@ export function ScrollZoomReveal() {
         {/* Spacer maintaining centered flex alignment behind fixed clip-path stage */}
         <div className={styles.centerSpacer} aria-hidden="true" />
 
-        {/* GPU-Composited Zooming Image Stage / Wide Mobile 16:10 Pill */}
+        {/* GPU-Composited Zooming Image Stage / Lowkey Kinetic Mobile Frame */}
         <motion.div
           className={styles.imageContainer}
-          style={isMobile || shouldReduceMotion ? undefined : { clipPath }}
+          style={
+            isMobile
+              ? shouldReduceMotion
+                ? undefined
+                : { scale: mobileCardScale }
+              : shouldReduceMotion
+              ? undefined
+              : { clipPath }
+          }
         >
-          <Image
-            src="/polyveda_facility.jpg"
-            alt="Polyveda Automated Manufacturing Facility"
-            fill
-            sizes="100vw"
-            className={styles.image}
-          />
+          <motion.div
+            className={styles.mobileParallaxLayer}
+            style={isMobile && !shouldReduceMotion ? { y: mobilePhotoY } : undefined}
+          >
+            <Image
+              src="/polyveda_facility.jpg"
+              alt="Polyveda Automated Manufacturing Facility"
+              fill
+              sizes="(max-width: 768px) 94vw, 100vw"
+              className={styles.image}
+            />
+          </motion.div>
           <div className={styles.imageScrim} aria-hidden="true" />
+          <div className={styles.mobileAmbientSheen} aria-hidden="true" />
+
+          <div className={styles.mobileTelemetryPill} aria-hidden="true">
+            <span className={styles.mobileTelemetryDot} />
+            <span>Automated PP Line</span>
+          </div>
 
           <motion.button
+            key={isMobile ? 'mobile-play' : 'desktop-play'}
             type="button"
             onClick={() => setShowreelOpen(true)}
             className={styles.playButton}
+            initial={isMobile && !shouldReduceMotion ? { opacity: 0, y: 10, scale: 0.96 } : undefined}
+            whileInView={isMobile ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            viewport={isMobile ? { once: true, amount: 0.25 } : undefined}
+            whileTap={isMobile ? { scale: 0.96 } : undefined}
+            transition={isMobile ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] } : undefined}
             style={isMobile ? undefined : { opacity: buttonOpacity, y: buttonY }}
             aria-label="Play Polyveda Manufacturing Showreel"
           >
@@ -100,7 +151,13 @@ export function ScrollZoomReveal() {
         {/* Right / Bottom Text */}
         <motion.div
           className={styles.sideTextContainer}
-          style={isMobile ? undefined : { opacity: textOpacity, textAlign: 'left' }}
+          style={
+            isMobile
+              ? shouldReduceMotion
+                ? undefined
+                : { x: mobileBottomX, opacity: mobileCaptionOpacity }
+              : { opacity: textOpacity, textAlign: 'left' }
+          }
         >
           <div className={styles.technicalFrame}>Built to reuse.</div>
         </motion.div>
