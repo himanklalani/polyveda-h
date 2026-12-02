@@ -156,9 +156,20 @@
   border-radius: 4px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .widgetContainer {
     bottom: 16px;
     right: 16px;
+  }
+
+  .fabMain {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 6px 20px rgba(0, 102, 250, 0.34);
+  }
+
+  .fabSmall {
+    width: 44px;
+    height: 44px;
   }
 }

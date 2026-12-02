@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import styles from './ProblemSolution.module.css';
 
@@ -77,7 +77,7 @@ const CARDS: ProblemCard[] = [
     description: 'Sealed PP blocks rain, humidity, oils, and factory washdowns.',
     cadCode: '100% Waterproof',
     benchmarks: [
-      { label: 'Water Absorption', value: '0% Waterproof' },
+      { label: 'Water Absorption', value: '0% Absorption' },
       { label: 'Temperature Range', value: '-40°C to +80°C' },
       { label: 'Surface Care', value: 'Washable & Reusable' },
     ],
@@ -260,8 +260,35 @@ const CARDS: ProblemCard[] = [
   },
 ];
 
+const SHORT_LABELS = ['Stacking', 'Weather', 'Return', 'Protection', 'Cleanroom'];
+
 export function ProblemSolution() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [activeDeckIdx, setActiveDeckIdx] = useState(0);
+
+  const handleJumpCard = useCallback((idx: number) => {
+    setActiveDeckIdx(idx);
+    const container = stackRef.current;
+    if (!container) return;
+    const child = container.children[idx] as HTMLElement | undefined;
+    if (!child) return;
+    container.scrollTo({
+      left: child.offsetLeft - 20,
+      behavior: 'smooth',
+    });
+  }, []);
+
+  const handleDeckScroll = useCallback(() => {
+    const container = stackRef.current;
+    if (!container || container.clientWidth === 0) return;
+    const approxCardWidth = container.clientWidth * 0.86;
+    const nextIdx = Math.min(
+      CARDS.length - 1,
+      Math.max(0, Math.round(container.scrollLeft / approxCardWidth))
+    );
+    setActiveDeckIdx((prev) => (prev !== nextIdx ? nextIdx : prev));
+  }, []);
 
   return (
     <section className={styles.section} ref={sectionRef}>
@@ -279,9 +306,29 @@ export function ProblemSolution() {
             Paper crushes, soaks, and adds scrap. PP holds up across 50+ trips.
           </p>
         </motion.div>
+
+        {/* Mobile-Only Category Jump Pills */}
+        <div className={styles.mobileJumpPills} role="tablist" aria-label="Engineering advantages">
+          {CARDS.map((card, idx) => {
+            const isActive = idx === activeDeckIdx;
+            return (
+              <button
+                key={card.index}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`${styles.mobileJumpPill} ${isActive ? styles.mobileJumpPillActive : ''}`}
+                onClick={() => handleJumpCard(idx)}
+              >
+                <span className={styles.mobileJumpNum}>{card.index}</span>
+                <span>{SHORT_LABELS[idx]}</span>
+              </button>
+            );
+          })}
+        </div>
         
-        {/* Sticky Stacking Card Deck */}
-        <div className={styles.stackContainer}>
+        {/* Sticky Stacking Card Deck (Desktop) / 86vw Horizontal Snap Deck (Mobile) */}
+        <div ref={stackRef} onScroll={handleDeckScroll} className={styles.stackContainer}>
           {CARDS.map((card, index) => (
             <motion.div
               key={card.index}

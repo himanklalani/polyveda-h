@@ -219,9 +219,13 @@
 }
 
 @media (max-width: 768px) {
+  .footer {
+    padding-bottom: 68px;
+  }
+
   .links {
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px 24px;
+    gap: 24px 20px;
   }
 
   .bottom {
@@ -230,12 +234,6 @@
   }
 
   .dioramaStage {
-    max-height: 220px;
-  }
-}
-
-@media (max-width: 480px) {
-  .links {
-    grid-template-columns: 1fr 1fr;
+    max-height: 200px;
   }
 }

@@ -42,6 +42,18 @@ export function CtaStrip() {
         <p>
           Custom PP boxes, trays, and crates built for closed-loop routes.
         </p>
+        {/* Mobile-Only Continuous Horizontal Product Marquee */}
+        <div className={styles.mobileMarqueeWrap} aria-hidden="true">
+          <div className={styles.mobileMarqueeTrack}>
+            {[...SHOWCASE_PRODUCTS, ...SHOWCASE_PRODUCTS].map((item, idx) => (
+              <div key={`${item.src}-${idx}`} className={styles.mobileMarqueePill}>
+                <Image src={item.src} alt="" width={28} height={28} className={styles.marqueeThumb} />
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className={styles.ctaButtons}>
           <Link href="/contact">
             <Button variant="primary">Request Custom Quote</Button>

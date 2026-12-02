@@ -304,8 +304,8 @@
   content: '';
   display: block;
   width: 14px;
-  height: 3px;
-  border-radius: 2px;
+  height: 4px;
+  border-radius: 9999px;
   background: rgba(3, 44, 119, 0.18);
   transition: all 300ms ease;
 }
@@ -320,20 +320,33 @@
 ──────────────────────────────────────────── */
 @media (max-width: 768px) {
   .carouselTrack {
-    height: 360px;
+    height: 340px;
   }
+
   .card3d {
-    width: 280px;
-    height: 350px;
+    width: 74vw;
+    max-width: 290px;
+    height: 325px;
+    transition: opacity 220ms ease;
+  }
+
+  .cardInactive {
+    opacity: 0.76 !important;
+  }
+
+  .globalCta {
+    margin-top: 20px;
   }
 }
 
 @media (max-width: 480px) {
   .card3d {
-    width: 260px;
-    height: 320px;
+    width: 78vw;
+    max-width: 276px;
+    height: 315px;
   }
+
   .carouselTrack {
-    height: 340px;
+    height: 330px;
   }
 }

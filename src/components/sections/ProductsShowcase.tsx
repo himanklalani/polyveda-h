@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -37,6 +37,8 @@ const trayTiles = [
 export function ProductsShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [crateFolded, setCrateFolded] = useState(false);
+  const [carouselProgress, setCarouselProgress] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   // Autonomous cycling state on the Trunks & Crates bento (pauses under reduced motion)
@@ -52,6 +54,25 @@ export function ProductsShowcase() {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+
+  const handleCarouselScroll = useCallback(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) {
+      setCarouselProgress(0);
+      return;
+    }
+    setCarouselProgress(Math.min(1, Math.max(0, el.scrollLeft / maxScroll)));
+  }, []);
+
+  const handleFilterChange = useCallback((cat: FilterCategory) => {
+    setActiveFilter(cat);
+    setCarouselProgress(0);
+    if (gridRef.current) {
+      gridRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
   }, []);
 
   const showBoxes = activeFilter === 'all' || activeFilter === 'packaging';
@@ -80,8 +101,9 @@ export function ProductsShowcase() {
           </p>
         </div>
 
-        {/* 12-Column Cashfree-Style Vivid Studio Bento Grid */}
-        <div className={styles.bentoGrid}>
+        <div className={styles.responsiveDeck}>
+          {/* 12-Column Desktop Bento Grid / Mobile 84vw Peek Carousel */}
+          <div ref={gridRef} onScroll={handleCarouselScroll} className={styles.bentoGrid}>
           {/* Bento 1: PP Corrugated Boxes */}
           {showBoxes && (
             <motion.div
@@ -363,7 +385,18 @@ export function ProductsShowcase() {
           )}
         </div>
 
-        {/* Golden Gate Liquid Glass Floating Switcher with Sliding Pill */}
+        {/* Mobile Carousel Progress Bar + Swipe Hint */}
+        <div className={styles.mobileCarouselMeta}>
+          <div className={styles.mobileProgressTrack}>
+            <div
+              className={styles.mobileProgressFill}
+              style={{ transform: `scaleX(${0.22 + carouselProgress * 0.78})` }}
+            />
+          </div>
+          <span className={styles.mobileSwipeHint}>Swipe →</span>
+        </div>
+
+        {/* Golden Gate Liquid Glass Switcher (sits TOP on mobile, BOTTOM on desktop) */}
         <div className={styles.switcherBarWrap}>
           <div className={styles.switcherBar} role="tablist" aria-label="Filter Polyveda products">
             {filterTabs.map((tab) => {
@@ -375,7 +408,7 @@ export function ProductsShowcase() {
                   role="tab"
                   aria-selected={isActive}
                   className={`${styles.switcherTab} ${isActive ? styles.switcherTabActive : ''}`}
-                  onClick={() => setActiveFilter(tab.id)}
+                  onClick={() => handleFilterChange(tab.id)}
                 >
                   {isActive && (
                     <motion.span
@@ -389,6 +422,7 @@ export function ProductsShowcase() {
               );
             })}
           </div>
+        </div>
         </div>
 
         <div className={styles.ctaRow}>

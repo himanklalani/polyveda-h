@@ -65,7 +65,15 @@ export function KineticFlow() {
           </p>
         </div>
 
-        {/* 12-Column Asymmetric Tactile 3D Bento Grid */}
+        {/* Mobile-Only Slim Intro Banner above Horizontal 74vw Peek Carousel */}
+        <div className={styles.mobileDarkBanner}>
+          <span className={styles.anchorCaption}>Where single-use cardboard fails</span>
+          <p className={styles.mobileBannerText}>
+            Across plant floors and warehouses, the same six paper carton failures repeat every dispatch.
+          </p>
+        </div>
+
+        {/* 12-Column Asymmetric Tactile 3D Bento Grid / Mobile 74vw Peek Carousel */}
         <div className={styles.bentoGrid}>
           {/* 1. Top-Left Dark Anchor Card (Cols 1-6, Row 1) */}
           <motion.div

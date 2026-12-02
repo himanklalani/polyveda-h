@@ -705,6 +705,15 @@
   transform: scale(0.975);
 }
 
+.responsiveDeck {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileCarouselMeta {
+  display: none;
+}
+
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .span7,
@@ -715,37 +724,141 @@
   }
 }
 
-@media (max-width: 720px) {
-  .bentoGrid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0 56px;
   }
 
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .heading {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  /* Filter-First Top Single-Row Liquid Glass Bar on Mobile */
+  .switcherBarWrap {
+    order: -1;
+    justify-content: flex-start;
+    margin: 0 -20px 16px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .switcherBarWrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .switcherBar {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    border-radius: 9999px;
+  }
+
+  .switcherTab {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 9999px;
+  }
+
+  .activeTabPillBg {
+    border-radius: 9999px;
+  }
+
+  /* Horizontal 84vw Peek Snap Carousel */
+  .bentoGrid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    margin: 0 -20px 12px;
+    padding: 4px 20px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bentoGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bentoWrap,
   .span7,
   .span6,
   .span5,
   .span4,
   .span12 {
-    grid-column: span 1;
+    flex: 0 0 84vw;
+    width: 84vw;
+    scroll-snap-align: center;
   }
 
   .bentoCard {
-    min-height: 290px;
-    padding: 22px 20px 0;
+    height: 416px;
+    min-height: 416px;
+    padding: 20px 18px 0;
+    gap: 12px;
   }
 
-  .heroBentoStage,
-  .compactStage {
-    flex-direction: column;
-    align-items: flex-start;
+  .productName {
+    font-size: 20px;
   }
 
-  .liveMetricsStack {
-    padding-bottom: 0;
+  .description {
+    font-size: 13px;
   }
 
-  .heroProductWrap,
-  .compactImgWrap {
-    align-self: flex-end;
+  .heroProductImg {
+    width: 175px;
+  }
+
+  .trayProductImg {
+    width: 155px;
+  }
+
+  .compactImg {
+    width: 118px;
+  }
+
+  .mobileCarouselMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .mobileProgressTrack {
+    flex: 1;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(17, 19, 23, 0.1);
+    overflow: hidden;
+  }
+
+  .mobileProgressFill {
+    width: 100%;
+    height: 100%;
+    background: #111317;
+    transform-origin: left center;
+    transition: transform 140ms ease-out;
+  }
+
+  .mobileSwipeHint {
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--color-text-muted-dark);
+    white-space: nowrap;
+  }
+
+  .ctaButton {
+    width: 100%;
+    justify-content: center;
+    border-radius: 9999px;
   }
 }

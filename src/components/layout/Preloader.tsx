@@ -71,12 +71,10 @@ export function Preloader() {
   const centerX = (viewport.w - logoSize.w) / 2;
   const centerY = (viewport.h - logoSize.h) / 2;
 
-  // Target coordinates: Inside the white box that already exists in the bottom-left
-  // Desktop: box is at left: 24px, bottom: 24px (padding: 8px 20px 8px 12px) -> logo at x: 36, y: viewport.h - 70
-  // Mobile:  box is at left: 16px, bottom: 16px (padding: 6px 16px 6px 10px) -> logo at x: 26, y: viewport.h - 56
-  const targetX = isMobile ? 16 + 10 : 24 + 12;
+  // Target coordinates: Desktop flies to bottom-left dock; Mobile flies to top-left of unified top pill bar
+  const targetX = isMobile ? 12 + 16 : 24 + 12;
   const targetY = isMobile
-    ? viewport.h - 16 - 6 - 34
+    ? 12 + 7
     : viewport.h - 24 - 8 - 38;
 
   return (

@@ -1,6 +1,6 @@
 'use client';
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useMotionValueEvent, AnimatePresence, useReducedMotion } from 'framer-motion';
 import styles from './ScrollSyncedText.module.css';
 
 const items = [
@@ -157,16 +157,36 @@ const items = [
 export function ScrollSyncedText() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobilePaused, setMobilePaused] = useState(false);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  // On mobile, cycle pillars automatically (4.5s) instead of long 250vh scroll-jacking
+  useEffect(() => {
+    if (!isMobile || mobilePaused || shouldReduceMotion) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isMobile, mobilePaused, shouldReduceMotion]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
 
-  // Discrete slot machine index mapping
+  // Discrete slot machine index mapping (desktop scroll-driven)
   const targetY = `-${activeIndex * (100 / items.length)}%`;
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (isMobile) return;
     const segment = 0.8 / items.length;
     let index = Math.floor(latest / segment);
     if (index >= items.length) index = items.length - 1;
@@ -177,6 +197,11 @@ export function ScrollSyncedText() {
   });
 
   const currentItem = items[activeIndex];
+
+  const handleMobileTabClick = (idx: number) => {
+    setActiveIndex(idx);
+    setMobilePaused(true);
+  };
 
   return (
     <section ref={containerRef} className={styles.section}>
@@ -200,14 +225,36 @@ export function ScrollSyncedText() {
               </div>
             </h2>
 
+            {/* Mobile-Only 4-Pill Instant Switcher */}
+            <div className={styles.mobilePillRow} role="tablist" aria-label="Engineering pillars">
+              {items.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={item.word}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`${styles.mobilePillBtn} ${isActive ? styles.mobilePillBtnActive : ''}`}
+                    onClick={() => handleMobileTabClick(idx)}
+                  >
+                    <span>{item.word}</span>
+                    {isActive && !mobilePaused && !shouldReduceMotion && (
+                      <span key={activeIndex} className={styles.mobilePillProgress} aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className={styles.microCopyContainer}>
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode={isMobile ? 'popLayout' : 'wait'}>
                 <motion.div
                   key={activeIndex}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28 }}
                   className={styles.microCopy}
                 >
                   <p>{currentItem.desc}</p>
@@ -216,15 +263,15 @@ export function ScrollSyncedText() {
             </div>
           </div>
 
-          {/* Right Column: Clean Product Blueprint Visual */}
+          {/* Right Column: Clean Product Blueprint Visual (Zero-flash popLayout on mobile) */}
           <div className={styles.blueprintStage}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode={isMobile ? 'popLayout' : 'wait'}>
               <motion.div
                 key={activeIndex}
-                initial={{ opacity: 0, scale: 0.88, rotateX: 12 }}
-                animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-                exit={{ opacity: 0, scale: 1.08, rotateX: -12 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 1.04 }}
+                transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
                 className={styles.blueprintSvgContainer}
               >
                 {currentItem.illustration}

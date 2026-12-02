@@ -41,12 +41,12 @@ export function Navbar() {
   useEffect(() => {
     const updateDimensions = () => {
       const vw = window.innerWidth;
-      if (vw < 480) {
-        setMenuWidth(vw - 32); // 16px margins on open
+      if (vw <= 768) {
+        setMenuWidth(vw - 24);
         setMenuHeight(500);
-        setClosedWidth(96);
-        setClosedHeight(40);
-        setClosedOffset(4); // Menu background offset when closed
+        setClosedWidth(88);
+        setClosedHeight(38);
+        setClosedOffset(5);
       } else {
         setMenuWidth(440);
         setMenuHeight(520);
@@ -181,8 +181,21 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Floating Morphed Menu */}
+      {/* Unified Mobile Pill Header + Desktop Floating Morphed Menu */}
       <div className={styles.floatingNavWrapper}>
+        <Link href="/" className={styles.mobileBrandLink} aria-label="Polyveda Home">
+          <Image
+            src="/PV_Logo_Blue_Color_wo_Name_Transparent_Final.png"
+            alt="Polyveda"
+            width={32}
+            height={32}
+            className={styles.mobileBrandImg}
+            priority
+            draggable={false}
+          />
+          <span className={styles.mobileBrandText}>Polyveda</span>
+        </Link>
+
         <motion.div 
           ref={menuRef}
           className={styles.morphedMenu}

@@ -135,6 +135,7 @@ export function TcoCalculator() {
   const [trips, setTrips] = useState<number>(50);
   const [quantity, setQuantity] = useState<number>(50);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'cost' | 'eco'>('cost');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -348,68 +349,97 @@ export function TcoCalculator() {
                     className={`${styles.qtyBtn} ${quantity === preset ? styles.qtyBtnActive : ''}`}
                     onClick={() => setQuantity(preset)}
                   >
-                    {preset.toLocaleString('en-IN')} Boxes
+                    {preset.toLocaleString('en-IN')}
+                    <span className={styles.qtySuffix}> Boxes</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Visual Cost Comparison Bars */}
-            <div className={styles.comparisonBars}>
-              <div className={styles.barRow}>
-                <div className={styles.barMeta}>
-                  <span>Cardboard Repeat Spend</span>
-                  <span>₹{totalCardboardSpend.toLocaleString('en-IN')}</span>
-                </div>
-                <div className={styles.barTrack}>
-                  <div className={styles.barFillCardboard} style={{ width: `${cardboardBarWidth}%` }} />
-                </div>
-              </div>
-              <div className={styles.barRow}>
-                <div className={styles.barMeta}>
-                  <span>Polyveda PP One-Time Fleet</span>
-                  <span>₹{totalPolyvedaSpend.toLocaleString('en-IN')}</span>
-                </div>
-                <div className={styles.barTrack}>
-                  <div className={styles.barFillPolyveda} style={{ width: `${polyvedaBarWidth}%` }} />
-                </div>
-              </div>
+            {/* Mobile-Only Segmented Output Switcher */}
+            <div className={styles.mobileCalcTabs} role="tablist" aria-label="Calculator output view">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === 'cost'}
+                className={`${styles.mobileTabBtn} ${mobileTab === 'cost' ? styles.mobileTabBtnActive : ''}`}
+                onClick={() => setMobileTab('cost')}
+              >
+                Cost Breakdown
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === 'eco'}
+                className={`${styles.mobileTabBtn} ${mobileTab === 'eco' ? styles.mobileTabBtnActive : ''}`}
+                onClick={() => setMobileTab('eco')}
+              >
+                Eco Impact
+              </button>
             </div>
 
-            {/* Results Grid */}
-            <div className={styles.resultsGrid}>
-              <div className={`${styles.resultCard} ${styles.cardboardResult}`}>
-                <span className={styles.resultLabel}>Cardboard (Single-Use)</span>
-                <div className={styles.priceRow}>
-                  <span className={styles.resultPrice}>
-                    ₹<AnimatedNumber value={cardboardCostPerTrip} />
-                  </span>
-                  <span className={styles.perTripUnit}>/ trip</span>
+            {/* Visual Cost Comparison Bars + Results */}
+            <div className={styles.costGroup} data-mobile-hidden={mobileTab !== 'cost' ? 'true' : undefined}>
+              <div className={styles.comparisonBars}>
+                <div className={styles.barRow}>
+                  <div className={styles.barMeta}>
+                    <span>Cardboard Repeat Spend</span>
+                    <span>₹{totalCardboardSpend.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className={styles.barTrack}>
+                    <div className={styles.barFillCardboard} style={{ width: `${cardboardBarWidth}%` }} />
+                  </div>
                 </div>
-                <span className={styles.resultSubtext}>
-                  ₹{totalCardboardSpend.toLocaleString('en-IN')} across {trips} trips
-                </span>
+                <div className={styles.barRow}>
+                  <div className={styles.barMeta}>
+                    <span>Polyveda PP One-Time Fleet</span>
+                    <span>₹{totalPolyvedaSpend.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className={styles.barTrack}>
+                    <div className={styles.barFillPolyveda} style={{ width: `${polyvedaBarWidth}%` }} />
+                  </div>
+                </div>
               </div>
 
-              <div className={`${styles.resultCard} ${styles.polyvedaResult}`}>
-                <span className={styles.resultLabel}>Polyveda PP (Reusable)</span>
-                <div className={styles.priceRow}>
-                  <span className={styles.resultPrice}>
-                    ₹<AnimatedNumber value={polyvedaCostPerTrip} decimals={1} />
+              {/* Results Grid */}
+              <div className={styles.resultsGrid}>
+                <div className={`${styles.resultCard} ${styles.cardboardResult}`}>
+                  <span className={styles.resultLabel}>Cardboard (Single-Use)</span>
+                  <div className={styles.priceRow}>
+                    <span className={styles.resultPrice}>
+                      ₹<AnimatedNumber value={cardboardCostPerTrip} />
+                    </span>
+                    <span className={styles.perTripUnit}>/ trip</span>
+                  </div>
+                  <span className={styles.resultSubtext}>
+                    ₹{totalCardboardSpend.toLocaleString('en-IN')} across {trips} trips
                   </span>
-                  <span className={styles.perTripUnit}>/ trip</span>
                 </div>
-                <span className={styles.resultSubtext}>
-                  ₹{totalPolyvedaSpend.toLocaleString('en-IN')} one-time investment
-                </span>
-                <div className={styles.savingsPill}>
-                  You Save ₹{netSavings.toLocaleString('en-IN')} · {savingsPercent}% Cheaper
+
+                <div className={`${styles.resultCard} ${styles.polyvedaResult}`}>
+                  <span className={styles.resultLabel}>Polyveda PP (Reusable)</span>
+                  <div className={styles.priceRow}>
+                    <span className={styles.resultPrice}>
+                      ₹<AnimatedNumber value={polyvedaCostPerTrip} decimals={1} />
+                    </span>
+                    <span className={styles.perTripUnit}>/ trip</span>
+                  </div>
+                  <span className={styles.resultSubtext}>
+                    ₹{totalPolyvedaSpend.toLocaleString('en-IN')} one-time investment
+                  </span>
+                  <div className={styles.savingsPill}>
+                    You Save ₹{netSavings.toLocaleString('en-IN')} · {savingsPercent}% Cheaper
+                  </div>
                 </div>
+              </div>
+
+              <div className={styles.mobileFullSavingsPill}>
+                You Save ₹{netSavings.toLocaleString('en-IN')} · {savingsPercent}% Cheaper
               </div>
             </div>
 
             {/* Environmental Preservation Chart */}
-            <div className={styles.envImpactCard}>
+            <div className={styles.envImpactCard} data-mobile-hidden={mobileTab !== 'eco' ? 'true' : undefined}>
               <div className={styles.envHeader}>
                 <span className={styles.envTitle}>Environmental Preservation Impact</span>
                 <span className={styles.envBadge}>{massReductionPercent}% Less Material</span>

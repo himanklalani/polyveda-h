@@ -426,16 +426,20 @@
   }
 }
 
+.mobileJumpPills {
+  display: none;
+}
+
 /* ── Responsive Collapse ── */
 @media (max-width: 900px) {
   .cardContent {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
     padding: 18px 16px;
   }
 
   .skeletonStage {
-    height: 200px;
+    height: 190px;
   }
 
   .stackCard {
@@ -444,5 +448,113 @@
 
   .cardHeader {
     padding: 12px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0;
+  }
+
+  .header {
+    margin-bottom: 18px;
+  }
+
+  .header h2 {
+    font-size: 28px;
+  }
+
+  .mobileJumpPills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -20px 14px;
+    padding: 2px 20px;
+    scrollbar-width: none;
+  }
+
+  .mobileJumpPills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileJumpPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 9999px;
+    border: 1px solid rgba(17, 19, 23, 0.1);
+    background: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-muted-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .mobileJumpPillActive {
+    background: #111317;
+    border-color: #111317;
+    color: #ffffff;
+  }
+
+  .mobileJumpNum {
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums lining-nums;
+    opacity: 0.72;
+  }
+
+  .stackContainer {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    margin: 0 -20px;
+    padding: 4px 20px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .stackContainer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stackCard {
+    position: relative;
+    top: auto !important;
+    max-height: none;
+    flex: 0 0 86vw;
+    width: 86vw;
+    scroll-snap-align: center;
+    border-radius: 20px;
+  }
+
+  .benchmarksList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .benchmarkItem {
+    padding: 7px 6px;
+  }
+
+  .bmLabel {
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bmValue {
+    font-size: 11px;
+  }
+
+  .skeletonStage {
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }

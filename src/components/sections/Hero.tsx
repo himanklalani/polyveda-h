@@ -105,9 +105,29 @@ export function Hero() {
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </Link>
             <Link href="/contact" className={styles.secondaryBtn}>
-              Request Custom Quote
+              Request Quote
             </Link>
           </motion.div>
+        </div>
+
+        {/* Mobile-Only Framed Studio Photo + Flowing Spec Ticker */}
+        <div className={styles.mobileHeroShowcase}>
+          <div className={styles.mobilePhotoFrame}>
+            <Image
+              src="/hero-masterpiece.jpg"
+              alt="Polyveda twin-wall polypropylene pallet container, corrugated box, sheets, and ESD tray"
+              fill
+              priority
+              sizes="100vw"
+              className={styles.mobilePhotoImg}
+            />
+            <div className={styles.mobileTickerBar} aria-hidden="true">
+              <div className={styles.mobileTickerTrack}>
+                <span>50+ Factory Trips · 100% Waterproof PP · CNC ESD-Safe · Zero Paper Dust · 100% Recyclable</span>
+                <span>50+ Factory Trips · 100% Waterproof PP · CNC ESD-Safe · Zero Paper Dust · 100% Recyclable</span>
+              </div>
+            </div>
+          </div>
         </div>
       </motion.div>
 

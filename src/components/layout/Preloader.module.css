@@ -194,18 +194,21 @@
 
 @media (max-width: 768px) {
   .whiteBoxDock {
-    bottom: 16px;
-    left: 16px;
-    width: 148px;
-    height: 50px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    width: auto;
+    height: 48px;
+    border-radius: 9999px;
   }
 
   .nakedLogoImg {
-    height: 34px;
+    height: 30px;
   }
 
   .nakedLogoText {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .loadingMeta {

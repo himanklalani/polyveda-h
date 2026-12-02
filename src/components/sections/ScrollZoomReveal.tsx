@@ -9,7 +9,15 @@ import { Play, X } from 'lucide-react';
 export function ScrollZoomReveal() {
   const ref = useRef<HTMLDivElement>(null);
   const [showreelOpen, setShowreelOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -50,16 +58,22 @@ export function ScrollZoomReveal() {
   return (
     <section ref={ref} className={styles.section}>
       <div className={styles.stickyContainer}>
-        {/* Left Text */}
-        <motion.div className={styles.sideTextContainer} style={{ opacity: textOpacity, textAlign: 'right' }}>
+        {/* Left / Top Text */}
+        <motion.div
+          className={styles.sideTextContainer}
+          style={isMobile ? undefined : { opacity: textOpacity, textAlign: 'right' }}
+        >
           <div className={styles.technicalFrame}>Polyveda</div>
         </motion.div>
 
         {/* Spacer maintaining centered flex alignment behind fixed clip-path stage */}
         <div className={styles.centerSpacer} aria-hidden="true" />
 
-        {/* GPU-Composited Zooming Image Stage */}
-        <motion.div className={styles.imageContainer} style={{ clipPath }}>
+        {/* GPU-Composited Zooming Image Stage / Wide Mobile 16:10 Pill */}
+        <motion.div
+          className={styles.imageContainer}
+          style={isMobile || shouldReduceMotion ? undefined : { clipPath }}
+        >
           <Image
             src="/polyveda_facility.jpg"
             alt="Polyveda Automated Manufacturing Facility"
@@ -73,18 +87,21 @@ export function ScrollZoomReveal() {
             type="button"
             onClick={() => setShowreelOpen(true)}
             className={styles.playButton}
-            style={{ opacity: buttonOpacity, y: buttonY }}
+            style={isMobile ? undefined : { opacity: buttonOpacity, y: buttonY }}
             aria-label="Play Polyveda Manufacturing Showreel"
           >
-            Play Showreel
+            <span>Play Showreel</span>
             <span className={styles.iconCircle}>
               <Play size={16} fill="var(--color-bg-dark)" stroke="none" />
             </span>
           </motion.button>
         </motion.div>
 
-        {/* Right Text */}
-        <motion.div className={styles.sideTextContainer} style={{ opacity: textOpacity, textAlign: 'left' }}>
+        {/* Right / Bottom Text */}
+        <motion.div
+          className={styles.sideTextContainer}
+          style={isMobile ? undefined : { opacity: textOpacity, textAlign: 'left' }}
+        >
           <div className={styles.technicalFrame}>Built to reuse.</div>
         </motion.div>
       </div>

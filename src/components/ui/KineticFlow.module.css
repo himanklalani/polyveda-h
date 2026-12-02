@@ -326,39 +326,104 @@
   }
 }
 
-@media (max-width: 640px) {
-  .bentoGrid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+.mobileDarkBanner {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0;
   }
 
-  .cardDarkAnchor,
+  .header {
+    margin-bottom: 18px;
+  }
+
+  .mobileDarkBanner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: radial-gradient(75% 95% at 85% 90%, rgba(254, 223, 12, 0.14) 0%, transparent 65%), #0b0d11;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 14px;
+  }
+
+  .mobileBannerText {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  .cardDarkAnchor {
+    display: none;
+  }
+
+  .bentoGrid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 4px 20px 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bentoGrid::-webkit-scrollbar {
+    display: none;
+  }
+
   .cardTallHero,
   .cardMidLeft,
   .cardMidRight,
   .cardBottomWide,
   .cardBottomMid,
   .cardBottomRight {
-    grid-column: span 1;
-    grid-row: auto;
-    min-height: 215px;
+    flex: 0 0 74vw;
+    width: 74vw;
+    min-height: 205px;
+    padding: 18px;
+    border-radius: 18px;
+    scroll-snap-align: start;
   }
 
   .metricBlockHero,
   .metricBlockSmall,
   .metricBlockWide {
-    max-width: 66%;
+    max-width: 68%;
   }
 
-  .artHeroWrap {
-    width: 165px;
+  .heroNumber,
+  .midNumber {
+    font-size: 38px;
   }
 
+  .cardTitle {
+    font-size: 16px;
+  }
+
+  .cardDesc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .artHeroWrap,
   .artWideWrap {
-    width: 145px;
+    width: 128px;
+    right: 6px;
+    bottom: 2px;
   }
 
   .artCornerWrap {
-    width: 102px;
+    width: 96px;
+    right: 4px;
+    bottom: 4px;
   }
 }

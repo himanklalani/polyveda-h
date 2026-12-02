@@ -1,6 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 .ctaSection {
   padding: var(--spacing-12) var(--spacing-3);
