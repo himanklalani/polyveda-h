@@ -33,6 +33,7 @@ export function Navbar() {
   const [closedWidth, setClosedWidth] = useState(110);
   const [closedHeight, setClosedHeight] = useState(46);
   const [closedOffset, setClosedOffset] = useState(8);
+  const [isMobile, setIsMobile] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const { preloaderDone } = usePreloader();
@@ -42,12 +43,14 @@ export function Navbar() {
     const updateDimensions = () => {
       const vw = window.innerWidth;
       if (vw <= 768) {
+        setIsMobile(true);
         setMenuWidth(vw - 24);
         setMenuHeight(500);
-        setClosedWidth(88);
-        setClosedHeight(38);
+        setClosedWidth(82);
+        setClosedHeight(36);
         setClosedOffset(5);
       } else {
+        setIsMobile(false);
         setMenuWidth(440);
         setMenuHeight(520);
         setClosedWidth(110);
@@ -103,10 +106,12 @@ export function Navbar() {
   const menuAnimation: Variants = {
     open: {
       width: `${menuWidth}px`,
-      height: `${menuHeight}px`,
-      top: "0px",
-      right: "0px",
-      borderRadius: "8px",
+      height: isMobile ? "468px" : `${menuHeight}px`,
+      top: isMobile ? "-1px" : "0px",
+      right: isMobile ? "-1px" : "0px",
+      borderRadius: isMobile ? "24px" : "8px",
+      opacity: 1,
+      pointerEvents: "auto",
       transition: { type: "spring", stiffness: 60, damping: 14, mass: 1 }
     },
     closed: {
@@ -114,8 +119,18 @@ export function Navbar() {
       height: `${closedHeight}px`,
       top: `${closedOffset}px`,
       right: `${closedOffset}px`,
-      borderRadius: "6px",
-      transition: { type: "spring", stiffness: 60, damping: 14, mass: 1, delay: 0.2 }
+      borderRadius: isMobile ? "9999px" : "6px",
+      opacity: isMobile ? 0 : 1,
+      pointerEvents: "none",
+      transition: isMobile
+        ? {
+            type: "spring",
+            stiffness: 90,
+            damping: 18,
+            delay: 0.12,
+            opacity: { duration: 0.16, delay: 0.25 }
+          }
+        : { type: "spring", stiffness: 60, damping: 14, mass: 1, delay: 0.2 }
     }
   };
 
@@ -143,10 +158,10 @@ export function Navbar() {
       opacity: 1,
       y: 0,
       transition: {
-        delay: 0.5 + i * 0.1,
+        delay: 0.24 + i * 0.05,
         type: "spring",
-        stiffness: 80,
-        damping: 15,
+        stiffness: 90,
+        damping: 16,
         mass: 0.8
       }
     }),

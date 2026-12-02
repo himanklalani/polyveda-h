@@ -248,13 +248,13 @@ export function ScrollSyncedText() {
             </div>
 
             <div className={styles.microCopyContainer}>
-              <AnimatePresence mode={isMobile ? 'popLayout' : 'wait'}>
+              <AnimatePresence mode="wait">
                 <motion.div
                   key={activeIndex}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.28 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
                   className={styles.microCopy}
                 >
                   <p>{currentItem.desc}</p>
@@ -263,15 +263,15 @@ export function ScrollSyncedText() {
             </div>
           </div>
 
-          {/* Right Column: Clean Product Blueprint Visual (Zero-flash popLayout on mobile) */}
+          {/* Right Column: Clean Product Blueprint Visual (Centered sync stage on mobile) */}
           <div className={styles.blueprintStage}>
-            <AnimatePresence mode={isMobile ? 'popLayout' : 'wait'}>
+            <AnimatePresence mode={isMobile ? 'sync' : 'wait'}>
               <motion.div
                 key={activeIndex}
-                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 1.04 }}
-                transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 1.03 }}
+                transition={{ duration: isMobile ? 0.22 : 0.36, ease: [0.16, 1, 0.3, 1] }}
                 className={styles.blueprintSvgContainer}
               >
                 {currentItem.illustration}

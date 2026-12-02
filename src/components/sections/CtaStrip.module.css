@@ -166,6 +166,10 @@
 
 @media (max-width: 768px) {
   .ctaStrip {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    min-width: 0;
+    box-sizing: border-box;
     margin: 0 16px;
     padding: 24px 18px;
     border-radius: 20px;
@@ -176,6 +180,7 @@
 
   .ctaCopy {
     width: 100%;
+    min-width: 0;
   }
 
   .ctaCopy p {
@@ -244,10 +249,14 @@
   .ctaButtons a,
   .ctaButtons button {
     width: 100%;
+    min-height: 44px;
+    height: auto;
     justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
     font-size: 12px;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding: 10px 12px;
   }
 }
 

@@ -180,8 +180,15 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
   margin-bottom: 14px;
+}
+
+.chamberHeaderCopy {
+  min-width: 0;
+  flex: 1;
 }
 
 .chamberEyebrow {
@@ -235,7 +242,32 @@
 
 @media (max-width: 768px) {
   .section {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     padding: 48px 0;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .copyCol,
+  .stageVisualWrap {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   .heading {
@@ -243,7 +275,7 @@
   }
 
   .sub {
-    margin-bottom: 18px;
+    margin-bottom: 4px;
   }
 
   .stageList {
@@ -251,30 +283,53 @@
   }
 
   .stageChamber {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 16px;
     border-radius: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
   .chamberTitle {
-    font-size: 17px;
+    font-size: 16.5px;
+    line-height: 1.25;
+  }
+
+  .chamberSpec {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 5px 10px;
   }
 
   .mobileControls {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .mobileStagePillsScroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobileStagePillsScroll::-webkit-scrollbar {
+    display: none;
   }
 
   .mobileStagePills {
     display: flex;
+    width: max-content;
     gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .mobileStagePills::-webkit-scrollbar {
-    display: none;
+    padding: 2px 0;
   }
 
   .mobilePillBtn {
@@ -308,6 +363,10 @@
   }
 
   .mobileActiveCard {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 14px 16px;
     border-radius: 16px;
     background: linear-gradient(155deg, #f8fbff 0%, #edf5ff 100%);
@@ -316,13 +375,16 @@
 
   .mobileActiveHeader {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
     margin-bottom: 6px;
   }
 
   .mobileActiveTitle {
+    min-width: 0;
+    flex: 1;
     font-family: var(--font-heading);
     font-size: 14.5px;
     font-weight: 600;
@@ -330,6 +392,8 @@
   }
 
   .mobileActiveSpec {
+    flex-shrink: 0;
+    white-space: nowrap;
     font-family: var(--font-heading);
     font-size: 11.5px;
     font-weight: 700;

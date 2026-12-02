@@ -119,7 +119,7 @@ export function LifecycleShowcase() {
             {/* Dark Obsidian CAD Blueprint Stage (Always visible immediately on mobile tap) */}
             <div className={styles.stageChamber} onPointerMove={handlePointerSheen}>
               <div className={styles.chamberHeader}>
-                <div>
+                <div className={styles.chamberHeaderCopy}>
                   <span className={styles.chamberEyebrow}>Stage {currentStage.num} / 04</span>
                   <h3 className={styles.chamberTitle}>{currentStage.label}</h3>
                 </div>
@@ -131,23 +131,25 @@ export function LifecycleShowcase() {
 
             {/* Mobile-Only Synchronized Horizontal Stage Pill Selector + Active Detail Card */}
             <div className={styles.mobileControls}>
-              <div className={styles.mobileStagePills} role="tablist" aria-label="Lifecycle stage switcher">
-                {LIFECYCLE_STAGES.map((stage, idx) => {
-                  const isActive = idx === activeStage;
-                  return (
-                    <button
-                      key={stage.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`${styles.mobilePillBtn} ${isActive ? styles.mobilePillBtnActive : ''}`}
-                      onClick={() => handleStageSelect(idx)}
-                    >
-                      <span className={styles.mobilePillNum}>{stage.num}</span>
-                      <span>{stage.shortLabel}</span>
-                    </button>
-                  );
-                })}
+              <div className={styles.mobileStagePillsScroll}>
+                <div className={styles.mobileStagePills} role="tablist" aria-label="Lifecycle stage switcher">
+                  {LIFECYCLE_STAGES.map((stage, idx) => {
+                    const isActive = idx === activeStage;
+                    return (
+                      <button
+                        key={stage.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`${styles.mobilePillBtn} ${isActive ? styles.mobilePillBtnActive : ''}`}
+                        onClick={() => handleStageSelect(idx)}
+                      >
+                        <span className={styles.mobilePillNum}>{stage.num}</span>
+                        <span>{stage.shortLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className={styles.mobileActiveCard}>

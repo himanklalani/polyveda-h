@@ -215,6 +215,24 @@
   display: none;
 }
 
+/* ── Shared Stage Viewport for Lifecycle Blueprint SVGs ── */
+.svgViewport {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stageSvg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .hero {

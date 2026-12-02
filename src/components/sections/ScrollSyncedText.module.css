@@ -352,46 +352,89 @@
 @media (max-width: 768px) {
   .section {
     height: auto;
-    padding: 52px 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    padding: 52px 16px;
+    box-sizing: border-box;
   }
 
   .stickyContainer {
     position: relative;
     height: auto;
+    width: 100%;
+    max-width: 100%;
     overflow: visible;
   }
 
+  .contentWrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .textColumn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: 16px;
+  }
+
   .heading {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-items: center;
+    text-align: center;
     font-size: 32px;
   }
 
   .prefix {
     font-size: 26px;
     margin-right: 0;
+    white-space: normal;
   }
 
-  .textColumn {
-    gap: 16px;
+  .wordWindow {
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+    overflow: hidden;
   }
 
+  .wordList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wordItem {
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Option A — Zero Horizontal Overflow Pill Wrap */
   .mobilePillRow {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
+    width: 100%;
     max-width: 100%;
-    overflow-x: auto;
-    padding: 2px 4px;
-    scrollbar-width: none;
-  }
-
-  .mobilePillRow::-webkit-scrollbar {
-    display: none;
+    min-width: 0;
+    padding: 0;
+    overflow: visible;
   }
 
   .mobilePillBtn {
     position: relative;
     overflow: hidden;
-    min-height: 40px;
+    min-height: 38px;
     padding: 0 14px;
     border-radius: 9999px;
     border: 1px solid rgba(17, 19, 23, 0.1);
@@ -423,9 +466,52 @@
     animation: syncedMobileProgress 4.5s linear forwards;
   }
 
+  .microCopyContainer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    justify-content: center;
+  }
+
+  .microCopy {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    text-align: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .microCopy p {
+    font-size: 14px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
   .blueprintStage {
-    max-width: 260px;
-    padding: 22px;
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .blueprintSvgContainer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    box-sizing: border-box;
   }
 }
 
