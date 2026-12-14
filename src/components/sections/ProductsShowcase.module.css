@@ -123,25 +123,25 @@
   outline-offset: 2px;
 }
 
-/* Rich Cashfree-Level Studio Color Surfaces */
+/* Proposal A: Flagship Cobalt Ice + Architectural Ice/Slate Glass Surfaces */
 .bentoSky {
-  background: linear-gradient(135deg, #E2F3FF 0%, #A9DCFD 46%, #68BEF9 100%);
+  background: linear-gradient(135deg, #EFF7FF 0%, #DCEEFF 50%, #C4E1FF 100%);
 }
 
 .bentoMint {
-  background: linear-gradient(150deg, #EDFFF4 0%, #CEF8E1 50%, #9EEEC3 100%);
+  background: linear-gradient(150deg, #F4FAF7 0%, #E8F4EE 55%, #DCECE4 100%);
 }
 
 .bentoRose {
-  background: linear-gradient(145deg, #FFEBF3 0%, #FED5E7 50%, #F9B8D5 100%);
+  background: linear-gradient(145deg, #F8F9FC 0%, #EFF2F7 55%, #E4E9F2 100%);
 }
 
 .bentoLime {
-  background: linear-gradient(145deg, #EBFEB0 0%, #D1F96B 52%, #B9EF44 100%);
+  background: linear-gradient(145deg, #F3F7FD 0%, #E7EFFB 55%, #DAE6F8 100%);
 }
 
 .bentoLavender {
-  background: linear-gradient(145deg, #F3F1FF 0%, #E2DEFF 52%, #CEC7FE 100%);
+  background: linear-gradient(145deg, #F7F8FA 0%, #EDF0F5 55%, #E2E7F0 100%);
 }
 
 /* ── Top Row ── */
