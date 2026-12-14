@@ -1,27 +1,50 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { usePreloader } from '@/context/PreloaderContext';
 import styles from './Hero.module.css';
 
+const REEL_CHAPTERS = [
+  { until: 2.6, code: '01', name: 'ESD Tray' },
+  { until: 3.6, code: '02', name: 'PP Box' },
+  { until: 4.7, code: '03', name: 'Heavy Crate' },
+  { until: 6.7, code: '04', name: 'Fluted Sheet' },
+  { until: 7.9, code: '05', name: 'CNC Cavity' },
+  { until: 11.3, code: '06', name: 'Hydrophobic' },
+  { until: 99, code: '07', name: 'Twin-Wall' },
+];
+
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const desktopVideoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
   const { setLoadProgress } = usePreloader();
+  const [chapter, setChapter] = useState(REEL_CHAPTERS[0]);
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  // Complete preloader bar once hero mounts (cached Image onLoad may fire synchronously)
+  // Complete preloader bar once hero mounts and enforce strict mute on both video refs
   useEffect(() => {
+    const enforceMute = (el: HTMLVideoElement | null) => {
+      if (!el) return;
+      el.defaultMuted = true;
+      el.muted = true;
+      el.volume = 0;
+    };
+    enforceMute(desktopVideoRef.current);
+    enforceMute(mobileVideoRef.current);
+
     const t1 = setTimeout(() => setLoadProgress(70), 60);
     const t2 = setTimeout(() => setLoadProgress(100), 420);
+
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [setLoadProgress]);
+  }, [setLoadProgress, shouldReduceMotion]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -34,9 +57,15 @@ export function Hero() {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
   const copyY = useTransform(scrollYProgress, [0, 0.65], [0, -32]);
 
+  const handleTimeUpdate = () => {
+    const t = desktopVideoRef.current?.currentTime ?? 0;
+    const match = REEL_CHAPTERS.find((c) => t < c.until) ?? REEL_CHAPTERS[0];
+    setChapter((prev) => (prev.code === match.code ? prev : match));
+  };
+
   return (
     <section ref={heroRef} className={styles.hero} aria-label="Polyveda Reusable PP Packaging Hero">
-      {/* ── Fullscreen Studio Daylight Backdrop ── */}
+      {/* ── Fullscreen Studio Daylight Backdrop (Muted Exhibition Reel) ── */}
       <motion.div
         className={styles.mediaLayer}
         style={shouldReduceMotion ? undefined : { scale: imgScale, y: imgY }}
@@ -44,20 +73,38 @@ export function Hero() {
         animate={{ scale: 1 }}
         transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Image
-          src="/hero-masterpiece.jpg"
-          alt="Polyveda cobalt blue twin-wall polypropylene pallet container, matte grey corrugated crate, fluted sheets, and charcoal conductive ESD tray in a sunlit studio gallery"
-          fill
-          priority
-          quality={95}
-          sizes="100vw"
-          className={styles.heroImage}
-          onLoad={() => setLoadProgress(100)}
-        />
+        {shouldReduceMotion ? (
+          <Image
+            src="/hero-masterpiece.jpg"
+            alt="Polyveda cobalt blue twin-wall polypropylene pallet container, matte grey corrugated crate, fluted sheets, and charcoal conductive ESD tray in a sunlit studio gallery"
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className={styles.heroImage}
+            onLoad={() => setLoadProgress(100)}
+          />
+        ) : (
+          <video
+            ref={desktopVideoRef}
+            src="/notbad.mp4"
+            poster="/hero-masterpiece.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Polyveda reusable polypropylene packaging macro exhibition reel"
+            className={styles.heroVideo}
+            onLoadedData={() => setLoadProgress(100)}
+            onCanPlay={() => setLoadProgress(100)}
+            onTimeUpdate={handleTimeUpdate}
+          />
+        )}
       </motion.div>
 
-      {/* Directional left/top readability feather leaving product ensemble completely clear */}
-      <div className={styles.readabilityScrim} aria-hidden="true" />
+      {/* Subtle localized backdrop behind copy and tight bottom-edge dissolve */}
+      <div className={styles.copySpotScrim} aria-hidden="true" />
       <div className={styles.bottomFeather} aria-hidden="true" />
 
       {/* ── Editorial Typography Overlay ── */}
@@ -72,7 +119,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            Polyveda · Reusable PP Systems
+            Twin-Wall Polypropylene
           </motion.span>
 
           <motion.h1
@@ -91,7 +138,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            Reusable twin-wall PP crates, CNC-cut ESD trays, and floor sheets built for 50+ factory trips.
+            Zero paper dust. 50+ factory trips.
           </motion.p>
 
           <motion.div
@@ -100,27 +147,42 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Link href="/products" className={styles.primaryBtn}>
-              <span>Explore Products</span>
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            <Link href="/contact" className={styles.primaryBtn}>
+              <span>Order Trial Sample</span>
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
             </Link>
-            <Link href="/contact" className={styles.secondaryBtn}>
-              Request Quote
-            </Link>
+            <a href="#roi-calculator" className={styles.secondaryBtn}>
+              Calculate 50-Trip Savings
+            </a>
           </motion.div>
         </div>
 
-        {/* Mobile-Only Framed Studio Photo + Flowing Spec Ticker */}
+        {/* Mobile-Only Framed Exhibition Reel + Flowing Spec Ticker */}
         <div className={styles.mobileHeroShowcase}>
           <div className={styles.mobilePhotoFrame}>
-            <Image
-              src="/hero-masterpiece.jpg"
-              alt="Polyveda twin-wall polypropylene pallet container, corrugated box, sheets, and ESD tray"
-              fill
-              priority
-              sizes="100vw"
-              className={styles.mobilePhotoImg}
-            />
+            {shouldReduceMotion ? (
+              <Image
+                src="/hero-masterpiece.jpg"
+                alt="Polyveda twin-wall polypropylene pallet container, corrugated box, sheets, and ESD tray"
+                fill
+                priority
+                sizes="100vw"
+                className={styles.mobilePhotoImg}
+              />
+            ) : (
+              <video
+                ref={mobileVideoRef}
+                src="/notbad.mp4"
+                poster="/hero-masterpiece.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Polyveda reusable polypropylene packaging macro exhibition reel"
+                className={styles.mobileVideo}
+              />
+            )}
             <div className={styles.mobileTickerBar} aria-hidden="true">
               <div className={styles.mobileTickerTrack}>
                 <span>50+ Factory Trips · 100% Waterproof PP · CNC ESD-Safe · Zero Paper Dust · 100% Recyclable</span>
@@ -131,17 +193,17 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Quiet bottom-right scroll cue */}
-      <motion.a
-        href="#products-showcase"
-        className={styles.scrollCue}
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.65, duration: 0.5 }}
+      {/* Minimal Right-Edge Exhibition Wing */}
+      <motion.div
+        className={styles.sideWingTab}
+        initial={shouldReduceMotion ? false : { x: 40, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ delay: 0.55, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        aria-hidden="true"
       >
-        <span>Scroll to explore</span>
-        <ArrowDown size={14} strokeWidth={2} className={styles.scrollCueArrow} aria-hidden="true" />
-      </motion.a>
+        <span className={styles.sideWingCode}>{chapter.code}</span>
+        <span className={styles.sideWingName}>{chapter.name}</span>
+      </motion.div>
     </section>
   );
 }

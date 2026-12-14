@@ -23,22 +23,32 @@
   display: block;
 }
 
-/* Gentle atmospheric scrim only over the left editorial column */
-.readabilityScrim {
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  pointer-events: none;
+}
+
+/* Gentle natural daylight fade from left architectural edge covering text zone */
+.copySpotScrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(244, 246, 249, 0.86) 0%,
-    rgba(244, 246, 249, 0.62) 32%,
-    rgba(244, 246, 249, 0.16) 50%,
-    rgba(244, 246, 249, 0) 64%
+    rgba(248, 250, 252, 0.72) 0%,
+    rgba(248, 250, 252, 0.44) 26%,
+    rgba(248, 250, 252, 0) 48%
   );
 }
 
-/* Subtle bottom dissolve into white content canvas below */
+/* Lighter bottom-edge dissolve keeping lower product hardware crisp */
 .bottomFeather {
   position: absolute;
   left: 0;
@@ -47,7 +57,12 @@
   height: 84px;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.88) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.36) 52%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
 }
 
 /* ── Foreground Editorial Copy ── */
@@ -63,28 +78,28 @@
 }
 
 .copyBlock {
-  max-width: 520px;
+  max-width: 460px;
 }
 
 .eyebrow {
   display: block;
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #0057e7;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .title {
   font-family: var(--font-heading);
-  font-size: clamp(40px, 4.9vw, 72px);
+  font-size: clamp(32px, 3.2vw, 46px);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.03;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
   color: #111317;
-  margin: 0 0 20px;
+  margin: 0 0 12px;
 }
 
 .titleAccent {
@@ -94,34 +109,34 @@
 
 .subtitle {
   font-family: var(--font-base);
-  font-size: clamp(15.5px, 1.3vw, 17.5px);
-  line-height: 1.62;
+  font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height: 1.5;
   color: #27272a;
-  max-width: 440px;
-  margin: 0 0 28px;
+  max-width: 380px;
+  margin: 0 0 26px;
 }
 
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
 }
 
 .primaryBtn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 26px;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 24px;
   border-radius: 9999px;
   background: #0057e7;
   color: #ffffff;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -8px rgba(0, 87, 231, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 26px -8px rgba(0, 87, 231, 0.38);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
 }
 
@@ -136,29 +151,28 @@
 }
 
 .secondaryBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(17, 19, 23, 0.12);
+  min-height: 44px;
+  padding: 0 2px;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(17, 19, 23, 0.28);
+  border-radius: 0;
   color: #111317;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: border-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  transition: border-color 200ms ease, color 200ms ease;
 }
 
 .secondaryBtn:hover {
   border-color: #0057e7;
   color: #0057e7;
-  transform: translateY(-2px);
 }
 
 .secondaryBtn:focus-visible {
@@ -166,53 +180,47 @@
   outline-offset: 2px;
 }
 
-/* ── Bottom-Right Scroll Cue ── */
-.scrollCue {
+.mobileHeroShowcase {
+  display: none;
+}
+
+/* Minimal Right-Edge Exhibition Wing */
+.sideWingTab {
   position: absolute;
-  right: 28px;
-  bottom: 28px;
+  right: 0;
+  bottom: 98px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(17, 19, 23, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 20px rgba(17, 19, 23, 0.08);
+  height: 46px;
+  min-width: 136px;
+  padding: 0 18px 0 14px;
+  border-radius: 12px 0 0 12px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 23, 0.09);
+  border-right: none;
+  box-shadow: -8px 10px 26px -10px rgba(17, 19, 23, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+.sideWingCode {
   font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #111317;
-  text-decoration: none;
-  transition: transform 200ms ease, border-color 200ms ease;
-}
-
-.scrollCue:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 87, 231, 0.32);
-}
-
-.scrollCueArrow {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
   color: #0057e7;
-  animation: scrollFloat 2.3s ease-in-out infinite;
+  letter-spacing: 0.06em;
 }
 
-@keyframes scrollFloat {
-  0%, 100% {
-    transform: translateY(-1px);
-  }
-  50% {
-    transform: translateY(3px);
-  }
-}
-
-.mobileHeroShowcase {
-  display: none;
+.sideWingName {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111317;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 /* ── Shared Stage Viewport for Lifecycle Blueprint SVGs ── */
@@ -247,9 +255,9 @@
   }
 
   .mediaLayer,
-  .readabilityScrim,
+  .copySpotScrim,
   .bottomFeather,
-  .scrollCue {
+  .sideWingTab {
     display: none;
   }
 
@@ -283,19 +291,25 @@
   }
 
   .ctaRow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
     width: 100%;
   }
 
-  .primaryBtn,
-  .secondaryBtn {
+  .primaryBtn {
     width: 100%;
     min-height: 44px;
-    padding: 0 12px;
-    font-size: 13px;
+    padding: 0 16px;
+    font-size: 13.5px;
     justify-content: center;
+  }
+
+  .secondaryBtn {
+    min-height: 44px;
+    font-size: 13px;
+    padding: 0 4px;
   }
 
   .mobileHeroShowcase {
@@ -306,7 +320,7 @@
   .mobilePhotoFrame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 16 / 10;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid rgba(17, 19, 23, 0.08);
@@ -321,11 +335,23 @@
     display: block;
   }
 
+  .mobileVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    pointer-events: none;
+  }
+
   .mobileTickerBar {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 2;
     height: 32px;
     background: rgba(13, 15, 18, 0.78);
     backdrop-filter: blur(10px);
@@ -360,14 +386,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollCueArrow,
   .mobileTickerTrack {
     animation: none;
   }
 
   .primaryBtn,
-  .secondaryBtn,
-  .scrollCue {
+  .secondaryBtn {
     transition: none;
   }
 }

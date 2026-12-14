@@ -199,7 +199,7 @@ export function TcoCalculator() {
   }, []);
 
   return (
-    <section className={styles.calculatorSection}>
+    <section id="roi-calculator" className={styles.calculatorSection}>
       <div className={styles.container}>
         {/* Left Column: Typography */}
         <div className={styles.leftCol}>
