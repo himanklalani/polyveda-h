@@ -9,71 +9,83 @@ import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './Industries.module.css';
 
 const INDUSTRIES = [
-  { 
-    id: 'automotive', 
-    icon: Car, 
-    title: 'Automotive', 
-    headline: 'Just-In-Time means zero tolerance for damaged parts.', 
-    body1: 'Engine blocks, transmission gears, and alternators. The components that feed assembly lines are heavy, irregularly shaped, and expensive to replace. Standard cardboard collapses under load and absorbs moisture, which corrodes metal surfaces in transit.', 
-    body2: 'Our multi-trip PP crates are rated for these loads. Paired with custom die-cut dividers, they eliminate metal-on-metal contact and deliver consistent part presentation to robotic assembly systems.', 
-    stat: '60 cycles', 
-    statLabel: 'Typical multi-trip service life per unit',
-    image: '/industries/automotive.jpg'
+  {
+    id: 'automotive',
+    icon: Car,
+    title: 'Automotive',
+    headline: 'Keep heavy metal assemblies safe between vendor plants and assembly lines.',
+    body1:
+      'Engine mounts, gearboxes, and precision brackets are heavy and awkwardly shaped. Cardboard cartons crush under pallet stacks and soak up moisture that puts bare metal at risk of rust.',
+    body2:
+      'Our heavy-duty PP crates stack safely without sagging. Paired with CNC-cut dividers and foam inserts, they keep every machined part separated and scratch-free.',
+    stat: '50+ trips',
+    statLabel: 'Typical multi-trip service life per container',
+    image: '/industries/automotive.jpg',
   },
-  { 
-    id: 'ecommerce', 
-    icon: ShoppingCart, 
-    title: 'E-Commerce & Retail', 
-    headline: 'Fulfillment centers run on space and speed.', 
-    body1: "Every extra gram of packaging and every empty bin on the floor costs real money in high-velocity warehouses. Cardboard bins deform under conveyor stress and can't be reliably automated.", 
-    body2: 'Our stack-and-nest PP bins reduce empty storage volume by up to 70%. They integrate directly with ASRS robotic retrieval systems and standard Euro pallet grids.', 
-    stat: '70%', 
-    statLabel: 'Floor space saved when empty bins are nested',
-    image: '/industries/ecommerce.jpg'
+  {
+    id: 'ecommerce',
+    icon: ShoppingCart,
+    title: 'E-Commerce & Retail',
+    headline: 'Faster order picking with foldable warehouse totes.',
+    body1:
+      'Cardboard storage bins sag quickly on busy packing belts and leave paper dust across shelves. Every wasted square foot of return space adds hidden freight cost.',
+    body2:
+      'Our fold-flat PP totes collapse quickly after unloading to save up to 75% of storage space and glide cleanly across warehouse rollers and racking.',
+    stat: 'Up to 75%',
+    statLabel: 'Space saved when empty containers fold flat',
+    image: '/industries/ecommerce.jpg',
   },
-  { 
-    id: 'electronics', 
-    icon: Cpu, 
-    title: 'Electronics & Semiconductor', 
-    headline: 'Static-safe, dust-free protection for sensitive assemblies.', 
-    body1: 'Cardboard sheds cellulose fibres that foul SMT lines and clean areas, while ordinary plastics build up electrostatic charge that damages PCBs, sensors, and control modules in transit.', 
-    body2: 'Our carbon-loaded conductive PP corrugated bins and slotted divider trays safely dissipate static before it reaches your boards. Ultrasonically sealed edges prevent particle shedding and drop straight onto automated electronics assembly lines.', 
-    stat: '10⁴–10⁸ Ω', 
-    statLabel: 'Surface resistivity of our ESD conductive PP sheet',
-    image: '/products/pp_trays.png'
+  {
+    id: 'electronics',
+    icon: Cpu,
+    title: 'Electronics & Semiconductor',
+    headline: 'Static-safe, dust-free trays for sensitive circuit boards.',
+    body1:
+      'Cardboard boxes shed loose paper fibers that foul assembly benches, while standard plastic trays can build static charges that harm circuit boards and sensors.',
+    body2:
+      'Our carbon-blended static-safe PP bins and slotted trays drain static charge smoothly. Heat-sealed borders keep open flutes closed so zero paper dust reaches your components.',
+    stat: '10^4 to 10^8 Ω',
+    statLabel: 'Tested surface resistance range for static-safe sheets',
+    image: '/products/pp_trays.png',
   },
-  { 
-    id: 'healthcare', 
-    icon: ShieldPlus, 
-    title: 'Healthcare & Pharma', 
-    headline: 'Cold chain requires packaging that survives the freezer.', 
-    body1: 'Traditional plastics crack at sub-zero temperatures. Paper absorbs moisture and harbors bacteria, creating hygiene risks in sterile medical supply chains.', 
-    body2: 'Our food-grade PP boxes remain structurally sound from -20°C to +80°C. They withstand aggressive chemical wash-down and steam sanitization with no degradation or contamination risk.', 
-    stat: '-20°C to +80°C', 
-    statLabel: 'Operational temperature range, no degradation',
-    image: '/industries/healthcare.jpg'
+  {
+    id: 'healthcare',
+    icon: ShieldPlus,
+    title: 'Healthcare & Pharma',
+    headline: 'Washable cold-room containers that do not crack when chilled.',
+    body1:
+      'Rigid brittle plastics split in deep freezers, while paperboard absorbs condensation moisture and softens inside cold trucks.',
+    body2:
+      'Polyveda polypropylene stays tough from -20°C to +80°C. Containers tolerate damp cold storage and routine washdowns without flaking, peeling, or warping.',
+    stat: '-20°C to +80°C',
+    statLabel: 'Working temperature range across cold and wash zones',
+    image: '/industries/healthcare.jpg',
   },
-  { 
-    id: 'construction', 
-    icon: HardHat, 
-    title: 'Construction', 
-    headline: 'Protect the surface, not just the component.', 
-    body1: 'Marble, hardwood, and epoxy resin: high-value floors get scratched by scaffolding feet and dropped tools before the client ever sets foot inside.', 
-    body2: 'Our PP corrugated floor protection sheets absorb impact, spread load, and leave no marks. They cut easily on-site, lay flat without adhesive, and get reused across multiple projects.', 
-    stat: '0 marks', 
-    statLabel: 'Non-marking, tested on marble and hardwood',
-    image: '/industries/construction.jpg'
+  {
+    id: 'construction',
+    icon: HardHat,
+    title: 'Construction',
+    headline: 'Guard finished marble, tile, and hardwood during fit-outs.',
+    body1:
+      'Scaffolding feet, ladder legs, paint tins, and dropped hand tools scratch brand-new stone and wood flooring weeks before project handover.',
+    body2:
+      'Our fluted PP floor protection sheets absorb knocks, block wet paint and grout spills, and trim easily with a utility knife so teams reuse them across multiple sites.',
+    stat: '0 marks',
+    statLabel: 'Non-staining protection tested on marble, tile, and hardwood',
+    image: '/industries/construction.jpg',
   },
-  { 
-    id: 'logistics', 
-    icon: Briefcase, 
-    title: 'Business Workflow', 
-    headline: 'Reusable PP packaging is a system, not a product.', 
-    body1: "The real saving isn't the crate itself. It's eliminating the procurement cycle that buys fresh cardboard every week. Companies that switch to reusable PP typically see packaging costs fall 30–40% in year one.", 
-    body2: 'We design the full loop: outbound crate, return journey, wash cycle, redeployment. Collapsible designs cut return freight volumes by 80%. Custom printing enables fleet-wide asset tracking.', 
-    stat: '30–40%', 
-    statLabel: 'Typical packaging cost reduction in first year',
-    image: '/products/pp_trunks.png'
+  {
+    id: 'logistics',
+    icon: Briefcase,
+    title: 'Business Logistics',
+    headline: 'Replace weekly carton purchases with one reusable fleet.',
+    body1:
+      'The real drain is buying new disposable cardboard every single week and baling torn cartons at the dock.',
+    body2:
+      'Switching repeat hub-and-spoke routes to foldable PP crates reduces packaging spend by up to 84% over 50 trips and supports printed barcodes for clean box tracking.',
+    stat: 'Up to 84%',
+    statLabel: 'Cost savings modeled across 50 factory trips',
+    image: '/products/pp_trunks.png',
   },
 ];
 
@@ -84,31 +96,31 @@ export default function IndustriesPage() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end end']
+    offset: ['start start', 'end end'],
   });
 
   return (
-    <main className={styles.page}>
-      
-      {/* ── Hero ── */}
+    <div className={styles.page}>
+      {/* Hero */}
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroGridBackground} />
         <div className={styles.container}>
-          <motion.span className={styles.eyebrow} 
-            initial={{ opacity: 0 }} animate={heroInView ? { opacity: 1 } : {}} transition={{ delay: 0.1 }}>
-            Industry Applications
-          </motion.span>
-          
-          <motion.h1 className={styles.heroTitle} 
-            initial={{ opacity: 0, y: 48 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} 
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.2 }}>
-            Six sectors.<br />Zero single-use tolerance.
+          <motion.h1
+            className={styles.heroTitle}
+            initial={{ opacity: 0, y: 48 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.14 }}
+          >
+            Six sectors.<br />Built for repeat use.
           </motion.h1>
-          
-          <motion.p className={styles.heroSub} 
-            initial={{ opacity: 0, y: 24 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} 
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}>
-            PP corrugated works across industries because the core problem is always the same: cardboard isn&apos;t built for the conditions your supply chain actually operates in.
+
+          <motion.p
+            className={styles.heroSub}
+            initial={{ opacity: 0, y: 24 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.28 }}
+          >
+            Twin-wall polypropylene adapts across factory floors, chilled rooms, electronics benches, and active construction sites because cardboard breaks wherever weight, water, or reuse enter the picture.
           </motion.p>
 
           <nav className={styles.sectorJumpRow} aria-label="Sector directory">
@@ -121,23 +133,19 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      {/* ── Sticky Scroll Section ── */}
+      {/* Sticky Scroll Section */}
       <section className={styles.stickySection} ref={containerRef}>
         <div className={styles.stickyContainer}>
-          
           {/* Left: Sticky Image Container */}
           <div className={styles.imageColumn}>
             <div className={styles.imageSticky}>
               {INDUSTRIES.map((ind, index) => {
-                // Calculate the segment of scroll progress where this image should be visible
                 const segmentSize = 1 / INDUSTRIES.length;
                 const start = segmentSize * index;
                 const end = segmentSize * (index + 1);
-                
-                // Opacity is 1 when within its segment, 0 otherwise
                 const fade = 0.05;
                 let input, output;
-                
+
                 if (index === 0) {
                   input = [0, end - fade, end];
                   output = [1, 1, 0];
@@ -151,17 +159,11 @@ export default function IndustriesPage() {
 
                 // eslint-disable-next-line react-hooks/rules-of-hooks
                 const opacity = useTransform(scrollYProgress, input, output);
-
-                // Add slight scale parallax
                 // eslint-disable-next-line react-hooks/rules-of-hooks
-                const scale = useTransform(
-                  scrollYProgress,
-                  [start, end],
-                  [1, 1.05]
-                );
+                const scale = useTransform(scrollYProgress, [start, end], [1, 1.05]);
 
                 return (
-                  <motion.div 
+                  <motion.div
                     key={`img-${ind.id}`}
                     className={styles.imageWrapper}
                     data-cutout={ind.image.endsWith('.png') ? 'true' : undefined}
@@ -210,33 +212,34 @@ export default function IndustriesPage() {
                     </div>
 
                     <h3 className={styles.blockHeadline}>{ind.headline}</h3>
-                    
+
                     <p className={styles.blockBody}>{ind.body1}</p>
                     <p className={styles.blockBody}>{ind.body2}</p>
-                    
+
                     <div className={styles.statBox}>
                       <span className={styles.statVal}>{ind.stat}</span>
                       <span className={styles.statLabel}>{ind.statLabel}</span>
                     </div>
-
                   </div>
                 </div>
               );
             })}
           </div>
-
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* CTA */}
       <section className={styles.cta}>
         <div className={styles.container}>
-          <h2 className={styles.ctaHeading}>Don&apos;t see your sector?</h2>
-          <p className={styles.ctaSub}>If you move physical goods, we can likely improve how you pack them.</p>
-          <Link href="/contact" className={styles.ctaBtn}>Talk to an engineer</Link>
+          <h2 className={styles.ctaHeading}>Planning a different application?</h2>
+          <p className={styles.ctaSub}>
+            Tell us what you pack and how far it travels. We will recommend the right sheet thickness and container build.
+          </p>
+          <Link href="/contact?intent=trial" className={styles.ctaBtn}>
+            Request a Custom Sample
+          </Link>
         </div>
       </section>
-
-    </main>
+    </div>
   );
 }

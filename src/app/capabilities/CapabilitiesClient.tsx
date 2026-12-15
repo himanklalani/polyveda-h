@@ -9,31 +9,31 @@ import styles from './Capabilities.module.css';
 const STEPS = [
   {
     num: '01',
-    title: 'Design & Prototyping',
-    body: 'Bring us your heaviest, most awkward component. Our engineers model a custom solution around it using 3D design software and digital cutting tables. You get a fully functional physical prototype within days, well before we touch production tooling.',
+    title: 'Design & Sample Building',
+    body: 'Send us your part drawing or odd-shaped component. We model a container around it in 3D and cut working physical samples within days before any production run begins.',
     image: '/capabilities/design_prototyping.jpg',
   },
   {
     num: '02',
-    title: 'Custom Die-Cutting',
-    body: 'Flatbed and rotary die-cutting machines hold exact tolerances for complex shapes. Intricate folds, precision locking tabs, and custom internal dividers are all engineered around the flute orientation to preserve structural integrity.',
+    title: 'CNC & Die Cutting',
+    body: 'Flatbed die-cutters and CNC routers slice crisp fold lines, locking tabs, and slotted divider inserts aligned to sheet strength so containers hold tall stacking loads.',
     image: '/capabilities/custom_die_cutting.jpg',
   },
   {
     num: '03',
-    title: 'Ultrasonic Welding & Edge Sealing',
-    body: 'We fuse PP sheets at the molecular level using ultrasonic welding. It is stronger than any adhesive and cleaner than any staple. Edge-sealing closes open flutes completely, blocking moisture, bacteria, and dust. Required for food, pharma, and semiconductor environments.',
+    title: 'Heat-Welded Seams & Sealed Edges',
+    body: 'We fuse sheet seams cleanly with heat and pressure, leaving no loose staples or glue to fail when wet. Edge sealing closes open flutes shut to keep out dirt, rinse water, and dust.',
     image: '/capabilities/ultrasonic_welding.jpg',
   },
   {
     num: '04',
-    title: 'Screen & Digital Printing',
-    body: 'Multi-color screen printing for high-volume runs, high-resolution digital printing for complex graphics or serialized data. UV-cured inks bond directly to the PP substrate and remain legible after years of industrial washing and harsh handling.',
+    title: 'Screen & Digital Sheet Printing',
+    body: 'Crisp screen printing for high-volume routes and full-color digital printing for store displays or barcodes. Primed ink bonds securely through outdoor sun and repeat factory washes.',
     image: '/capabilities/screen_digital_printing.jpg',
   },
 ];
 
-function TimelineItem({ step, i }: { step: typeof STEPS[0]; i: number }) {
+function TimelineItem({ step, i }: { step: (typeof STEPS)[0]; i: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -83,8 +83,8 @@ export default function CapabilitiesPage() {
   }, []);
 
   return (
-    <main className={styles.page}>
-      {/* ── Airy Hero ── */}
+    <div className={styles.page}>
+      {/* Airy Hero */}
       <section className={styles.hero}>
         <div className={styles.container}>
           <motion.h1
@@ -101,12 +101,12 @@ export default function CapabilitiesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            Four core manufacturing processes. Each one optimized specifically for Polypropylene corrugated, engineered cleanly around industrial tolerances.
+            Four production stages built specifically around twin-wall polypropylene sheets for repeatable sizing and long container life.
           </motion.p>
         </div>
       </section>
 
-      {/* ── Living Tolerance Bento Banner ── */}
+      {/* Living Tolerance Bento Banner */}
       <section className={styles.toleranceBanner}>
         <div className={styles.container}>
           <div className={styles.toleranceBento} onMouseMove={handleCardPointerMove}>
@@ -120,14 +120,16 @@ export default function CapabilitiesPage() {
               </div>
             </div>
             <div className={styles.tolText}>
-              <h3>Cutting tolerance. Every run. No exceptions.</h3>
-              <p>Precision matters when your packaging interfaces with automated conveyors, robotic pick stations, and load-rated pallet systems.</p>
+              <h2>Consistent fit across every batch.</h2>
+              <p>
+                Accurate pocket and panel sizing keeps containers sliding smoothly through conveyors, racks, and loaded factory pallets.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Process Timeline ── */}
+      {/* Process Timeline */}
       <section className={styles.timelineSection}>
         <div className={styles.container}>
           <div className={styles.timelineWrapper}>
@@ -139,7 +141,7 @@ export default function CapabilitiesPage() {
         </div>
       </section>
 
-      {/* ── Technical Customizations Studio Bentos ── */}
+      {/* Sheet Options */}
       <section className={styles.specsSection} ref={specsRef}>
         <div className={styles.container}>
           <motion.h2
@@ -147,7 +149,7 @@ export default function CapabilitiesPage() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={specsInView ? { opacity: 1, y: 0 } : {}}
           >
-            Technical Customizations
+            Sheet Options &amp; Finishes
           </motion.h2>
 
           <div className={styles.bentoGrid}>
@@ -159,15 +161,17 @@ export default function CapabilitiesPage() {
               transition={{ delay: 0.06 }}
             >
               <div className={styles.bentoIcon}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
                   <polyline points="16 6 12 2 8 6" />
                   <line x1="12" y1="2" x2="12" y2="15" />
                 </svg>
               </div>
               <h3>Thickness Range</h3>
-              <div className={styles.bentoLargeText}>2mm – 20mm</div>
-              <p>Available in various grammages (GSM) to balance structural integrity with overall tare weight.</p>
+              <div className={styles.bentoLargeText}>2mm to 20mm</div>
+              <p>
+                Multiple wall thickness and sheet density weights so boxes carry heavy parts while staying light to lift.
+              </p>
             </motion.div>
 
             <motion.div
@@ -178,22 +182,24 @@ export default function CapabilitiesPage() {
               transition={{ delay: 0.14 }}
             >
               <div className={styles.bentoIcon}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               </div>
               <h3>Surface Treatment</h3>
-              <div className={styles.bentoLargeText}>Corona Treated</div>
-              <p>All sheets are electrically treated to increase surface energy, allowing screen and digital inks to bond permanently to the substrate.</p>
+              <div className={styles.bentoLargeText}>Print-Primed Surface</div>
+              <p>
+                Sheets are primed during production so logos, safety instructions, and scannable barcodes resist peeling under regular use.
+              </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── Products We Make ── */}
+      {/* Products We Make */}
       <section className={styles.productsWeSection}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Products we manufacture</h2>
+          <h2 className={styles.sectionTitle}>Products built in our plant</h2>
           <div className={styles.productLinkGrid}>
             <Link href="/products/pp-corrugated-boxes" className={styles.productLink}>
               <span>PP Corrugated Boxes →</span>
@@ -210,18 +216,25 @@ export default function CapabilitiesPage() {
             <Link href="/products/signage-retail-displays" className={styles.productLink}>
               <span>Signage &amp; Retail Displays →</span>
             </Link>
+            <Link href="/quality" className={styles.productLink}>
+              <span>Strength &amp; Batch Checks →</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* CTA */}
       <section className={styles.cta}>
         <div className={styles.container}>
-          <h2 className={styles.ctaHeading}>Have a complex packaging challenge?</h2>
-          <p className={styles.ctaSub}>Send us your component. We&apos;ll build a prototype that solves it.</p>
-          <Link href="/contact" className={styles.ctaBtn}>Request a prototype</Link>
+          <h2 className={styles.ctaHeading}>Have an unusual part or size in mind?</h2>
+          <p className={styles.ctaSub}>
+            Share your dimensions and weight requirements and we will build a physical trial box.
+          </p>
+          <Link href="/contact?intent=trial" className={styles.ctaBtn}>
+            Request a prototype
+          </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

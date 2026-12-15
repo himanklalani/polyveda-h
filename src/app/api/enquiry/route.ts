@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongoose';
 import { Enquiry } from '@/models/Enquiry';
+import { SITE_CONFIG } from '@/data/siteConfig';
 
-// Basic in-memory rate limiter for serverless environment
-// Maps IP to { count, resetTime }
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const MAX_REQUESTS = 5;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -12,58 +11,65 @@ function getRateLimitStatus(ip: string): boolean {
   const now = Date.now();
   const record = rateLimitMap.get(ip);
 
-  if (!record) {
+  if (!record || now > record.resetTime) {
     rateLimitMap.set(ip, { count: 1, resetTime: now + ONE_DAY_MS });
-    return true; // Allowed
+    return true;
   }
 
-  // If time has passed, reset
-  if (now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + ONE_DAY_MS });
-    return true; // Allowed
-  }
-
-  // If still in the same day and under limit
   if (record.count < MAX_REQUESTS) {
     record.count += 1;
-    return true; // Allowed
+    return true;
   }
 
-  return false; // Rate limited
+  return false;
 }
 
 export async function POST(req: Request) {
   try {
-    // 1. Rate Limiting Check
-    // In Next.js App Router, extracting IP depends on hosting. Vercel uses x-forwarded-for.
-    const ip = req.headers.get('x-forwarded-for') || 'unknown-ip';
-    const isAllowed = getRateLimitStatus(ip);
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const clientIp =
+      forwardedFor?.split(',')[0]?.trim() ||
+      req.headers.get('x-real-ip')?.trim() ||
+      '';
 
-    if (!isAllowed) {
+    if (clientIp && !getRateLimitStatus(clientIp)) {
       return NextResponse.json(
-        { error: 'Too many requests. Please try again tomorrow or contact us on WhatsApp.' },
+        {
+          error: `Too many requests from this network. Please email ${SITE_CONFIG.email} directly.`,
+        },
         { status: 429 }
       );
     }
 
-    // 2. Parse Data
     const body = await req.json();
-    const { fullName, companyName, email, phone, industry, projectDetails, source } = body;
+    const {
+      fullName,
+      companyName,
+      email,
+      phone,
+      industry,
+      primaryChallenge,
+      solutionType,
+      estimatedVolume,
+      projectDetails,
+      source,
+    } = body;
 
     if (!fullName || !companyName || !email || !phone || !projectDetails) {
       return NextResponse.json(
-        { error: 'Missing required fields' },
+        { error: 'Please complete all required fields.' },
         { status: 400 }
       );
     }
 
-    // 3. Save to DB
     const conn = await dbConnect();
-    
     if (!conn) {
-      // If MongoDB is not running locally/connected, just simulate success so UI works for the demo
-      console.warn("DB not connected. Mocking successful submission.");
-      return NextResponse.json({ success: true, mocked: true });
+      return NextResponse.json(
+        {
+          error: `Unable to store your request right now. Please email ${SITE_CONFIG.email} directly so nothing is missed.`,
+        },
+        { status: 503 }
+      );
     }
 
     const newEnquiry = await Enquiry.create({
@@ -72,15 +78,18 @@ export async function POST(req: Request) {
       email,
       phone,
       industry: industry || 'Other',
+      primaryChallenge: primaryChallenge || '',
+      solutionType: solutionType || '',
+      estimatedVolume: estimatedVolume || '',
       projectDetails,
       source: source || 'ContactPage',
     });
 
     return NextResponse.json({ success: true, data: newEnquiry }, { status: 201 });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Enquiry API Error:', error);
     return NextResponse.json(
-      { error: 'Internal Server Error' },
+      { error: `Something went wrong submitting your request. Please email ${SITE_CONFIG.email}.` },
       { status: 500 }
     );
   }

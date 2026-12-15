@@ -23,7 +23,7 @@ export default function ProductsPage() {
       : productsData.filter((p) => p.category === activeCategory);
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       {/* ── Airy Hero ── */}
       <section className={styles.hero}>
         <div className={styles.container}>
@@ -41,7 +41,7 @@ export default function ProductsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            From high-volume logistics and cleanroom environments to heavy construction and retail. Precision PP corrugated solutions engineered to outlast cardboard.
+            From high-volume warehouse routes and electronics trays to heavy building floors and retail stands. Waterproof PP containers built to outlast cardboard.
           </motion.p>
 
           {/* Golden Gate Filter Pill Switcher */}
@@ -105,7 +105,6 @@ export default function ProductsPage() {
                   <Link href={`/products/${p.id}`} className={`${styles.productCard} ${toneClass}`}>
                     <div className={styles.cardHeader}>
                       <div className={styles.cardCopy}>
-                        <span className={styles.categoryPill}>{p.category}</span>
                         <h2 className={styles.cardTitle}>{p.name}</h2>
                         <p className={styles.cardDesc}>{p.description}</p>
                       </div>
@@ -160,6 +159,6 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

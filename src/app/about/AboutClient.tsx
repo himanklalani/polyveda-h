@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, useInView, Variants } from 'framer-motion';
 import { StatCounter } from '@/components/ui/StatCounter';
 import { FeatureFlipper } from '@/components/ui/FeatureFlipper';
+import { ScrollTextFade } from '@/components/ui/ScrollTextFade';
 import { Recycle, Factory } from 'lucide-react';
 import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './About.module.css';
@@ -14,8 +15,8 @@ const fadeUp: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { type: 'spring', stiffness: 80, damping: 18, delay: i * 0.08 }
-  })
+    transition: { type: 'spring', stiffness: 80, damping: 18, delay: i * 0.08 },
+  }),
 };
 
 function AnimatedSection({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -33,25 +34,27 @@ function AnimatedSection({ children, className }: { children: React.ReactNode; c
   );
 }
 
-import { ScrollTextFade } from '@/components/ui/ScrollTextFade';
-
 const ABOUT_STATEMENTS = [
   {
-    title: "No cardboard. No wood. No compromise.",
-    subtitle: "Polyveda works exclusively in Polypropylene (PP) corrugated. We focus entirely on this one material because depth beats breadth in precision manufacturing."
+    title: 'No cardboard. No wood. No waste.',
+    subtitle:
+      'Polyveda focuses strictly on twin-wall polypropylene sheets and containers so every weld, crease, and cut holds up over dozens of trips.',
   },
   {
-    title: "The durability of industrial plastics.",
-    subtitle: "PP corrugated gives you the form factor of traditional packaging with the resilience to survive supply chains that destroy cardboard in a single cycle."
+    title: 'Tough enough for busy shipping lanes.',
+    subtitle:
+      'Corrugated polypropylene folds like a carton while handling heavy stacks, rain, and conveyor transfers that ruin cardboard in a single trip.',
   },
   {
-    title: "Moisture and mold resistant.",
-    subtitle: "It doesn't absorb moisture. It doesn't harbor mold. Whether in a freezer or on a humid shipping dock, the structural integrity remains perfectly intact."
+    title: 'Waterproof and easy to wash.',
+    subtitle:
+      'It does not soak up rain, oil, or rinse water. From chilled food storage to damp loading bays, box walls stay stiff and clean.',
   },
   {
-    title: "Engineered around the load.",
-    subtitle: "Our team understands the flute structure, weld behavior, and cutting tolerances of PP corrugated in ways that a generalist packaging supplier simply can't match."
-  }
+    title: 'Sized directly around your load.',
+    subtitle:
+      'We cut sheet thickness, crease lines, and foam inserts to match your exact parts instead of forcing standard cartons to do the job.',
+  },
 ];
 
 export default function AboutPage() {
@@ -59,25 +62,16 @@ export default function AboutPage() {
   const heroInView = useInView(heroRef, { once: true });
 
   return (
-    <main className={styles.page}>
-
-      {/* ── Hero ── */}
+    <div className={styles.page}>
+      {/* Hero */}
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroAmbient} />
         <div className={styles.container}>
-          <motion.span
-            className={styles.eyebrow}
-            initial={{ opacity: 0 }}
-            animate={heroInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.1, duration: 0.5 }}
-          >
-            About Polyveda
-          </motion.span>
           <motion.h1
             className={styles.heroTitle}
             initial={{ opacity: 0, y: 48 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.2 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.12 }}
           >
             We build packaging<br />that gets reused.
           </motion.h1>
@@ -85,53 +79,64 @@ export default function AboutPage() {
             className={styles.heroSub}
             initial={{ opacity: 0, y: 24 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.36 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.28 }}
           >
-            Single-use cardboard works fine until it doesn&apos;t. Moisture, weight, and repeated handling cause cardboard to fail at exactly the moment your supply chain cannot afford it.
+            Single-use cardboard works until rain, weight, or daily handling break the box down. Polyveda builds waterproof polypropylene boxes, trays, and crates that stay in service trip after trip.
           </motion.p>
         </div>
       </section>
 
-      {/* ── Mission Statements (ScrollTextFade) ── */}
+      {/* Mission Statements */}
       <ScrollTextFade items={ABOUT_STATEMENTS} />
 
-      {/* ── Stats strip ── */}
+      {/* Stats Strip */}
       <section className={styles.statsSection}>
         <div className={styles.container}>
           <div className={styles.statsGrid}>
             <StatCounter
-              value="50×"
-              label="Average reuse cycles per unit"
-              note="vs. 1–3 cycles for standard cardboard"
+              value="50+"
+              label="Average factory trips per unit"
+              note="vs. 1 to 3 trips for standard cardboard"
             />
             <StatCounter
-              value="80%"
-              label="Return freight volume saved"
-              note="With our collapsible PP designs"
+              value="75%"
+              label="Return truck space saved"
+              note="With collapsible fold-flat PP walls"
             />
             <StatCounter
               value="100%"
-              label="Recyclable at end of life"
-              note="Category 5 PP, fully closed-loop"
+              label="Recyclable polypropylene"
+              note="Ground cleanly into fresh industrial sheets"
             />
           </div>
         </div>
       </section>
 
-      {/* ── PP Advantage ── */}
+      {/* PP Advantage */}
       <section className={styles.ppSection}>
         <div className={styles.container}>
           <AnimatedSection className={styles.ppGrid}>
             <motion.div variants={fadeUp} custom={0}>
-              <span className={styles.sectionEyebrow}>Material science</span>
-              <h2 className={styles.ppHeading}>Why PP corrugated wins where cardboard fails</h2>
+              <h2 className={styles.ppHeading}>Why teams replace cardboard and wood with PP</h2>
             </motion.div>
             <div className={styles.ppCards}>
               {[
-                { label: 'Moisture', body: 'PP absorbs zero moisture. Cardboard can absorb up to 30% of its own weight in water, which causes collapse, mold, and load damage. In humid shipping containers, this is a frequent source of costly claims.' },
-                { label: 'International shipping', body: 'Wood packaging requires heat treatment and ISPM 15 certification for cross-border shipments. PP corrugated requires neither. No quarantine delays, no compliance paperwork, no fumigation costs.' },
-                { label: 'Cleanroom compatibility', body: 'Open paper flutes shed cellulose particles that contaminate semiconductor and pharmaceutical environments. Our sealed-edge PP sheets generate zero particulate and are cleanroom-compatible from day one.' },
-                { label: 'Wash-down resistance', body: 'PP withstands aggressive chemical sanitization and high-temperature steam cleaning. Food-grade and pharma-grade applications can run the same crates through a full industrial wash cycle without degradation.' },
+                {
+                  label: 'Zero Water Damage',
+                  body: 'Polypropylene absorbs zero water. Paper cartons can soak up moisture in damp trucks and lose stacking strength, leading to crushed bottom boxes.',
+                },
+                {
+                  label: 'No Splinters or Paper Dust',
+                  body: 'Cardboard sheds paper fibers and wood crates leave splinters on the floor. Sealed PP sheets wipe clean and protect sensitive electronics and painted trim.',
+                },
+                {
+                  label: 'Lighter Shipping Weight',
+                  body: 'Reinforced twin-wall PP trunks carry heavy components up to 500kg without the excess dead weight of nailed wooden boxes.',
+                },
+                {
+                  label: 'Simple Factory Washing',
+                  body: 'Containers tolerate wiping, industrial washdowns, and cold-room transfers from -20°C to +80°C without peeling or softening.',
+                },
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -149,72 +154,70 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Core Pillars (Feature Flipper) ── */}
+      {/* Core Pillars */}
       <section className={styles.ppSection} style={{ borderTop: 'none', paddingBottom: '120px' }}>
         <div className={styles.container}>
           <AnimatedSection>
-            <FeatureFlipper 
+            <FeatureFlipper
               item1={{
                 id: 'sustain',
-                eyebrow: 'Sustainability',
-                title: 'Zero to Landfill',
-                description: 'The most eco-friendly packaging is the one that doesn\'t get thrown away after a single use. Polypropylene is a Category 5 recyclable plastic. At the end of its working life, it gets ground down and remoulded into new products. This means no landfill and no incineration.',
+                title: 'Less Scrap, Fewer Reorders',
+                description:
+                  'One reusable polypropylene container replaces dozens of single-use cartons over its working life. Once worn out, clean PP panels shred and extrude back into fresh sheets.',
                 icon: Recycle,
-                imageSrc: '/polyveda_facility.jpg'
+                imageSrc: '/polyveda_facility.jpg',
               }}
               item2={{
                 id: 'engineer',
-                eyebrow: 'Engineering',
-                title: 'Built to Survive',
-                description: 'Cardboard fails when it gets wet or stacked too high. We engineer PP corrugated to survive aggressive chemical wash-downs, high-humidity cold chains, and cross-border transport without quarantine delays.',
+                title: 'Built to Stay Rigid',
+                description:
+                  'Heat-welded seams, custom CNC cutouts, and optional foam inserts keep containers steady across conveyor drops, wash stations, and stacked pallet runs.',
                 icon: Factory,
-                imageSrc: '/capabilities/ultrasonic_welding.jpg'
+                imageSrc: '/capabilities/ultrasonic_welding.jpg',
               }}
             />
           </AnimatedSection>
         </div>
       </section>
 
-      {/* ── Internal Links Strip ── */}
+      {/* Internal Links Strip */}
       <section className={styles.internalLinksSection}>
         <div className={styles.container}>
           <div className={styles.internalLinksGrid}>
             <Link href="/capabilities" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
-              <span className={styles.internalLinkLabel}>Manufacturing</span>
-              <h3>See how we fabricate it →</h3>
-              <p>Design, die-cutting, ultrasonic welding, and precision printing: our four core processes for PP corrugated.</p>
+              <h3>See how we make it →</h3>
+              <p>Design prototyping, die-cutting, heat welding, and sheet printing under one roof.</p>
             </Link>
             <Link href="/products" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
-              <span className={styles.internalLinkLabel}>Product Range</span>
-              <h3>Browse the full range →</h3>
-              <p>PP corrugated boxes, custom trays, heavy-duty crates, floor protection sheets, and retail displays.</p>
+              <h3>Browse the product range →</h3>
+              <p>Boxes, custom slotted trays, heavy-duty crates, floor sheets, and display stands.</p>
             </Link>
-            <Link href="/industries" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
-              <span className={styles.internalLinkLabel}>Industries</span>
-              <h3>Find your sector →</h3>
-              <p>Automotive, electronics, e-commerce, healthcare, construction, and business logistics.</p>
+            <Link href="/quality" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
+              <h3>Strength &amp; batch checks →</h3>
+              <p>How we check load strength, sheet flatness, static control, and dimension accuracy.</p>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* CTA */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
           <AnimatedSection className={styles.ctaInner}>
             <motion.h2 className={styles.ctaHeading} variants={fadeUp} custom={0}>
-              Ready to stop buying boxes?
+              Ready to stop buying single-use boxes?
             </motion.h2>
             <motion.p className={styles.ctaSub} variants={fadeUp} custom={1}>
-              Talk to our team about a reusable PP packaging system built around your load.
+              Tell us your box size or part weight to test a reusable Polyveda sample on your line.
             </motion.p>
             <motion.div variants={fadeUp} custom={2}>
-              <Link href="/contact" className={styles.ctaBtn}>Talk to an engineer</Link>
+              <Link href="/contact?intent=trial" className={styles.ctaBtn}>
+                Request a Sample
+              </Link>
             </motion.div>
           </AnimatedSection>
         </div>
       </section>
-
-    </main>
+    </div>
   );
 }

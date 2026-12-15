@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { SITE_CONFIG } from '@/data/siteConfig';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -23,8 +24,7 @@ export function Footer() {
               Reusable polypropylene packaging for Indian supply chains. Custom boxes, trays, crates, and sheets built to outlast cardboard.
             </p>
             <div className={styles.metaPill}>
-              <span className={styles.metaAccent} aria-hidden="true" />
-              <span>Made in India · 50+ reuse cycles · Custom OEM sizing</span>
+              <span>Made in India · 50+ factory trips · Custom sizing</span>
             </div>
           </div>
 
@@ -69,11 +69,19 @@ export function Footer() {
         <div className={styles.bottom}>
           <p className={styles.copyright}>&copy; {new Date().getFullYear()} Polyveda. All rights reserved.</p>
           <div className={styles.bottomRight}>
-            <a href="mailto:sales@polyveda.com" className={styles.contactLink}>sales@polyveda.com</a>
+            <a href={`mailto:${SITE_CONFIG.email}`} className={styles.contactLink}>
+              {SITE_CONFIG.email}
+            </a>
+            {SITE_CONFIG.phone && (
+              <>
+                <span className={styles.dotSep} aria-hidden="true">·</span>
+                <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`} className={styles.contactLink}>
+                  {SITE_CONFIG.phone}
+                </a>
+              </>
+            )}
             <span className={styles.dotSep} aria-hidden="true">·</span>
-            <a href="tel:+919876543210" className={styles.contactLink}>+91 98765 43210</a>
-            <span className={styles.dotSep} aria-hidden="true">·</span>
-            <span>Mumbai, India</span>
+            <span>{SITE_CONFIG.city}</span>
           </div>
         </div>
       </div>

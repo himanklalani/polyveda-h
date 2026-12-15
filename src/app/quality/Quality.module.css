@@ -283,7 +283,7 @@
 }
 
 .ctaButton:hover {
-  background-color: #1474ff;
+  background-color: #0052cc;
   transform: translateY(-2px);
 }
 
@@ -293,6 +293,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
   .hero {
     padding: 112px 0 48px;
   }

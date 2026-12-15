@@ -49,8 +49,14 @@
   font-size: 13px;
 }
 
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
 .table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
   background: white;
   border-radius: 8px;

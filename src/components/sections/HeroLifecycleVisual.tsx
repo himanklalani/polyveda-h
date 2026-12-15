@@ -93,8 +93,8 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
               <line x1="490" y1="185" x2="522" y2="185" stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
               <line x1="490" y1="210" x2="522" y2="210" stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
               <line x1="514" y1="185" x2="514" y2="210" stroke="#10B981" strokeWidth="1.5" />
-              <text x="415" y="132" fill="#E2E8F0" fontSize="12" fontWeight="600">2mm – 20mm PP Wall</text>
-              <text x="415" y="148" fill="#60A5FA" fontSize="11">Category 5 Twin-Wall</text>
+              <text x="415" y="132" fill="#E2E8F0" fontSize="12" fontWeight="600">2mm to 20mm PP Wall</text>
+              <text x="415" y="148" fill="#60A5FA" fontSize="11">Twin-Wall Polypropylene</text>
               <text x="415" y="254" fill="#10B981" fontSize="11" fontWeight="600">0% Water Uptake</text>
             </g>
           </motion.svg>
@@ -162,7 +162,7 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
             <circle cx="392" cy="230" r="5" fill="#10B981" />
 
             <text x="168" y="60" fill="#E2E8F0" fontSize="12" fontWeight="600">CNC Precision Cavities (±0.5mm)</text>
-            <text x="168" y="314" fill="#10B981" fontSize="11.5" fontWeight="600">Ultrasonic Edge Seal · Zero Paper Dust</text>
+            <text x="168" y="314" fill="#10B981" fontSize="11.5" fontWeight="600">Heat-Welded Seams · Zero Paper Dust</text>
           </motion.svg>
         )}
 
@@ -234,7 +234,7 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
               <text x="434" y="212" fill="#E2E8F0" fontSize="11.5" fontWeight="600">OEM Assembly</text>
 
               <circle cx="280" cy="276" r="8" fill="#0D1117" stroke="#38BDF8" strokeWidth="2.5" />
-              <text x="215" y="308" fill="#94A3B8" fontSize="11">ESD Option: 10⁴–10⁸ Ω · -20°C to +80°C</text>
+              <text x="206" y="308" fill="#94A3B8" fontSize="11">Static-Safe Option: 10⁴–10⁸ Ω · -20°C to +80°C</text>
             </g>
           </motion.svg>
         )}
@@ -249,7 +249,7 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Fold-flat 1:4 return stack and Category 5 PP closed-loop recycling"
+            aria-label="Fold-flat return stack and 100% recyclable PP closed-loop recycling"
           >
             {/* Expanded Wireframe Crate Ghost (4x Height) */}
             <rect
@@ -289,7 +289,7 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
               />
             ))}
 
-            {/* Right: Circular Category 5 Regrind Orbit */}
+            {/* Right: Circular Regrind Orbit */}
             <path
               d="M 330 180 C 330 124, 450 124, 450 180 C 450 236, 330 236, 330 180 Z"
               stroke="rgba(16, 185, 129, 0.3)"
@@ -305,14 +305,14 @@ export function HeroLifecycleVisual({ stageIndex, reduceMotion }: StageVisualPro
               animate={reduceMotion ? undefined : { strokeDashoffset: [396, 0] }}
               transition={{ duration: 4.1, repeat: Infinity, ease: 'linear' }}
             />
-            <text x="364" y="176" fill="#FFFFFF" fontSize="18" fontWeight="700">Cat 5</text>
-            <text x="358" y="196" fill="#10B981" fontSize="11" fontWeight="600">100% PP</text>
+            <text x="364" y="176" fill="#FFFFFF" fontSize="18" fontWeight="700">100%</text>
+            <text x="352" y="196" fill="#10B981" fontSize="11" fontWeight="600">Recyclable PP</text>
 
             {/* Bottom Summary Readout */}
-            <text x="116" y="264" fill="#E2E8F0" fontSize="12" fontWeight="600">1:4 Fold-Flat Return Stack</text>
-            <text x="116" y="282" fill="#94A3B8" fontSize="11">Up to 80% empty freight saved</text>
-            <text x="318" y="264" fill="#10B981" fontSize="12" fontWeight="600">Regrind -&gt; New Sheets</text>
-            <text x="318" y="282" fill="#94A3B8" fontSize="11">Zero landfill or incineration</text>
+            <text x="116" y="264" fill="#E2E8F0" fontSize="12" fontWeight="600">Fold-Flat Return Stack</text>
+            <text x="116" y="282" fill="#94A3B8" fontSize="11">Up to 75% return space saved</text>
+            <text x="318" y="264" fill="#10B981" fontSize="12" fontWeight="600">Grind into new sheets</text>
+            <text x="318" y="282" fill="#94A3B8" fontSize="11">Zero single-use carton scrap</text>
           </motion.svg>
         )}
       </AnimatePresence>

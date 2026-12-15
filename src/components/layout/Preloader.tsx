@@ -21,6 +21,25 @@ export function Preloader() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
 
+  // Skip preloader inside admin portal or repeat navigations within the same browser session
+  useEffect(() => {
+    let skip = Boolean(pathname?.startsWith('/portal-x8f2'));
+    if (!skip) {
+      try {
+        skip = sessionStorage.getItem('polyveda_preloaded') === '1';
+      } catch {
+        skip = false;
+      }
+    }
+    if (!skip) return;
+
+    const rafId = requestAnimationFrame(() => {
+      setPreloaderDone(true);
+      setPhase('done');
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname, setPreloaderDone]);
+
   // Track viewport dimensions and logo size
   useEffect(() => {
     const handleResize = () => {
@@ -192,6 +211,11 @@ export function Preloader() {
         }
         onAnimationComplete={() => {
           if (phase === 'fly') {
+            try {
+              sessionStorage.setItem('polyveda_preloaded', '1');
+            } catch {
+              // Ignore storage write errors
+            }
             setPreloaderDone(true);
             setPhase('done');
           }

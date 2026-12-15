@@ -9,12 +9,12 @@ import { usePreloader } from '@/context/PreloaderContext';
 import styles from './Hero.module.css';
 
 const REEL_CHAPTERS = [
-  { until: 2.6, code: '01', name: 'ESD Tray' },
+  { until: 2.6, code: '01', name: 'Static-Safe Tray' },
   { until: 3.6, code: '02', name: 'PP Box' },
   { until: 4.7, code: '03', name: 'Heavy Crate' },
   { until: 6.7, code: '04', name: 'Fluted Sheet' },
   { until: 7.9, code: '05', name: 'CNC Cavity' },
-  { until: 11.3, code: '06', name: 'Hydrophobic' },
+  { until: 11.3, code: '06', name: 'Waterproof' },
   { until: 99, code: '07', name: 'Twin-Wall' },
 ];
 
@@ -113,15 +113,6 @@ export function Hero() {
         style={shouldReduceMotion ? undefined : { opacity: copyOpacity, y: copyY }}
       >
         <div className={styles.copyBlock}>
-          <motion.span
-            className={styles.eyebrow}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Twin-Wall Polypropylene
-          </motion.span>
-
           <motion.h1
             className={styles.title}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -147,7 +138,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Link href="/contact" className={styles.primaryBtn}>
+            <Link href="/contact?intent=trial" className={styles.primaryBtn}>
               <span>Order Trial Sample</span>
               <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
             </Link>
@@ -185,8 +176,8 @@ export function Hero() {
             )}
             <div className={styles.mobileTickerBar} aria-hidden="true">
               <div className={styles.mobileTickerTrack}>
-                <span>50+ Factory Trips · 100% Waterproof PP · CNC ESD-Safe · Zero Paper Dust · 100% Recyclable</span>
-                <span>50+ Factory Trips · 100% Waterproof PP · CNC ESD-Safe · Zero Paper Dust · 100% Recyclable</span>
+                <span>50+ Factory Trips · 100% Waterproof PP · Static-Safe Options · Zero Paper Dust · 100% Recyclable</span>
+                <span>50+ Factory Trips · 100% Waterproof PP · Static-Safe Options · Zero Paper Dust · 100% Recyclable</span>
               </div>
             </div>
           </div>

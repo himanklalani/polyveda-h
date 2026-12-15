@@ -1,4 +1,4 @@
-import React, { InputHTMLAttributes } from 'react';
+import React, { InputHTMLAttributes, useId } from 'react';
 import styles from './Input.module.css';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -8,9 +8,10 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Input({ label, error, className = '', id, theme = 'light', ...props }: InputProps) {
-  const inputId = id || label.replace(/\s+/g, '-').toLowerCase();
+  const generatedId = useId();
+  const inputId = id || `${label.replace(/\s+/g, '-').toLowerCase()}-${generatedId}`;
   const themeClass = theme === 'dark' ? styles.themeDark : '';
-  
+
   return (
     <div className={`${styles.container} ${themeClass} ${className}`}>
       <label htmlFor={inputId} className={styles.label}>{label}</label>

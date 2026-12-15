@@ -1,49 +1,78 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { productsData } from '@/data/products';
+import { editorialBlogPosts } from '@/data/blogPosts';
+import { SITE_CONFIG } from '@/data/siteConfig';
+import dbConnect from '@/lib/mongoose';
+import { Post } from '@/models/Post';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://polyveda.com';
+const STATIC_LAST_MODIFIED = new Date('2026-12-15T00:00:00.000Z');
 
-  // Core static routes
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = SITE_CONFIG.baseUrl;
+
   const staticRoutes = [
     '',
-    '/about',
-    '/capabilities',
-    '/contact',
-    '/industries',
     '/products',
+    '/industries',
+    '/capabilities',
+    '/quality',
+    '/sustainability',
+    '/about',
     '/blog',
+    '/contact',
     '/privacy-policy',
     '/terms',
-    '/cookies-policy'
+    '/cookies-policy',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
+    priority: route === '' ? 1 : route === '/products' || route === '/industries' ? 0.9 : 0.8,
   }));
 
-  // Dynamic product routes
   const dynamicProductRoutes = productsData.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
-    lastModified: new Date(),
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: 'monthly' as const,
-    priority: 0.7,
+    priority: 0.75,
   }));
 
-  // Blog article routes
-  const blogArticleRoutes = [
-    'sustainability-in-supply-chain',
-    'esd-packaging-electronics',
-    'ecommerce-returnable-logistics',
-    'pp-corrugated-vs-wood-crates-heavy-industry',
-    'cleanroom-packaging-pharma',
-  ].map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.65,
-  }));
+  // Merge live DB posts with static editorial articles so sitemap never lists 404 slugs
+  const seenSlugs = new Set<string>();
+  const blogEntries: MetadataRoute.Sitemap = [];
 
-  return [...staticRoutes, ...dynamicProductRoutes, ...blogArticleRoutes];
+  try {
+    const conn = await dbConnect();
+    if (conn) {
+      const dbPosts = await Post.find({ published: true })
+        .select('slug updatedAt createdAt')
+        .lean<{ slug: string; updatedAt?: Date; createdAt?: Date }[]>();
+
+      for (const post of dbPosts) {
+        if (!post.slug || seenSlugs.has(post.slug)) continue;
+        seenSlugs.add(post.slug);
+        blogEntries.push({
+          url: `${baseUrl}/blog/${post.slug}`,
+          lastModified: new Date(post.updatedAt || post.createdAt || STATIC_LAST_MODIFIED),
+          changeFrequency: 'monthly',
+          priority: 0.65,
+        });
+      }
+    }
+  } catch {
+    // Offline fallback uses curated editorial posts below
+  }
+
+  for (const post of editorialBlogPosts) {
+    if (seenSlugs.has(post.slug)) continue;
+    seenSlugs.add(post.slug);
+    blogEntries.push({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.createdAt),
+      changeFrequency: 'monthly',
+      priority: 0.65,
+    });
+  }
+
+  return [...staticRoutes, ...dynamicProductRoutes, ...blogEntries];
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { animate } from 'framer-motion';
 import styles from './TcoCalculator.module.css';
 
@@ -18,9 +19,9 @@ interface PricingTier {
 const pricingTiers: PricingTier[] = [
   {
     id: 'small',
-    label: 'Small Box (3-Ply)',
+    label: 'Small Box',
     dimensions: '300 × 200 × 150 mm',
-    wallSpec: '3-Ply Compact PP',
+    wallSpec: '3mm Twin-Wall PP',
     cardboardCost: 15,
     polyvedaCost: 120,
     cardboardWeightKg: 0.25,
@@ -28,9 +29,9 @@ const pricingTiers: PricingTier[] = [
   },
   {
     id: 'medium',
-    label: 'Medium Box (5-Ply)',
+    label: 'Medium Box',
     dimensions: '450 × 350 × 250 mm',
-    wallSpec: '5-Ply Twin-Wall PP',
+    wallSpec: '5mm Twin-Wall PP',
     cardboardCost: 45,
     polyvedaCost: 350,
     cardboardWeightKg: 0.75,
@@ -38,9 +39,9 @@ const pricingTiers: PricingTier[] = [
   },
   {
     id: 'large',
-    label: 'Large Box (7-Ply)',
+    label: 'Large Crate',
     dimensions: '600 × 400 × 350 mm',
-    wallSpec: '7-Ply Heavy-Duty Crate',
+    wallSpec: '8mm Heavy-Duty PP',
     cardboardCost: 150,
     polyvedaCost: 900,
     cardboardWeightKg: 1.6,
@@ -282,10 +283,22 @@ export function TcoCalculator() {
                     className={`${styles.selectInput} ${isDropdownOpen ? styles.selectInputActive : ''}`}
                     onClick={() => setIsDropdownOpen((prev) => !prev)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Escape') setIsDropdownOpen(false);
+                      const idx = pricingTiers.findIndex((t) => t.id === selectedTierId);
+                      if (e.key === 'Escape') {
+                        setIsDropdownOpen(false);
+                      } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        const next = pricingTiers[(idx + 1) % pricingTiers.length];
+                        setSelectedTierId(next.id);
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const prev = pricingTiers[(idx - 1 + pricingTiers.length) % pricingTiers.length];
+                        setSelectedTierId(prev.id);
+                      }
                     }}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="listbox"
+                    aria-controls="tco-box-listbox"
                   >
                     <span style={{ textAlign: 'left' }}>{selectedTier.label}</span>
                     <svg className={`${styles.selectArrow} ${isDropdownOpen ? styles.arrowOpen : ''}`} width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -294,6 +307,7 @@ export function TcoCalculator() {
                   </button>
 
                   <div
+                    id="tco-box-listbox"
                     role="listbox"
                     aria-label="Box Type / Size"
                     className={`${styles.dropdownOptions} ${isDropdownOpen ? styles.dropdownOpen : ''}`}
@@ -557,6 +571,13 @@ export function TcoCalculator() {
                 Plus {waterSavedLiters.toLocaleString('en-IN')} L pulping water conserved with 100% recyclable PP boxes.
               </p>
             </div>
+
+            <Link
+              href={`/contact?product=${selectedTier.id === 'large' ? 'pp-trunks-crates' : 'pp-corrugated-boxes'}`}
+              className={styles.calcQuoteBtn}
+            >
+              Get a Quote for {quantity.toLocaleString('en-IN')} {selectedTier.label === 'Large Crate' ? 'Crates' : 'Boxes'} →
+            </Link>
           </div>
         </div>
       </div>

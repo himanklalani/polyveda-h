@@ -8,7 +8,7 @@ import styles from './Quality.module.css';
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
 export default function QualityClient() {
@@ -19,54 +19,31 @@ export default function QualityClient() {
   const contentInView = useInView(contentRef, { once: true, margin: '-10%' });
 
   return (
-    <main className={styles.page}>
-      {/* ── Hero ── */}
+    <div className={styles.page}>
+      {/* Hero */}
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroGridBackground} />
         <div className={styles.container}>
-          <motion.span
-            className={styles.eyebrow}
-            initial={{ opacity: 0 }}
-            animate={heroInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.1 }}
-          >
-            Quality &amp; Compliance
-          </motion.span>
           <motion.h1
             className={styles.heroTitle}
             initial={{ opacity: 0, y: 48 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.2 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.12 }}
           >
-            Zero tolerance <br />for failure.
+            Built consistent <br />in every batch.
           </motion.h1>
           <motion.p
             className={styles.heroSub}
             initial={{ opacity: 0, y: 24 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.24 }}
           >
-            From raw resin inspection to CNC precision cutting and electrostatic discharge (ESD) testing, our manufacturing process adheres to the strictest global standards.
+            Every container is checked for wall thickness, pocket alignment, seam hold, and surface resistance before leaving our production floor.
           </motion.p>
-
-          <div className={styles.telemetryStrip}>
-            <span className={styles.telemetryPill}>
-              <span className={styles.telemetryDot} />
-              Automated CNC Die &amp; Cavity Cutting
-            </span>
-            <span className={styles.telemetryPill}>
-              <span className={styles.telemetryDot} />
-              Batch ESD Resistivity Verification
-            </span>
-            <span className={styles.telemetryPill}>
-              <span className={styles.telemetryDot} />
-              ECT, FCT &amp; Drop QA Lab
-            </span>
-          </div>
         </div>
       </section>
 
-      {/* ── Certifications & Standards ── */}
+      {/* Inspection & Testing Cards */}
       <section className={styles.standardsSection} ref={contentRef}>
         <div className={styles.gridBackground} />
         <div className={styles.container}>
@@ -85,9 +62,9 @@ export default function QualityClient() {
                   <path d="M9 12l2 2 4-4" />
                 </svg>
               </div>
-              <h2 className={styles.cardTitle}>Quality Management Certified</h2>
+              <h2 className={styles.cardTitle}>Sheet Thickness &amp; Weight Checks</h2>
               <p className={styles.cardText}>
-                Our facilities operate under a rigorous Quality Management System, ensuring every batch of PP corrugated material meets exact dimensional and tensile tolerances.
+                Extruded batches from 2mm to 20mm are measured for flat thickness and panel weight so every box holds rated stacking loads without warping.
               </p>
             </motion.div>
 
@@ -104,9 +81,9 @@ export default function QualityClient() {
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
               </div>
-              <h2 className={styles.cardTitle}>ESD-Safe Manufacturing</h2>
+              <h2 className={styles.cardTitle}>Static-Safe Sheet Testing</h2>
               <p className={styles.cardText}>
-                For electronics and semiconductor clients, we manufacture conductive and anti-static (ESD) PP packaging. Every batch is tested for surface resistivity to guarantee component protection.
+                For circuit board trays and sensitive electronics, conductive carbon batches are tested with surface probes between 10^4 and 10^8 ohms before shipping.
               </p>
             </motion.div>
 
@@ -125,9 +102,9 @@ export default function QualityClient() {
                   <path d="M9 21V9" />
                 </svg>
               </div>
-              <h2 className={styles.cardTitle}>CNC Precision Cutting</h2>
+              <h2 className={styles.cardTitle}>Repeatable Cavity Cutting</h2>
               <p className={styles.cardText}>
-                We do not rely on manual cutting. Our custom trays and complex die-cuts are executed using automated CNC machinery, ensuring sub-millimeter accuracy for auto-assembly lines.
+                Programmed CNC tables and matched cutting dies hold ±0.5mm slot accuracy so stacked containers and divider frames align on packing lines.
               </p>
             </motion.div>
 
@@ -145,23 +122,27 @@ export default function QualityClient() {
                   <path d="M22 12A10 10 0 0 0 12 2v10z" />
                 </svg>
               </div>
-              <h2 className={styles.cardTitle}>In-House Lab Testing</h2>
+              <h2 className={styles.cardTitle}>Crush, Stack &amp; Drop Trials</h2>
               <p className={styles.cardText}>
-                Our in-house QA lab performs edge crush tests (ECT), flat crush tests (FCT), and dynamic drop testing to validate the structural integrity of every prototype before mass production.
+                Sample boxes undergo edge-crush checks, multi-tier stacking weight checks, and loaded corner drops before bulk manufacturing starts.
               </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── Closing CTA ── */}
+      {/* Closing CTA */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
-          <h2 className={styles.ctaTitle}>Require specialized compliance?</h2>
-          <p className={styles.ctaText}>Whether you need food-grade materials or specialized military-spec packaging, our engineers can formulate the exact PP blend you need.</p>
-          <Link href="/contact" className={styles.ctaButton}>Speak with an Engineer</Link>
+          <h2 className={styles.ctaTitle}>Need sample boxes checked for your route?</h2>
+          <p className={styles.ctaText}>
+            Tell us your stack weight, freezer or yard temperature range (-20°C to +80°C), and part size to get a tested sample.
+          </p>
+          <Link href="/contact?intent=trial" className={styles.ctaButton}>
+            Request a Trial Sample
+          </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

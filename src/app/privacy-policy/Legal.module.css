@@ -1,8 +1,10 @@
 .legalPage {
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-light);
   min-height: 100vh;
-  padding: 100px 0 80px;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(226, 243, 255, 0.72) 0%, rgba(226, 243, 255, 0) 70%),
+    #ffffff;
+  color: #111317;
+  padding: 120px 0 96px;
 }
 
 .container {
@@ -14,44 +16,48 @@
 .title {
   font-family: var(--font-heading);
   font-size: clamp(32px, 5vw, 48px);
-  margin: 0 0 16px 0;
-  color: var(--color-accent);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 12px 0;
+  color: #111317;
 }
 
 .lastUpdated {
   font-family: var(--font-base);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.4);
+  color: #52525b;
   margin: 0 0 48px 0;
 }
 
 .section {
-  margin-bottom: 48px;
+  margin-bottom: 40px;
 }
 
 .section h2 {
   font-family: var(--font-heading);
-  font-size: 24px;
-  margin: 0 0 20px 0;
-  color: #fff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #111317;
+  border-bottom: 1px solid rgba(17, 19, 23, 0.08);
+  padding-bottom: 10px;
 }
 
 .section p {
   font-family: var(--font-base);
   font-size: 16px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.75;
+  color: #27272a;
   margin: 0 0 16px 0;
 }
 
 .section ul {
   font-family: var(--font-base);
   font-size: 16px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.75;
+  color: #27272a;
   padding-left: 24px;
+  margin: 0 0 16px 0;
 }
 
 .section li {
@@ -59,5 +65,27 @@
 }
 
 .section strong {
-  color: #fff;
+  color: #111317;
+  font-weight: 600;
+}
+
+.section a {
+  color: #0066fa;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section a:hover {
+  color: #0052cc;
+}
+
+@media (max-width: 768px) {
+  .legalPage {
+    padding: 96px 0 72px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
 }

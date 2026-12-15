@@ -3,32 +3,29 @@ import BlogClient from './BlogClient';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
 import { editorialBlogPosts } from '@/data/blogPosts';
+import { buildMetadata } from '@/data/siteConfig';
 
-export const metadata: Metadata = {
-  title: 'Engineering Insights & Blog | Polyveda',
+export const metadata: Metadata = buildMetadata({
+  title: 'Factory Notes & Packaging Guides | Polyveda Blog',
   description:
-    'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and closed-loop factory logistics.',
-  openGraph: {
-    title: 'Engineering Insights & Blog | Polyveda',
-    description:
-      'Field notes on PP corrugated packaging, ultrasonic welding, ESD tray tolerances, and closed-loop factory logistics.',
-    url: 'https://polyveda.com/blog',
-  },
-};
+    'Practical guides on replacing cardboard cartons, heat-sealing plastic boxes, keeping electronics safe, and saving space on empty return trucks.',
+  path: '/blog',
+});
 
 export const dynamic = 'force-dynamic';
 
 export default async function BlogPage() {
   let dbPosts: typeof editorialBlogPosts = [];
   try {
-    await dbConnect();
-    const rawPosts = await Post.find({ published: true }).sort({ createdAt: -1 }).lean();
-    dbPosts = JSON.parse(JSON.stringify(rawPosts));
+    const conn = await dbConnect();
+    if (conn) {
+      const rawPosts = await Post.find({ published: true }).sort({ createdAt: -1 }).lean();
+      dbPosts = JSON.parse(JSON.stringify(rawPosts));
+    }
   } catch (e) {
     console.warn('Using curated editorial blog posts (DB offline or unconfigured):', e);
   }
 
-  // Merge DB posts first (allowing portal overrides by slug) with local editorial articles
   const seenSlugs = new Set(dbPosts.map((p) => p.slug));
   const mergedPosts = [
     ...dbPosts,

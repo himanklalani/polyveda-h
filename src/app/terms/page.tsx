@@ -1,50 +1,60 @@
 import React from 'react';
 import styles from '../privacy-policy/Legal.module.css';
 import { Metadata } from 'next';
+import { SITE_CONFIG, buildMetadata } from '@/data/siteConfig';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Terms & Conditions | Polyveda',
-  description: 'Terms and Conditions for Polyveda website usage and B2B packaging services.',
-};
+  description: 'Terms and conditions for using the Polyveda website and requesting custom polypropylene packaging.',
+  path: '/terms',
+});
 
 export default function Terms() {
   return (
     <div className={styles.legalPage}>
       <div className={styles.container}>
         <h1 className={styles.title}>Terms & Conditions</h1>
-        <p className={styles.lastUpdated}>Last Updated: October 2026</p>
+        <p className={styles.lastUpdated}>Last Updated: April 2026</p>
 
         <section className={styles.section}>
           <h2>1. Agreement to Terms</h2>
           <p>
-            By accessing this website, you agree to be bound by these Terms and Conditions and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site.
+            By accessing or using this website, you agree to follow these Terms and Conditions and any applicable local laws. If you do not agree with these terms, please do not use this website.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2>2. Use License</h2>
+          <h2>2. Website Content & Intellectual Property</h2>
           <p>
-            Permission is granted to temporarily download one copy of the materials (information or software) on Polyveda's website for personal, non-commercial transitory viewing only.
+            All product specifications, CAD illustrations, images, calculators, and written content on this website belong to Polyveda and are provided so your team can evaluate reusable polypropylene packaging for business procurement.
           </p>
-          <p>This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+          <p>Without written permission from Polyveda, you may not:</p>
           <ul>
-            <li>Modify or copy the materials;</li>
-            <li>Use the materials for any commercial purpose, or for any public display;</li>
-            <li>Remove any copyright or other proprietary notations from the materials;</li>
+            <li>Republish or redistribute website text, product photography, or tools for third-party marketing.</li>
+            <li>Copy structural designs or brand assets from this site for commercial resale.</li>
+            <li>Interfere with form endpoints, admin routes, or site availability through automated requests.</li>
           </ul>
         </section>
 
         <section className={styles.section}>
-          <h2>3. Disclaimer</h2>
+          <h2>3. Estimates & Product Specifications</h2>
           <p>
-            The materials on Polyveda's website are provided on an 'as is' basis. Polyveda makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+            Calculator figures and typical trip counts shown on this website are reference benchmarks based on standard multi-trip operations. Final pricing, wall thickness, sheet grade, load capacity, and lead times are confirmed only in a written commercial quotation or sample approval signed by Polyveda.
           </p>
         </section>
 
         <section className={styles.section}>
-          <h2>4. Limitations</h2>
+          <h2>4. Limitation of Liability</h2>
           <p>
-            In no event shall Polyveda or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Polyveda's website.
+            Website materials are provided as general product information. Polyveda is not liable for indirect losses resulting from website downtime or reliance on preliminary calculator estimates prior to written sample sign-off.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>5. Contact Us</h2>
+          <p>
+            For questions regarding commercial terms or website use, write to{' '}
+            <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>.
           </p>
         </section>
       </div>

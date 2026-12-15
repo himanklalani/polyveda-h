@@ -1,4 +1,5 @@
 import { productsData } from '@/data/products';
+import { SITE_CONFIG, buildMetadata } from '@/data/siteConfig';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -15,18 +16,22 @@ export function generateStaticParams() {
 // Dynamic per-product SEO metadata
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
-  const product = productsData.find((p) => p.slug === resolvedParams.id);
-  if (!product) return { title: 'Product Not Found | Polyveda' };
+  const product = productsData.find((p) => p.slug === resolvedParams.id || p.id === resolvedParams.id);
+  if (!product) {
+    return buildMetadata({
+      title: 'Product Not Found | Polyveda',
+      description: 'The requested product could not be found.',
+      path: '/products',
+      noIndex: true,
+    });
+  }
 
-  return {
+  return buildMetadata({
     title: product.metaTitle,
     description: product.metaDescription,
-    openGraph: {
-      title: product.metaTitle,
-      description: product.metaDescription,
-      url: `https://polyveda.com/products/${product.slug}`,
-    },
-  };
+    path: `/products/${product.slug}`,
+    image: product.image,
+  });
 }
 
 const INDUSTRY_NAMES: Record<string, string> = {
@@ -47,84 +52,96 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   }
 
   const relatedProducts = productsData.filter((p) => product.relatedProducts.includes(p.slug));
+  const productUrl = `${SITE_CONFIG.baseUrl}/products/${product.slug}`;
+  const productImage = product.image.startsWith('http') ? product.image : `${SITE_CONFIG.baseUrl}${product.image}`;
 
-  // JSON-LD Product Schema
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": product.name,
-    "description": product.metaDescription,
-    "image": `https://polyveda.com${product.image}`,
-    "brand": {
-      "@type": "Brand",
-      "name": "Polyveda"
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.metaDescription,
+      image: productImage,
+      sku: product.slug,
+      category: product.category,
+      url: productUrl,
+      brand: {
+        '@type': 'Brand',
+        name: SITE_CONFIG.brandName,
+      },
+      manufacturer: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.baseUrl,
+      },
+      offers: {
+        '@type': 'Offer',
+        url: productUrl,
+        availability: 'https://schema.org/InStock',
+        priceCurrency: 'INR',
+        seller: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.brandName,
+        },
+      },
     },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "Polyveda",
-      "url": "https://polyveda.com"
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.baseUrl },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_CONFIG.baseUrl}/products` },
+        { '@type': 'ListItem', position: 3, name: product.name, item: productUrl },
+      ],
     },
-    "offers": {
-      "@type": "Offer",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "INR",
-      "seller": {
-        "@type": "Organization",
-        "name": "Polyveda"
-      }
-    }
-  };
+  ];
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ── Breadcrumb Navigation ── */}
+      {/* Breadcrumb Navigation */}
       <div className={styles.breadcrumbContainer}>
         <div className={styles.container}>
           <nav aria-label="breadcrumb" className={styles.breadcrumb}>
             <Link href="/" className={styles.breadcrumbLink}>Home</Link>
-            <span className={styles.breadcrumbSep}>/</span>
+            <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
             <Link href="/products" className={styles.breadcrumbLink}>Products</Link>
-            <span className={styles.breadcrumbSep}>/</span>
-            <span className={styles.breadcrumbCurrent}>{product.name}</span>
+            <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
+            <span className={styles.breadcrumbCurrent} aria-current="page">{product.name}</span>
           </nav>
         </div>
       </div>
 
-      {/* ── Product Hero ── */}
+      {/* Product Hero */}
       <section className={styles.heroSection}>
         <div className={styles.container}>
           <div className={styles.heroGrid}>
-            
-            {/* Left: Image */}
             <div className={styles.imageCol}>
               <div className={styles.imageWrapper}>
                 <div className={styles.hudOverlay} />
                 <Image
                   src={product.image}
-                  alt={`${product.name} - Reusable PP Corrugated Packaging by Polyveda`}
+                  alt={`${product.name} reusable polypropylene packaging by Polyveda`}
                   fill
+                  priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className={styles.mainImage}
                 />
               </div>
             </div>
 
-            {/* Right: Content */}
             <div className={styles.contentCol}>
-              <span className={styles.categoryPill}>{product.category}</span>
               <h1 className={styles.title}>{product.name}</h1>
               <p className={styles.tagline}>{product.tagline}</p>
-              
+
               <div className={styles.divider} />
-              
+
               <p className={styles.longDesc}>{product.longDescription}</p>
 
-              {/* Ideal For Industries */}
               {product.industries.length > 0 && (
                 <div className={styles.idealFor}>
                   <span className={styles.idealForLabel}>Ideal for:</span>
@@ -137,13 +154,13 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   </div>
                 </div>
               )}
-              
+
               <div className={styles.actionRow}>
                 <Link href={`/contact?product=${product.slug}`} className={styles.inquireBtn}>
                   Request a Quote
                 </Link>
                 <Link href="/capabilities" className={styles.capLink}>
-                  How we manufacture this →
+                  How we make this →
                 </Link>
               </div>
             </div>
@@ -151,14 +168,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      {/* ── Technical Details ── */}
+      {/* Technical Details */}
       <section className={styles.detailsSection}>
         <div className={styles.container}>
           <div className={styles.detailsGrid}>
-            
-            {/* Specs Table */}
             <div className={styles.specsWrapper}>
-              <h2 className={styles.sectionHeading}>Technical Specifications</h2>
+              <h2 className={styles.sectionHeading}>Specifications</h2>
               <table className={styles.specTable}>
                 <tbody>
                   {product.specs.map((spec, i) => (
@@ -171,9 +186,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               </table>
             </div>
 
-            {/* Features List */}
             <div className={styles.featuresWrapper}>
-              <h2 className={styles.sectionHeading}>Key Engineering Features</h2>
+              <h2 className={styles.sectionHeading}>Key Features</h2>
               <ul className={styles.featureList}>
                 {product.features.map((feature, i) => (
                   <li key={i} className={styles.featureItem}>
@@ -183,21 +197,19 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 ))}
               </ul>
             </div>
-            
           </div>
         </div>
       </section>
 
-      {/* ── Related Products ── */}
+      {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className={styles.relatedSection}>
           <div className={styles.container}>
             <h2 className={styles.relatedHeading}>Related Products</h2>
-            <p className={styles.relatedSub}>Other PP corrugated packaging solutions from Polyveda</p>
+            <p className={styles.relatedSub}>Other reusable polypropylene solutions from Polyveda</p>
             <div className={styles.relatedGrid}>
               {relatedProducts.map((rp) => (
                 <Link key={rp.slug} href={`/products/${rp.slug}`} className={styles.relatedCard}>
-                  <span className={styles.relatedCardCategory}>{rp.category}</span>
                   <h3 className={styles.relatedCardTitle}>{rp.name}</h3>
                   <p className={styles.relatedCardTagline}>{rp.tagline}</p>
                   <span className={styles.relatedCardCta}>View product →</span>
@@ -207,7 +219,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </div>
         </section>
       )}
-
-    </main>
+    </div>
   );
 }

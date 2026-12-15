@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import ProductsClient from './ProductsClient';
+import { buildMetadata } from '@/data/siteConfig';
 
-export const metadata: Metadata = {
-  title: 'PP Corrugated Boxes, Trays & Reusable Packaging | Polyveda India',
-  description: 'Browse Polyveda\'s full range of PP corrugated packaging. Boxes, custom trays, heavy-duty crates, floor protection sheets, and retail displays. Custom-engineered in India.',
-  openGraph: {
-    title: 'PP Corrugated Boxes, Trays & Reusable Packaging | Polyveda India',
-    description: 'Custom PP corrugated packaging solutions for industrial, logistics, electronics, construction and retail. Reusable, moisture-proof, and built to last.',
-    url: 'https://polyveda.com/products',
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: 'PP Boxes, Custom Trays & Protection Sheets | Polyveda',
+  description:
+    'Browse our full lineup of reusable fluted PP packaging: boxes, custom-cut trays, heavy trunks, floor sheets, and display stands.',
+  path: '/products',
+});
 
 export default function ProductsPage() {
   return <ProductsClient />;

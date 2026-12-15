@@ -21,32 +21,32 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
     num: '01',
     shortLabel: 'Extrude',
     label: 'Extrude Twin-Wall PP',
-    spec: '2mm – 20mm',
-    detail: 'Waterproof virgin or recycled PP sheet extruded with structural flutes.',
+    spec: '2mm to 20mm',
+    detail: 'Waterproof polypropylene sheet extruded with strong inner flutes.',
   },
   {
     id: 'fabricate',
     num: '02',
-    shortLabel: 'CNC Cut',
-    label: 'CNC Cut & Ultrasonic Seal',
+    shortLabel: 'Cut & Seal',
+    label: 'CNC Cut & Heat Weld',
     spec: '±0.5mm Fit',
-    detail: 'CNC cavities and welded seams remove glue and open paper dust.',
+    detail: 'Exact part pockets and welded seams with no staples or loose paper dust.',
   },
   {
     id: 'circulate',
     num: '03',
     shortLabel: 'Transit',
-    label: 'Closed-Loop Transit',
+    label: 'Repeat Factory Trips',
     spec: '50+ Trips',
-    detail: 'Survives wet docks, cleanrooms, and automated factory shuttles.',
+    detail: 'Holds up across wet loading docks, cold storage, and automated shuttles.',
   },
   {
     id: 'recycle',
     num: '04',
-    shortLabel: 'Regrind',
+    shortLabel: 'Recycle',
     label: 'Fold Flat & Regrind',
-    spec: '1:4 Return',
-    detail: 'Folds flat for return trucks, then regrinds into Category 5 sheet.',
+    spec: 'Up to 75% Less',
+    detail: 'Folds flat to save truck space on empty return runs, then grinds into new sheets.',
   },
 ];
 
@@ -75,12 +75,11 @@ export function LifecycleShowcase() {
       <div className={styles.container}>
         <div className={styles.grid}>
           <div className={styles.copyCol}>
-            <span className={styles.eyebrow}>Closed-Loop Process</span>
             <h2 className={styles.heading}>
-              From extruded sheet to circular regrind.
+              From extruded sheet to circular recycling.
             </h2>
             <p className={styles.sub}>
-              Select any stage to inspect the twin-wall PP loop.
+              Select any stage to see how a single PP box works from dispatch through reuse.
             </p>
 
             {/* Desktop Vertical Stage List */}

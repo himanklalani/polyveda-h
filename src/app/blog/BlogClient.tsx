@@ -47,8 +47,8 @@ export default function BlogClient({ posts }: { posts: BlogPostItem[] }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const featured = posts.length > 0 ? posts[0] : null;
-  const listPool = featured && activeCategory === 'All'
+  const featured = activeCategory === 'All' && posts.length > 0 ? posts[0] : null;
+  const listPool = featured
     ? posts.filter((p) => p.slug !== featured.slug)
     : activeCategory === 'All'
     ? posts
@@ -60,49 +60,75 @@ export default function BlogClient({ posts }: { posts: BlogPostItem[] }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Engineering Notes | Polyveda',
-    publisher: { '@type': 'Organization', name: 'Polyveda' },
+    name: 'Polyveda Packaging Notes',
+    publisher: { '@type': 'Organization', name: 'Polyveda', url: 'https://polyveda.com' },
   };
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── Editorial Header ── */}
+      {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.headerGrid}>
             <div className={styles.headerCopy}>
-              <span className={styles.eyebrow}>Polyveda Journal</span>
               <h1 className={styles.title}>
                 Notes from the factory floor.
               </h1>
               <p className={styles.subtitle}>
-                Practical engineering specifications, material trade-offs, and loop economics behind reusable polypropylene packaging.
+                Clear comparisons on reusable box economics, waterproof sheet grades, and shipping container builds.
               </p>
             </div>
 
             <div className={styles.headerStats}>
               <div className={styles.headerStatItem}>
                 <span className={styles.headerStatVal}>{posts.length}</span>
-                <span className={styles.headerStatLabel}>Published technical notes</span>
+                <span className={styles.headerStatLabel}>Published field notes</span>
               </div>
               <div className={styles.headerStatItem}>
-                <span className={styles.headerStatVal}>2–20mm</span>
-                <span className={styles.headerStatLabel}>PP flute extrusion specs covered</span>
+                <span className={styles.headerStatVal}>2mm to 20mm</span>
+                <span className={styles.headerStatLabel}>Twin-wall sheet range</span>
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* ── Featured Lead Article (visible on All) ── */}
-      {featured && activeCategory === 'All' && (
-        <section className={styles.featuredSection}>
-          <div className={styles.container}>
+      {/* Fixed-Position Category Filter + Article Grid */}
+      <section className={styles.listSection}>
+        <div className={styles.container}>
+          <div className={styles.tabBar} role="tablist" aria-label="Filter articles by topic">
+            {CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`${styles.tabBtn} ${isActive ? styles.tabBtnActive : ''}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  <span>{cat}</span>
+                  <span className={styles.tabCount}>{countFor(cat)}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="blogTabUnderline"
+                      className={styles.tabUnderline}
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {featured && (
             <Link
               href={`/blog/${featured.slug}`}
               className={styles.featuredCard}
+              style={{ marginBottom: '32px' }}
               onPointerMove={handlePointerSheen}
             >
               <div className={styles.featuredContent}>
@@ -133,95 +159,70 @@ export default function BlogClient({ posts }: { posts: BlogPostItem[] }) {
                 </div>
               )}
             </Link>
-          </div>
-        </section>
-      )}
+          )}
 
-      {/* ── Category Tab Rule + Editorial Article Grid ── */}
-      <section className={styles.listSection}>
-        <div className={styles.container}>
-          <div className={styles.tabBar} role="tablist" aria-label="Filter articles by topic">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`${styles.tabBtn} ${isActive ? styles.tabBtnActive : ''}`}
-                  onClick={() => setActiveCategory(cat)}
-                >
-                  <span>{cat}</span>
-                  <span className={styles.tabCount}>{countFor(cat)}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="blogTabUnderline"
-                      className={styles.tabUnderline}
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCategory}
-              initial={shouldReduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className={styles.grid}
-            >
-              {listPool.map((post, i) => (
-                <motion.article
-                  key={post.slug}
-                  variants={shouldReduceMotion ? undefined : cardVariants}
-                  initial={shouldReduceMotion ? false : 'hidden'}
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
-                  custom={i}
-                >
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className={styles.card}
-                    onPointerMove={handlePointerSheen}
+          {listPool.length === 0 ? (
+            <p style={{ color: '#52525b', fontSize: '15px', padding: '24px 0' }}>
+              No published notes in this topic yet. Check back soon or browse All articles.
+            </p>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory}
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className={styles.grid}
+              >
+                {listPool.map((post, i) => (
+                  <motion.article
+                    key={post.slug}
+                    variants={shouldReduceMotion ? undefined : cardVariants}
+                    initial={shouldReduceMotion ? false : 'hidden'}
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    custom={i}
                   >
-                    {post.coverImage && (
-                      <div className={styles.cardImage}>
-                        <Image
-                          src={post.coverImage}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 46vw"
-                          className={styles.coverPhoto}
-                        />
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className={styles.card}
+                      onPointerMove={handlePointerSheen}
+                    >
+                      {post.coverImage && (
+                        <div className={styles.cardImage}>
+                          <Image
+                            src={post.coverImage}
+                            alt={post.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 46vw"
+                            className={styles.coverPhoto}
+                          />
+                        </div>
+                      )}
+                      <div className={styles.cardContent}>
+                        <div className={styles.metaLine}>
+                          <span className={styles.metaCategory}>{post.category}</span>
+                          <span className={styles.metaDot} aria-hidden="true">/</span>
+                          <span className={styles.metaDate}>{formatDate(post.createdAt)}</span>
+                          <span className={styles.metaDot} aria-hidden="true">/</span>
+                          <span className={styles.metaRead}>{estimateReadTime(post)}</span>
+                        </div>
+                        <h2 className={styles.postTitle}>{post.title}</h2>
+                        <p className={styles.excerpt}>{post.excerpt}</p>
+                        <span className={styles.readMore}>
+                          <span>Read note</span>
+                          <ArrowRight size={15} strokeWidth={2} />
+                        </span>
                       </div>
-                    )}
-                    <div className={styles.cardContent}>
-                      <div className={styles.metaLine}>
-                        <span className={styles.metaCategory}>{post.category}</span>
-                        <span className={styles.metaDot} aria-hidden="true">/</span>
-                        <span className={styles.metaDate}>{formatDate(post.createdAt)}</span>
-                        <span className={styles.metaDot} aria-hidden="true">/</span>
-                        <span className={styles.metaRead}>{estimateReadTime(post)}</span>
-                      </div>
-                      <h3 className={styles.postTitle}>{post.title}</h3>
-                      <p className={styles.excerpt}>{post.excerpt}</p>
-                      <span className={styles.readMore}>
-                        <span>Read note</span>
-                        <ArrowRight size={15} strokeWidth={2} />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+                    </Link>
+                  </motion.article>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          )}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

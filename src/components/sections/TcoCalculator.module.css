@@ -254,6 +254,12 @@
   color: var(--color-primary);
 }
 
+.qtyBtn:focus-visible,
+.mobileTabBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .qtyBtn:active {
   transform: scale(0.975);
 }
@@ -277,6 +283,10 @@
   border-radius: 2px;
   outline: none;
   margin: var(--spacing-1) 0;
+}
+
+.rangeInput:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 102, 250, 0.25);
 }
 
 .rangeInput::-webkit-slider-thumb {
@@ -881,4 +891,33 @@
   .envMetricLabel {
     font-size: 10px;
   }
+}
+
+.calcQuoteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background-color: #0066fa;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 102, 250, 0.22);
+  transition: background-color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calcQuoteBtn:hover {
+  background-color: #0052cc;
+  transform: translateY(-1px);
+}
+
+.calcQuoteBtn:focus-visible {
+  outline: 2px solid #0066fa;
+  outline-offset: 2px;
 }

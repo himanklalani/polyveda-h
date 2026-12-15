@@ -9,7 +9,7 @@ import styles from './CtaStrip.module.css';
 
 const SHOWCASE_PRODUCTS = [
   { src: '/products/prod-box.png', label: 'PP Corrugated Boxes · 50+ Trips' },
-  { src: '/products/prod-tray.png', label: 'Custom CNC Trays · ESD Safe' },
+  { src: '/products/prod-tray.png', label: 'Custom CNC Trays · Static-Safe' },
   { src: '/products/prod-crate.png', label: 'Collapsible Crates · 500+ kg' },
   { src: '/products/prod-floor-sheet.png', label: 'Floor Protection · Reusable' },
   { src: '/products/prod-display.png', label: 'Display Stands · UV Printed' },

@@ -165,6 +165,36 @@
   color: #111317;
 }
 
+.prose ul,
+.prose ol {
+  margin: 0 0 26px;
+  padding-left: 24px;
+}
+
+.prose li {
+  margin-bottom: 10px;
+}
+
+.prose a {
+  color: #0066fa;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: #0052cc;
+}
+
+.prose blockquote {
+  margin: 32px 0;
+  padding: 16px 24px;
+  border-left: 3px solid #0066fa;
+  background: #f8faff;
+  border-radius: 0 12px 12px 0;
+  color: #27272a;
+}
+
 /* ── Article Internal CTA Bento ── */
 .articleCta,
 .prose :global(.article-cta) {
@@ -214,7 +244,7 @@
 
 .articleCta a:hover,
 .prose :global(.article-cta) a:hover {
-  background: #1474ff;
+  background: #0052cc;
   transform: translateY(-2px);
 }
 

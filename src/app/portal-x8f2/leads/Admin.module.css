@@ -1,63 +1,61 @@
 .adminContainer {
-  min-height: 100vh;
-  background-color: #030d12;
-  color: #fff;
-  padding: 120px 40px 60px;
+  max-width: 1120px;
   font-family: var(--font-base);
+  color: #0f172a;
 }
 
 .header {
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 .header h1 {
   font-family: var(--font-heading);
-  font-size: 32px;
-  margin: 0 0 8px 0;
-  color: var(--color-accent);
+  font-size: 28px;
+  margin: 0 0 6px 0;
+  color: #0f172a;
 }
 
 .header p {
-  color: #ff4757;
+  color: #475569;
   font-size: 14px;
-  font-weight: 600;
   margin: 0;
 }
 
 .tableWrapper {
   overflow-x: auto;
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 900px;
+  min-width: 880px;
 }
 
 .table th {
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 16px;
+  background-color: #f8fafc;
+  padding: 14px 16px;
   text-align: left;
   font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .table td {
-  padding: 16px;
+  padding: 14px 16px;
   font-size: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #f1f5f9;
   vertical-align: top;
 }
 
 .table tr:hover td {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: #f8fafc;
 }
 
 .dateCell {
@@ -68,7 +66,7 @@
 .time {
   font-size: 12px;
   font-variant-numeric: tabular-nums lining-nums;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .companyCell {
@@ -76,7 +74,7 @@
 }
 
 .table a {
-  color: var(--color-accent);
+  color: #0057e7;
   text-decoration: none;
 }
 
@@ -84,33 +82,43 @@
   text-decoration: underline;
 }
 
-.badge, .sourceBadge {
+.badge,
+.sourceBadge {
   display: inline-block;
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
-  background: rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .sourceBadge {
-  background: rgba(0, 102, 250, 0.12);
-  color: var(--color-primary);
-  border: 1px solid rgba(0, 102, 250, 0.3);
+  background: #eff6ff;
+  color: #0057e7;
+  border: 1px solid rgba(0, 87, 231, 0.22);
+}
+
+.metaStack {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #475569;
 }
 
 .detailsCell {
-  min-width: 350px;
-  max-width: 450px;
+  min-width: 280px;
+  max-width: 420px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
+  color: #334155;
 }
 
 .expandableDetails summary {
   cursor: pointer;
-  color: var(--color-accent);
-  font-weight: 500;
-  outline: none;
-  user-select: none;
+  color: #0057e7;
+  font-weight: 600;
   display: inline-block;
   margin-bottom: 4px;
 }
@@ -121,18 +129,18 @@
 
 .detailsContent {
   white-space: pre-wrap;
-  word-break: break-word; /* Prevents long continuous strings from overflowing */
+  word-break: break-word;
   overflow-wrap: break-word;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 12px;
+  background: #f8fafc;
+  padding: 10px 12px;
   border-radius: 6px;
   font-size: 13px;
-  border-left: 2px solid var(--color-accent);
-  margin-top: 8px;
+  border-left: 2px solid #0057e7;
+  margin-top: 6px;
 }
 
 .emptyState {
   text-align: center;
-  padding: 60px;
-  color: rgba(255, 255, 255, 0.4);
+  padding: 48px 24px;
+  color: #64748b;
 }

@@ -6,9 +6,9 @@ import styles from './ScrollSyncedText.module.css';
 const items = [
   {
     word: "durability",
-    desc: "Engineered for heavy loads and 50+ transit cycles.",
-    badge: "30° Axonometric Compression",
-    coord: "AXIS [Z: -5kN]",
+    desc: "Built for heavy stacking loads and 50+ factory trips.",
+    badge: "Heavy Load Support",
+    coord: "Up to 500 kg",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Isometric Base Datum Grid */}
@@ -36,9 +36,9 @@ const items = [
   },
   {
     word: "sustainability",
-    desc: "100% recyclable PP material replacing single-use waste.",
-    badge: "Closed-Loop Circularity",
-    coord: "CATEGORY 5 [PP]",
+    desc: "100% recyclable polypropylene replacing single-use carton scrap.",
+    badge: "Circular Polypropylene",
+    coord: "100% Recyclable",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Circular Life-Cycle Track in Isometric Space */}
@@ -64,9 +64,9 @@ const items = [
   },
   {
     word: "efficiency",
-    desc: "Collapsible designs saving up to 75% in return logistics.",
-    badge: "Volume Ratio 1:4 Collapsed",
-    coord: "VOL [-75% FREIGHT]",
+    desc: "Fold-flat walls save up to 75% of space on empty return trucks.",
+    badge: "Fold-Flat Return",
+    coord: "Up to 75% Space Saved",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Erect Container (Left) */}
@@ -96,9 +96,9 @@ const items = [
   },
   {
     word: "protection",
-    desc: "Moisture-proof and impact-resistant for sensitive goods.",
-    badge: "Hermetic Flute Barrier",
-    coord: "SEAL [0.00% H2O]",
+    desc: "Waterproof and impact-resistant for sensitive parts.",
+    badge: "Waterproof Wall Seal",
+    coord: "0% Water Uptake",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Multi-Wall Flute Cross-Section */}
@@ -126,9 +126,9 @@ const items = [
   },
   {
     word: "performance",
-    desc: "Custom cavities ensuring zero movement during transit.",
+    desc: "Custom part pockets keep items steady through every road trip.",
     badge: "CNC Tolerance ±0.5mm",
-    coord: "DOCKING [ZERO VIBE]",
+    coord: "Exact Cavity Fit",
     illustration: (
       <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Isometric CNC Cavity Nest Component */}

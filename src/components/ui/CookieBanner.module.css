@@ -1,21 +1,24 @@
 .bannerContainer {
   position: fixed;
-  bottom: 0;
+  bottom: 24px;
   left: 0;
   right: 0;
+  margin: 0 auto;
+  width: min(820px, calc(100vw - 440px));
   background-color: var(--color-bg-dark);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 24px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 18px 24px;
   z-index: 9999;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
 }
 
 /* ── Main View ── */
 .mainView {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .content {
@@ -23,17 +26,18 @@
   max-width: 800px;
 }
 
-.content h4, .customizeHeader h4 {
+.bannerTitle {
   font-family: var(--font-heading);
   font-size: 18px;
-  color: var(--color-accent);
+  font-weight: 600;
+  color: #60a5fa;
   margin: 0 0 8px 0;
 }
 
 .content p {
   font-family: var(--font-base);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.85);
   margin: 0;
   line-height: 1.6;
 }
@@ -50,7 +54,8 @@
 
 .actions {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -106,7 +111,7 @@
   padding-bottom: 0;
 }
 
-.toggleInfo h5 {
+.toggleTitle {
   font-family: var(--font-base);
   font-size: 15px;
   color: var(--color-text-light);
@@ -114,10 +119,10 @@
   font-weight: 500;
 }
 
-.toggleInfo p {
+.toggleInfo p:not(.toggleTitle) {
   font-family: var(--font-base);
   font-size: 13px;
-  color: var(--color-text-muted-light);
+  color: rgba(255, 255, 255, 0.78);
   margin: 0;
   line-height: 1.4;
 }
@@ -147,6 +152,12 @@
   opacity: 0.5;
 }
 
+.backBtn:focus-visible,
+.toggleSwitch:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
 .switchActive {
   background-color: var(--color-accent);
 }
@@ -173,9 +184,22 @@
   margin-top: 8px;
 }
 
+@media (max-width: 1024px) {
+  .bannerContainer {
+    width: calc(100vw - 32px);
+    bottom: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   .bannerContainer {
-    padding: 24px;
+    width: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    padding: 20px;
   }
   
   .mainView {

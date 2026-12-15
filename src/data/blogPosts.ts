@@ -14,139 +14,189 @@ export interface EditorialPost {
 export const editorialBlogPosts: EditorialPost[] = [
   {
     slug: 'when-reusable-pp-beats-cardboard-on-cost',
-    title: 'When Reusable PP Corrugated Beats Cardboard on Unit Economics',
+    title: 'When Reusable PP Boxes Cost Less Than Cardboard',
     category: 'Logistics',
     excerpt:
-      'Single-use cartons stay cheaper only when boxes never come back. On closed-loop factory routes, corrugated polypropylene pays back its upfront tooling within the first circulation cycle.',
+      'Single-use cartons make sense only when boxes never come back. On repeat supplier and factory routes, twin-wall PP pays for itself fast.',
     coverImage: '/polyveda_facility.jpg',
-    metaTitle: 'Reusable PP Corrugated vs Cardboard Cost Math | Polyveda',
+    metaTitle: 'Reusable PP Boxes vs Cardboard Cost Guide | Polyveda',
     metaDescription:
-      'How closed-loop PP corrugated boxes compare against single-use cardboard on cycle count, moisture damage, and 1:4 fold-flat return freight.',
+      'Compare repeat factory trips, rain damage, and fold-flat return freight to see when PP boxes cut costs against cardboard.',
     published: true,
     createdAt: '2026-11-18T09:00:00.000Z',
     content: `
-      <p>Corrugated paper cartons remain the right choice for one-way consumer parcels where recovering the empty container costs more than replacing it. The math shifts once packaging travels repeatedly between suppliers, satellite warehouses, and assembly plants.</p>
+      <p>Paper cartons are still the practical choice for one-way home deliveries where picking up the empty box costs more than buying a new one. That math flips the moment boxes travel back and forth between suppliers, warehouses, and your assembly plant.</p>
 
-      <h2>Where paper cartons fail in closed loops</h2>
-      <p>Standard paper corrugated typically survives one to three trips before corners soften, staples tear through, or humidity weakens the flutes. Cardboard can absorb up to 30% of its own weight in moisture in damp containers or cold chains, which leads to crushed lower tiers during pallet stacking.</p>
-      <p>Twin-wall polypropylene (PP) corrugated extruded in thicknesses from 2mm to 20mm is unaffected by rain, grease, or wash-down cycles. In automotive and plant shuttle loops, a single PP box regularly completes 50 or more trips before retirement.</p>
+      <h2>Why paper cartons wear out early</h2>
+      <p>Standard cardboard lasts only one to three trips before corners crush, tape peels, or damp warehouse floors soften the bottom stack. Once moisture soaks into paper flutes, lower cartons collapse under pallet weight and parts get scuffed.</p>
+      <p>Twin-wall polypropylene extruded between 2mm and 20mm ignores rain, oil splashes, and regular washdowns. On closed factory shuttle routes, a single PP box routinely completes 50+ trips in steady condition.</p>
 
-      <h2>Counting return freight honestly</h2>
-      <p>A rigid plastic crate that ships empty back to the plant wastes trailer space. Collapsible PP corrugated boxes and heavy-duty trunks fold flat at a 1:4 return ratio, reducing return freight volume by up to 80% compared with rigid fixed-wall containers.</p>
+      <h2>Keeping empty return trucks economical</h2>
+      <p>Fixed plastic crates waste trailer space when moving empty back to the supplier. Collapsible PP corrugated boxes and trunks fold flat after unloading, cutting return space by up to 75% so four empty boxes ride in the footprint of one open crate.</p>
 
-      <h3>Checks before switching a route</h3>
-      <p>Multi-trip PP packaging works best when you control the reverse path and asset tracking. Before replacing paper on a lane, confirm average monthly trip count, storage exposure to forklift rain aprons, and barcoding or stencil rules for empty backhauls.</p>
+      <h3>What to check before switching a lane</h3>
+      <ul>
+        <li>Count how many round trips your containers make each month between known plants.</li>
+        <li>Check whether outdoor docks or wash stations expose cartons to water or oil.</li>
+        <li>Add simple printed barcodes or stencils so empty containers return to the right dock.</li>
+      </ul>
+
+      <ul class="article-links">
+        <li>Explore <a href="/products/pp-corrugated-boxes">PP Corrugated Boxes</a> built for 50+ factory trips</li>
+        <li>See how <a href="/products/pp-trunks-crates">Collapsible PP Trunks & Crates</a> handle heavy loads</li>
+      </ul>
 
       <div class="article-cta">
-        <h3>Model your lane savings</h3>
-        <p>Use our box-count and trip estimator on the home page or share your carton dimensions with our Mumbai engineering team for a sample prototype.</p>
-        <a href="/contact">Request a Route Cost Review</a>
+        <h3>Run the numbers for your route</h3>
+        <p>Share your carton size and monthly volume with our team to estimate box payback and sample pricing.</p>
+        <a href="/contact?intent=trial">Request a Route Cost Review</a>
       </div>
     `,
   },
   {
     slug: 'ultrasonic-welding-vs-rivets-in-pp-boxes',
-    title: 'Ultrasonic Welding vs. Rivets on Twin-Wall PP Corrugated Joints',
+    title: 'Heat-Sealed Seams vs. Rivets on Twin-Wall PP Boxes',
     category: 'Engineering',
     excerpt:
-      'Choosing how panels fasten together determines wash-down hygiene, metallic contamination risk, and shear strength on vibrating automated conveyors.',
+      'How corners are joined decides washdown ease, scratch risk for painted parts, and strength on busy conveyor lines.',
     coverImage: '/capabilities/ultrasonic_welding.jpg',
-    metaTitle: 'Ultrasonic Welding on Polypropylene Corrugated Boxes | Polyveda',
+    metaTitle: 'Welded Seams vs Rivets in PP Boxes | Polyveda',
     metaDescription:
-      'Technical comparison of ultrasonic spot and seam welding against metal rivets in reusable PP corrugated crates and cleanroom totes.',
+      'Learn when heat-welded seams outperform metal rivets on reusable polypropylene boxes and divider trays.',
     published: true,
     createdAt: '2026-11-09T09:00:00.000Z',
     content: `
-      <p>Extruded PP corrugated sheets are flexible during folding, so the fastening method along corner seams decides how rigid the finished box stays under load. Most industrial fabricators choose between aluminum rivets, stitched wire, adhesives, or ultrasonic welding.</p>
+      <p>Extruded twin-wall PP sheets fold cleanly along heat creases, but the way corners are fastened decides how sturdy the box stays over dozens of trips. Most buyers choose between glue, metal rivets, and clean plastic welding.</p>
 
-      <h2>Why adhesives rarely hold on bare polypropylene</h2>
-      <p>Polypropylene has low surface energy and resists standard packaging glues without aggressive corona or flame priming. Even primed glue lines peel after repeated high-pressure wash cycles or exposure to hydraulic fluids on shop floors.</p>
+      <h2>Why ordinary glue lets go on factory floors</h2>
+      <p>Smooth polypropylene rejects everyday packing glues unless heavily primed. Even glued seams tend to peel back after hot washdowns, hydraulic fluid exposure, or months of truck vibration.</p>
 
-      <h2>When ultrasonic welding outperforms rivets</h2>
-      <p>Ultrasonic welding vibrates twin-wall layers together under focused pressure, fusing the polypropylene skin cleanly without staples, metal fasteners, or foreign adhesives. Because no hardware protrudes inside the cavity, sharp burr edges cannot scratch Class-A painted trim or shed particulate in pharmaceutical cleanrooms.</p>
-      <p>Metal corner rivets and aluminum channel extrusions still serve heavy-duty industrial trunks rated up to 500kg, where rigid mechanical bracing reinforces top stacking loads.</p>
+      <h2>When welded seams beat metal hardware</h2>
+      <p>High-frequency heat welding melts the polypropylene skin directly together along the seam with zero staples, metal fasteners, or messy adhesives. Nothing sharp sticks out inside the box to scratch painted trim or snag packaging sleeves.</p>
+      <p>Rivets and aluminum perimeter channels remain the right choice for heavy-duty crates rated up to 500kg, where rigid corner hardware supports heavy top stacking loads.</p>
 
-      <h3>Edge sealing for cleanrooms</h3>
-      <p>Open flutes along raw cut borders can trap dust and sanitization moisture over time. Thermal and ultrasonic edge sealing fuses those open channels shut so crates wipe dry and remain safe across -20°C to +80°C sterile chains.</p>
+      <h3>Sealed edges for cleaner storage</h3>
+      <p>Open channels along raw sheet edges can collect shop dust or rinse water over time. Sealed borders close those flutes shut so boxes wipe dry cleanly across temperatures from -20°C to +80°C.</p>
+
+      <ul class="article-links">
+        <li>Read about our <a href="/capabilities">sheet extrusion and seam welding process</a></li>
+        <li>Review our <a href="/quality">drop, weight, and batch check methods</a></li>
+      </ul>
+
+      <div class="article-cta">
+        <h3>Need sample seams for your line?</h3>
+        <p>Tell us whether you pack lightweight clean components or heavy metal parts and we will recommend the right joint.</p>
+        <a href="/contact?product=pp-corrugated-boxes">Ask for a Sample Box</a>
+      </div>
     `,
   },
   {
     slug: 'esd-surface-resistivity-for-pcb-trays',
-    title: 'Specifying ESD Conductive Trays for Automated SMT Assembly',
+    title: 'Static-Safe PP Trays for Circuit Boards and Electronics',
     category: 'Engineering',
     excerpt:
-      'Plain polypropylene insulates charge instead of bleeding it off. Carbon-loaded PP corrugated trays hit target 10⁴–10⁸ Ω resistivity while feeding CNC robotics cleanly.',
+      'Standard plastic holds static charge and cardboard sheds paper fibers. Carbon-blended PP trays drain static safely while keeping pockets dust-free.',
     coverImage: '/products/pp_trays.png',
-    metaTitle: 'ESD-Safe Carbon PP Corrugated Trays | Polyveda Engineering',
+    metaTitle: 'Static-Safe PP Trays for Electronics | Polyveda',
     metaDescription:
-      'How conductive polypropylene trays prevent electrostatic discharge and cellulose dust on printed circuit board assembly lines.',
+      'How static-safe conductive PP trays protect circuit boards and sensors without cardboard dust.',
     published: true,
     createdAt: '2026-10-28T09:00:00.000Z',
     content: `
-      <p>Natural polypropylene is an electrical insulator. As PCBs slide or vibrate during truck transit, friction builds triboelectric charges that can damage unshielded CMOS sensors and control modules when an operator picks the board out at the station.</p>
+      <p>Plain plastic is a natural insulator. When circuit boards slide or vibrate inside a standard plastic tray during road transit, friction builds static electricity that can quietly ruin delicate sensors when handled at the assembly station.</p>
 
-      <h2>Target surface resistivity ranges</h2>
-      <p>To prevent sudden static discharge while avoiding dead shorts, conductive and static-dissipative PP corrugated board is compounded with conductive carbon additives. Polyveda batches are tested for surface resistivity between 10⁴ and 10⁸ Ω, allowing charge to dissipate safely across the tray frame.</p>
+      <h2>How static-safe polypropylene works</h2>
+      <p>By blending conductive carbon into the polypropylene resin before sheet extrusion, the tray surface drains static charges smoothly at a tested resistance of 10^4 to 10^8 ohms. Components avoid both sudden static sparks and hard electrical shorts.</p>
 
-      <h2>Cellulose fibers vs. extruded flutes</h2>
-      <p>Cardboard boxes and paper dividers shed short cellulose fibers with every vibration cycle. Inside electronics assembly rooms, that paper dust settles inside relay contacts, optical sensors, and solder paste screens. Sealed PP trays produce zero fiber shedding.</p>
+      <h2>Eliminating cardboard dust on assembly lines</h2>
+      <p>Cardboard dividers shed tiny paper fibers with every bump on the road. Inside electronics assembly areas, that dust settles into connectors, lenses, and solder pads. Wipeable twin-wall PP trays shed zero paper dust across 50+ reuse trips.</p>
 
-      <h3>Integrating trays with robotic pickers</h3>
-      <p>Automated ASRS racks and robotic grippers fail when soft dividers warp mid-pick. CNC-cut cavities in rigid corrugated PP paired with cross-link PE or EVA foam slots keep component centers repeatable batch after batch.</p>
+      <h3>Accurate pockets for automated packing</h3>
+      <p>Soft dividers slump out of shape and stall pick-and-place grippers. CNC-routed pockets cut into rigid PP sheets, lined with EVA or EPE foam where needed, keep every board in the exact same position batch after batch.</p>
+
+      <ul class="article-links">
+        <li>See specs for <a href="/products/custom-pp-trays">Custom PP Trays</a> with static-safe options</li>
+        <li>Explore solutions for <a href="/industries#electronics">Electronics & Semiconductor lines</a></li>
+      </ul>
+
+      <div class="article-cta">
+        <h3>Get a custom cavity tray sample</h3>
+        <p>Send a STEP file, 2D drawing, or part measurements and we will cut a trial tray for your station.</p>
+        <a href="/contact?product=custom-pp-trays">Design a Custom Tray</a>
+      </div>
     `,
   },
   {
-    slug: 'shipping-export-crates-without-ispm-15',
-    title: 'Replacing Timber Crates With Heavy-Duty PP Trunks on Export Lanes',
+    slug: 'replacing-timber-crates-with-pp-trunks',
+    title: 'Replacing Heavy Timber Crates With Foldable PP Trunks',
     category: 'Logistics',
     excerpt:
-      'Solid wood crating triggers heat treatment stamps and customs inspections under ISPM 15. Extruded PP trunks carry industrial hardware without quarantine paperwork.',
+      'Wooden crates add dead weight, splinters, and moisture risk on shipping lanes. Reinforced twin-wall PP trunks carry up to 500kg cleanly.',
     coverImage: '/products/pp_trunks.png',
-    metaTitle: 'PP Corrugated Trunks vs Wood Crates Under ISPM 15 | Polyveda',
+    metaTitle: 'PP Trunks vs Wooden Crates for Shipping | Polyveda',
     metaDescription:
-      'Compare ISPM 15 timber compliance overhead against lightweight, waterproof heavy-duty polypropylene trunks for export and industrial shipping.',
+      'Compare timber shipping boxes against lightweight, rainproof heavy-duty polypropylene trunks with custom foam interiors.',
     published: true,
     createdAt: '2026-10-14T09:00:00.000Z',
     content: `
-      <p>Exporting machined castings or sub-assemblies in timber crates adds weight before a single part is packed. Solid wood also requires heat treatment or methyl bromide fumigation to earn ISPM 15 IPPC stamps for cross-border clearance.</p>
+      <p>Moving machined housings or heavy components in nailed wooden crates adds empty weight before a single part goes inside. Timber also swells in damp port weather, leaves loose splinters around finished hardware, and requires bulky disposal at destination docks.</p>
 
-      <h2>Zero bark, pests, or quarantine holds</h2>
-      <p>Synthetic twin-wall polypropylene is exempt from ISPM 15 wood packaging regulations. Shipments bypass timber inspection bottlenecks, eliminate phytosanitary certificates, and shed dead tare weight across ocean and air freight bills.</p>
+      <h2>Lighter tare weight, clean shop floors</h2>
+      <p>Heavy-duty twin-wall polypropylene weighs far less than plywood and timber framing while shrugging off rain and grease. Workers handle parts without snagging gloves on stray nails or wood splinters.</p>
 
-      <h2>How heavy-duty PP trunks carry up to 500kg</h2>
-      <p>Unsupported thin twin-wall board bends under concentrated point loads. Heavy-duty Polyveda trunks pair thicker fluted walls with hard plastic or aluminum perimeter extrusions, stackable metal corner hardware, and lockable drop doors so forklifts handle palletized loads safely without splintering.</p>
+      <h2>Built for loads up to 500kg</h2>
+      <p>Ordinary thin boxes bend under heavy metal castings. Heavy-duty Polyveda trunks pair thick fluted walls with tough corner channels, stackable corner blocks, and hinged front drop doors so operators can unload parts without climbing pallets.</p>
 
-      <h3>Internal dunnage options</h3>
-      <p>Sensitive shafts and painted housings ride inside custom CNC-routed EVA or EPE foam inserts secured inside the trunk rather than loose bubble wrap.</p>
+      <h3>Fitted foam interiors for delicate finishes</h3>
+      <p>Inside each trunk, shaped EVA or EPE foam inserts hold shafts, trims, and assemblies firmly apart without wasteful bubble wrap.</p>
+
+      <ul class="article-links">
+        <li>Inspect <a href="/products/pp-trunks-crates">PP Trunks & Crates</a> load ratings and dimensions</li>
+        <li>See how <a href="/industries#automotive">Automotive supply teams</a> deploy foldable crates</li>
+      </ul>
+
+      <div class="article-cta">
+        <h3>Replace one timber SKU this month</h3>
+        <p>Share your heaviest wooden crate size and load weight to compare a foldable PP build.</p>
+        <a href="/contact?product=pp-trunks-crates">Request a Heavy-Duty Crate Quote</a>
+      </div>
     `,
   },
   {
-    slug: 'category-5-polypropylene-end-of-life-regrinding',
-    title: 'What Happens to Category 5 PP Packaging After 50+ Trips',
+    slug: 'recycling-retired-pp-packaging',
+    title: 'What Happens to PP Packaging After 50+ Trips',
     category: 'Sustainability',
     excerpt:
-      'Reusable containers still reach retirement eventually. Understanding how natural, dyed, and carbon-filled PP sheets are granulated keeps resin in closed circulation.',
+      'Even rugged plastic containers eventually retire. Single-material polypropylene sheets grind down cleanly into fresh industrial resin.',
     coverImage: '/industries/construction.jpg',
-    metaTitle: 'Category 5 PP Corrugated End-of-Life Recycling | Polyveda',
+    metaTitle: 'How Retired PP Packaging Gets Recycled | Polyveda',
     metaDescription:
-      'How retired PP corrugated boxes and floor protection sheets are sorted, ground, and re-extruded without going to landfill.',
+      'See how used twin-wall PP boxes and floor protection sheets are sorted, shredded, and extruded into new reusable products.',
     published: true,
     createdAt: '2026-10-02T09:00:00.000Z',
     content: `
-      <p>Even packaging engineered for 50 to 60 cycles eventually accumulates cuts, heat warping, or obsolete dimensions when a client retires a product platform. Sustainability depends on cleanly handling those retired boards.</p>
+      <p>Reusable boxes last far longer than disposable cartons, yet every container eventually retires after dozens of factory loops or when a product model changes. What happens next depends on how cleanly the container was built.</p>
 
-      <h2>Granulation and re-extrusion</h2>
-      <p>Virgin and natural Polyveda boards are molded from mono-material Category 5 polypropylene. Because there are no paper facings or laminated foils baked into standard stock, retired containers and 2mm–5mm construction floor sheets can be washed, shredded into uniform PP regrind flake, and re-extruded into new sheets or industrial trays.</p>
+      <h2>Clean grinding and re-extrusion</h2>
+      <p>Polyveda twin-wall boxes and 2mm to 5mm floor protection sheets use single-material polypropylene with no glued paper liners or metal foils baked into the board. When a container reaches end of life, it can be washed, chipped into small flakes, and extruded back into durable industrial sheets and utility trays.</p>
 
-      <h2>Separation rules at end of life</h2>
-      <p>Clean material recovery requires keeping streams distinct at retirement:</p>
-      <ul class="article-links">
-        <li>Remove steel rivets, Velcro straps, and heavy aluminum corners before feeding grinders.</li>
-        <li>Separate EVA or cross-link PE foam inserts from rigid polypropylene walls.</li>
-        <li>Keep black carbon-loaded ESD conductive sheets segregated from clear or color-coded food-grade lots so conductive pigment stays isolated.</li>
+      <h2>Simple sorting steps before recycling</h2>
+      <ul>
+        <li>Separate metal latches, heavy corner channels, and hook straps from the plastic panels.</li>
+        <li>Pull out any loose EVA or EPE foam inserts so foam and rigid polypropylene stay in their own streams.</li>
+        <li>Keep black static-safe conductive sheets separate from natural or light-colored batches.</li>
       </ul>
 
-      <p>By avoiding disposable cardboard wet-strength resins and mixed-material laminates, each retired PP crate converts cleanly back into industrial feedstock rather than going to incineration or landfill.</p>
+      <ul class="article-links">
+        <li>Read our full approach on the <a href="/sustainability">Circular PP Loop</a> page</li>
+        <li>Learn more about <a href="/products/floor-protection-sheets">reusable Floor Protection Sheets</a></li>
+      </ul>
+
+      <div class="article-cta">
+        <h3>Close the loop across your plants</h3>
+        <p>Ask our team how worn boxes can be collected, sorted, and processed when your routes turn over.</p>
+        <a href="/sustainability">Explore Our Material Loop</a>
+      </div>
     `,
   },
 ];

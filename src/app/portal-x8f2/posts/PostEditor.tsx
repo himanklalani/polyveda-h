@@ -1,17 +1,34 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, type ComponentType } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import styles from './Posts.module.css';
 import 'react-quill-new/dist/quill.snow.css';
 
+interface QuillInstanceHandle {
+  getEditor: () => {
+    getSelection: (focus?: boolean) => { index: number } | null;
+    insertEmbed: (index: number, type: string, value: string) => void;
+  };
+}
+
+interface QuillEditorProps {
+  theme?: string;
+  value: string;
+  onChange: (value: string) => void;
+  modules?: Record<string, unknown>;
+}
+
 // ReactQuill must be loaded dynamically since it requires the document object
-const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false }) as any;
+const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false }) as ComponentType<
+  QuillEditorProps & { ref?: React.Ref<QuillInstanceHandle> }
+>;
 
 export default function PostEditor({ postId }: { postId?: string }) {
   const router = useRouter();
-  const quillRef = useRef<any>(null);
+  const quillRef = useRef<QuillInstanceHandle | null>(null);
   
   const [formData, setFormData] = useState({
     title: '',
@@ -34,10 +51,15 @@ export default function PostEditor({ postId }: { postId?: string }) {
   useEffect(() => {
     if (postId) {
       fetch(`/api/portal-x8f2/posts/${postId}`)
-        .then((res) => res.json())
+        .then(async (res) => {
+          const data = await res.json();
+          if (!res.ok || data.error) {
+            throw new Error(data?.error || 'Unable to load post.');
+          }
+          return data;
+        })
         .then((data) => {
-          if (data.error) setError(data.error);
-          else setFormData({
+          setFormData({
             title: data.title || '',
             slug: data.slug || '',
             category: data.category || 'Sustainability',
@@ -48,6 +70,10 @@ export default function PostEditor({ postId }: { postId?: string }) {
             metaDescription: data.metaDescription || '',
             published: data.published || false,
           });
+          setLoading(false);
+        })
+        .catch((err) => {
+          setError(err instanceof Error ? err.message : 'Unable to load post.');
           setLoading(false);
         });
     }
@@ -75,11 +101,11 @@ export default function PostEditor({ postId }: { postId?: string }) {
         });
         const data = await res.json();
 
-        if (data.url) {
+        if (data.url && quillRef.current) {
           const quill = quillRef.current.getEditor();
           const range = quill.getSelection(true);
-          quill.insertEmbed(range.index, 'image', data.url);
-        } else {
+          quill.insertEmbed(range?.index ?? 0, 'image', data.url);
+        } else if (!data.url) {
           setUploadError('Inline image upload failed: ' + (data.error || 'Unknown error'));
         }
       } catch (err) {
@@ -152,19 +178,24 @@ export default function PostEditor({ postId }: { postId?: string }) {
     const url = postId ? `/api/portal-x8f2/posts/${postId}` : '/api/portal-x8f2/posts';
     const method = postId ? 'PUT' : 'POST';
 
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    const data = await res.json();
-    setSaving(false);
+      const data = await res.json();
+      setSaving(false);
 
-    if (data.error) {
-      setError(data.error);
-    } else {
-      router.push('/portal-x8f2/posts');
+      if (!res.ok || data.error) {
+        setError(data?.error || 'Unable to save post.');
+      } else {
+        router.push('/portal-x8f2/posts');
+      }
+    } catch {
+      setSaving(false);
+      setError('Network error while saving post.');
     }
   };
 
@@ -248,7 +279,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
           {uploading && <p style={{ marginTop: '8px', color: 'var(--color-accent)', fontSize: '13px' }}>Uploading to Cloudinary</p>}
           {formData.coverImage && !uploading && (
             <div style={{ marginTop: '12px' }}>
-              <img src={formData.coverImage} alt="Cover preview" style={{ maxWidth: '300px', borderRadius: '4px', display: 'block' }} />
+              <Image src={formData.coverImage} alt="Cover preview" width={300} height={180} unoptimized style={{ maxWidth: '300px', height: 'auto', borderRadius: '4px', display: 'block' }} />
               <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.55)', marginTop: '4px' }}>Cover image uploaded</p>
             </div>
           )}
@@ -256,12 +287,11 @@ export default function PostEditor({ postId }: { postId?: string }) {
 
         <div className={styles.formGroup}>
           <label>Content</label>
-          {/* @ts-ignore - quill ref typing is loose */}
-          <ReactQuill 
+          <ReactQuill
             ref={quillRef}
-            theme="snow" 
-            value={formData.content} 
-            onChange={handleContentChange} 
+            theme="snow"
+            value={formData.content}
+            onChange={handleContentChange}
             modules={modules}
           />
         </div>
@@ -273,7 +303,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
 
         <div className={styles.formGroup}>
           <label>SEO Meta Description <span className={styles.hint}>(What shows up under the link in Google/LinkedIn. Keep under 160 chars)</span></label>
-          <textarea name="metaDescription" value={formData.metaDescription} onChange={handleChange} required placeholder="e.g., Learn how switching to PP Corrugated reusable packaging can cut your logistics costs while improving ESG compliance." />
+          <textarea name="metaDescription" value={formData.metaDescription} onChange={handleChange} required placeholder="e.g., Learn how reusable fluted PP packaging cuts freight waste and lowers per-trip box costs." />
         </div>
 
         <div className={`${styles.formGroup} ${styles.checkbox}`}>

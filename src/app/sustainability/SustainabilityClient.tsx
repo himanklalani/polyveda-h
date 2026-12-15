@@ -8,7 +8,7 @@ import styles from './Sustainability.module.css';
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
 export default function SustainabilityClient() {
@@ -19,54 +19,31 @@ export default function SustainabilityClient() {
   const contentInView = useInView(contentRef, { once: true, margin: '-10%' });
 
   return (
-    <main className={styles.page}>
-      {/* ── Hero ── */}
+    <div className={styles.page}>
+      {/* Hero */}
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroGridBackground} />
         <div className={styles.container}>
-          <motion.span
-            className={styles.eyebrow}
-            initial={{ opacity: 0 }}
-            animate={heroInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.1 }}
-          >
-            Environmental Impact
-          </motion.span>
           <motion.h1
             className={styles.heroTitle}
             initial={{ opacity: 0, y: 48 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.2 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.12 }}
           >
-            Engineered for the <br />circular economy.
+            Made to stay <br />out of the bin.
           </motion.h1>
           <motion.p
             className={styles.heroSub}
             initial={{ opacity: 0, y: 24 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.34 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.24 }}
           >
-            Switching from single-use corrugated cardboard to Polyveda&apos;s reusable PP corrugated packaging eliminates tons of supply chain waste while dramatically lowering long-term packaging costs.
+            Replacing disposable cardboard cartons with reusable polypropylene cuts baled dock scrap across 50+ factory trips while lowering ongoing spend.
           </motion.p>
-
-          <div className={styles.impactRow}>
-            <span className={styles.impactPill}>
-              <span className={styles.impactDot} />
-              100% Recyclable PP
-            </span>
-            <span className={styles.impactPill}>
-              <span className={styles.impactDot} />
-              Up to 50x Box Lifespan
-            </span>
-            <span className={styles.impactPill}>
-              <span className={styles.impactDot} />
-              Cleanroom &amp; Zero-Dust Safe
-            </span>
-          </div>
         </div>
       </section>
 
-      {/* ── Core Principles ── */}
+      {/* Core Principles */}
       <section className={styles.principlesSection} ref={contentRef}>
         <div className={styles.container}>
           <div className={styles.grid}>
@@ -79,9 +56,9 @@ export default function SustainabilityClient() {
               onPointerMove={handlePointerSheen}
             >
               <div className={styles.cardNumber}>01</div>
-              <h2 className={styles.cardTitle}>100% Recyclable</h2>
+              <h2 className={styles.cardTitle}>100% Recyclable PP</h2>
               <p className={styles.cardText}>
-                Our polypropylene (PP) materials are 100% recyclable. At the end of their multi-year lifecycle, our boxes and trays can be ground down and re-extruded into new industrial products, ensuring zero landfill impact.
+                Our twin-wall sheets are extruded from clean mono-material polypropylene with no paper laminations. At end of life, used panels shred and extrude back into industrial sheets.
               </p>
             </motion.div>
 
@@ -94,9 +71,9 @@ export default function SustainabilityClient() {
               onPointerMove={handlePointerSheen}
             >
               <div className={styles.cardNumber}>02</div>
-              <h2 className={styles.cardTitle}>50x Lifespan</h2>
+              <h2 className={styles.cardTitle}>50+ Trips per Box</h2>
               <p className={styles.cardText}>
-                A single Polyveda PP corrugated box replaces up to 50 single-use cardboard boxes. It resists moisture, oil, and impacts, surviving the harshest logistics loops without degrading or collapsing.
+                One Polyveda box replaces dozens of single-use paper cartons. It ignores moisture, spilled oils, and routine handling across busy dock runs without collapsing.
               </p>
             </motion.div>
 
@@ -109,9 +86,9 @@ export default function SustainabilityClient() {
               onPointerMove={handlePointerSheen}
             >
               <div className={styles.cardNumber}>03</div>
-              <h2 className={styles.cardTitle}>Lower Carbon Footprint</h2>
+              <h2 className={styles.cardTitle}>Fold-Flat Backhauls</h2>
               <p className={styles.cardText}>
-                Because our packaging is exceptionally lightweight yet strong, it reduces the overall payload weight in transit. This directly contributes to lower fuel consumption and reduced greenhouse gas emissions in your logistics network.
+                Collapsible containers flatten quickly after unloading, saving up to 75% of truck space on empty return routes and reducing fuel used per empty mile.
               </p>
             </motion.div>
 
@@ -124,23 +101,27 @@ export default function SustainabilityClient() {
               onPointerMove={handlePointerSheen}
             >
               <div className={styles.cardNumber}>04</div>
-              <h2 className={styles.cardTitle}>Cleanroom Safe</h2>
+              <h2 className={styles.cardTitle}>Zero Paper Dust</h2>
               <p className={styles.cardText}>
-                Unlike paper cardboard which sheds dust and particulate matter, PP corrugated board is cleanroom-compatible. It ensures sterile, dust-free environments for pharmaceutical and electronic component manufacturing.
+                Unlike cardboard cartons that flake fibers across floors and assembly benches, wiped PP containers keep medical supplies and electronics packs dry and dust-free.
               </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── Closing CTA ── */}
+      {/* Closing CTA */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
-          <h2 className={styles.ctaTitle}>Ready to audit your packaging waste?</h2>
-          <p className={styles.ctaText}>Contact our engineering team to calculate the ROI and carbon reduction of moving your logistics loop to reusable PP packaging.</p>
-          <Link href="/contact" className={styles.ctaButton}>Request an Audit</Link>
+          <h2 className={styles.ctaTitle}>Ready to cut single-use carton scrap?</h2>
+          <p className={styles.ctaText}>
+            Tell us your monthly box volume and route length to calculate material waste saved and container payback.
+          </p>
+          <Link href="/contact?intent=trial" className={styles.ctaButton}>
+            Request a Route Review
+          </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

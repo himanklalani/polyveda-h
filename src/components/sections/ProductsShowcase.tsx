@@ -28,10 +28,10 @@ const filterTabs: { id: FilterCategory; label: string }[] = [
 const trayTiles = [
   { label: 'Auto Parts', icon: Car, active: false },
   { label: 'CNC Cut', icon: Layers, active: true },
-  { label: 'ESD-Safe', icon: Cpu, active: false },
-  { label: 'Class 7 Clean', icon: Sparkles, active: true },
+  { label: 'Static-Safe', icon: Cpu, active: false },
+  { label: 'Zero Dust', icon: Sparkles, active: true },
   { label: 'Stack Lock', icon: Lock, active: false },
-  { label: 'ISO Ready', icon: ShieldCheck, active: false },
+  { label: 'Washable', icon: ShieldCheck, active: false },
 ];
 
 export function ProductsShowcase() {
@@ -119,7 +119,7 @@ export function ProductsShowcase() {
                   <div className={styles.cardCopy}>
                     <h3 className={styles.productName}>PP Corrugated Boxes</h3>
                     <p className={styles.description}>
-                      Waterproof multi-trip boxes built for 50+ factory runs.
+                      Waterproof multi-trip boxes built for 50+ factory trips.
                     </p>
                   </div>
                   <span className={styles.arrowCircle} aria-hidden="true">

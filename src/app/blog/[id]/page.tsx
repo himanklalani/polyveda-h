@@ -6,6 +6,14 @@ import styles from './Article.module.css';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
 import { editorialBlogPosts, type EditorialPost } from '@/data/blogPosts';
+import { SITE_CONFIG, buildMetadata } from '@/data/siteConfig';
+import { sanitizeRichHtml } from '@/lib/sanitizeHtml';
+
+export function generateStaticParams() {
+  return editorialBlogPosts.map((post) => ({
+    id: post.slug,
+  }));
+}
 
 async function resolveArticle(slug: string): Promise<{ post: EditorialPost; morePosts: EditorialPost[] } | null> {
   let dbPost: EditorialPost | null = null;
@@ -41,19 +49,23 @@ async function resolveArticle(slug: string): Promise<{ post: EditorialPost; more
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const resolved = await resolveArticle(id);
-  if (!resolved) return { title: 'Article Not Found | Polyveda' };
+  if (!resolved) {
+    return buildMetadata({
+      title: 'Article Not Found | Polyveda',
+      description: 'The requested article could not be found.',
+      path: '/blog',
+      noIndex: true,
+    });
+  }
 
   const { post } = resolved;
-  return {
+  return buildMetadata({
     title: post.metaTitle,
     description: post.metaDescription,
-    openGraph: {
-      title: post.metaTitle,
-      description: post.metaDescription,
-      url: `https://polyveda.com/blog/${id}`,
-      type: 'article',
-    },
-  };
+    path: `/blog/${id}`,
+    image: post.coverImage || SITE_CONFIG.ogImage,
+    type: 'article',
+  });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
@@ -65,26 +77,51 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
   }
 
   const { post, morePosts } = resolved;
+  const cleanHtml = sanitizeRichHtml(post.content);
+  const articleUrl = `${SITE_CONFIG.baseUrl}/blog/${id}`;
+  const articleImage = post.coverImage
+    ? post.coverImage.startsWith('http')
+      ? post.coverImage
+      : `${SITE_CONFIG.baseUrl}${post.coverImage}`
+    : `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ogImage}`;
 
   const wordCount = post.content.replace(/<[^>]*>?/gm, '').split(/\s+/).filter(Boolean).length;
-  const readTime = Math.max(1, Math.ceil(wordCount / 200)) + ' min read';
+  const readTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    datePublished: post.createdAt,
-    publisher: {
-      '@type': 'Organization',
-      name: 'Polyveda',
-      url: 'https://polyveda.com',
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      datePublished: post.createdAt,
+      image: articleImage,
+      mainEntityOfPage: articleUrl,
+      author: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.baseUrl,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.baseUrl,
+      },
+      description: post.metaDescription,
+      url: articleUrl,
     },
-    description: post.metaDescription,
-    url: `https://polyveda.com/blog/${id}`,
-  };
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.baseUrl },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_CONFIG.baseUrl}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl },
+      ],
+    },
+  ];
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Breadcrumb */}
@@ -92,10 +129,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         <div className={styles.container}>
           <nav aria-label="breadcrumb" className={styles.breadcrumb}>
             <Link href="/" className={styles.breadcrumbLink}>Home</Link>
-            <span className={styles.breadcrumbSep}>/</span>
-            <Link href="/blog" className={styles.breadcrumbLink}>Insights</Link>
-            <span className={styles.breadcrumbSep}>/</span>
-            <span className={styles.breadcrumbCurrent}>{post.category}</span>
+            <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
+            <Link href="/blog" className={styles.breadcrumbLink}>Blog</Link>
+            <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
+            <span className={styles.breadcrumbCurrent} aria-current="page">{post.title}</span>
           </nav>
         </div>
       </div>
@@ -104,7 +141,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       <header className={styles.articleHeader}>
         <div className={styles.container}>
           <div className={styles.metaRow}>
-            <span className={styles.categoryBadge}>{post.category}</span>
             <span className={styles.dateLine}>
               {new Date(post.createdAt).toLocaleDateString('en-IN', {
                 year: 'numeric',
@@ -126,6 +162,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
               alt={post.title}
               width={1200}
               height={750}
+              priority
               sizes="(max-width: 780px) 100vw, 780px"
             />
           </div>
@@ -137,7 +174,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         <div className={styles.container}>
           <div
             className={styles.prose}
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: cleanHtml }}
           />
         </div>
       </article>
@@ -146,11 +183,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       {morePosts.length > 0 && (
         <section className={styles.moreSection}>
           <div className={styles.container}>
-            <h2 className={styles.moreHeading}>More from Polyveda Insights</h2>
+            <h2 className={styles.moreHeading}>More from Polyveda</h2>
             <div className={styles.moreGrid}>
               {morePosts.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className={styles.moreCard}>
-                  <span className={styles.moreCategory}>{a.category}</span>
                   <h3 className={styles.moreTitle}>{a.title}</h3>
                   <span className={styles.moreCta}>Read article →</span>
                 </Link>
@@ -159,6 +195,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

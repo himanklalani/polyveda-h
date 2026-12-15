@@ -166,7 +166,7 @@
 }
 
 .inquireBtn:hover {
-  background-color: #1474ff;
+  background-color: #0052cc;
   transform: translateY(-2px);
 }
 
@@ -240,6 +240,7 @@
   color: #52525b;
   text-transform: uppercase;
   width: 42%;
+  padding-right: 16px;
 }
 
 .specValue {
@@ -306,6 +307,7 @@
 /* ── Breadcrumb ── */
 .breadcrumb {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }

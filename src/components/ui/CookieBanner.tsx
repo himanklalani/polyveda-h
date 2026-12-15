@@ -9,36 +9,38 @@ import styles from './CookieBanner.module.css';
 export function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
-  
-  // Toggles state
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
-  const [marketingEnabled, setMarketingEnabled] = useState(true);
+
+  // Opt-in toggles start off for explicit user choice
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [marketingEnabled, setMarketingEnabled] = useState(false);
 
   useEffect(() => {
-    // Check if user has already consented
-    const hasConsented = localStorage.getItem('polyveda_cookie_consent');
-    if (!hasConsented) {
-      // Small delay so it doesn't instantly jump scare the user
-      const timer = setTimeout(() => setShowBanner(true), 1500);
-      return () => clearTimeout(timer);
+    try {
+      const hasConsented = localStorage.getItem('polyveda_cookie_consent');
+      if (!hasConsented) {
+        const timer = setTimeout(() => setShowBanner(true), 1500);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Storage blocked (e.g. private browsing); fail safely without banner crash
     }
   }, []);
 
   const savePreferences = (preferences: { analytics: boolean; marketing: boolean }) => {
-    localStorage.setItem('polyveda_cookie_consent', JSON.stringify(preferences));
+    try {
+      localStorage.setItem('polyveda_cookie_consent', JSON.stringify(preferences));
+    } catch {
+      // Ignore storage write failure
+    }
     setShowBanner(false);
-    
-    // Here you would typically initialize Google Analytics or other tracking scripts based on preferences
-    /*
-    window.gtag('consent', 'update', { 
-      'analytics_storage': preferences.analytics ? 'granted' : 'denied',
-      'ad_storage': preferences.marketing ? 'granted' : 'denied'
-    });
-    */
   };
 
   const handleAcceptAll = () => {
     savePreferences({ analytics: true, marketing: true });
+  };
+
+  const handleEssentialOnly = () => {
+    savePreferences({ analytics: false, marketing: false });
   };
 
   const handleSaveCustom = () => {
@@ -60,45 +62,64 @@ export function CookieBanner() {
           {!showCustomize ? (
             <div className={styles.mainView}>
               <div className={styles.content}>
-                <h4>We value your privacy</h4>
+                <p className={styles.bannerTitle}>Privacy &amp; Cookie Settings</p>
                 <p>
-                  We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
-                  By clicking &ldquo;Accept All&rdquo;, you consent to our use of cookies. 
-                  Read our <Link href="/cookies-policy">Cookies Policy</Link> and <Link href="/privacy-policy">Privacy Policy</Link> for more information.
+                  Polyveda uses essential browser storage to run the site securely and optional cookies if you choose to enable them. Read our{' '}
+                  <Link href="/cookies-policy">Cookies Policy</Link> and{' '}
+                  <Link href="/privacy-policy">Privacy Policy</Link>.
                 </p>
               </div>
               <div className={styles.actions}>
-                <Button variant="outline" onClick={() => setShowCustomize(true)}>Customize</Button>
+                <Button variant="outline" onClick={handleEssentialOnly}>
+                  Essential Only
+                </Button>
+                <Button variant="outline" onClick={() => setShowCustomize(true)}>
+                  Customize
+                </Button>
                 <Button onClick={handleAcceptAll}>Accept All</Button>
               </div>
             </div>
           ) : (
             <div className={styles.customizeView}>
               <div className={styles.customizeHeader}>
-                <h4>Customize Preferences</h4>
-                <button className={styles.backBtn} onClick={() => setShowCustomize(false)}>Back</button>
+                <p className={styles.bannerTitle}>Customize Cookie Settings</p>
+                <button
+                  type="button"
+                  className={styles.backBtn}
+                  onClick={() => setShowCustomize(false)}
+                >
+                  Back
+                </button>
               </div>
-              
+
               <div className={styles.togglesList}>
                 <div className={styles.toggleRow}>
                   <div className={styles.toggleInfo}>
-                    <h5>Essential Cookies</h5>
-                    <p>Required for the website to function properly. Cannot be disabled.</p>
+                    <p className={styles.toggleTitle}>Essential Storage</p>
+                    <p>Required for core navigation and form security. Always active.</p>
                   </div>
-                  <div className={styles.toggleSwitchDisabled}>
+                  <div
+                    className={styles.toggleSwitchDisabled}
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Essential cookies always active"
+                  >
                     <div className={`${styles.toggleKnob} ${styles.knobActive}`} />
                   </div>
                 </div>
 
                 <div className={styles.toggleRow}>
                   <div className={styles.toggleInfo}>
-                    <h5>Analytics Cookies</h5>
-                    <p>Help us understand how visitors interact with the website by collecting reporting information anonymously.</p>
+                    <p className={styles.toggleTitle}>Analytics Cookies</p>
+                    <p>Helps us understand which product pages are useful without selling data.</p>
                   </div>
-                  <button 
-                    className={`${styles.toggleSwitch} ${analyticsEnabled ? styles.switchActive : ''}`} 
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={analyticsEnabled}
+                    aria-label="Toggle analytics cookies"
+                    className={`${styles.toggleSwitch} ${analyticsEnabled ? styles.switchActive : ''}`}
                     onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
-                    aria-pressed={analyticsEnabled}
                   >
                     <div className={`${styles.toggleKnob} ${analyticsEnabled ? styles.knobActive : ''}`} />
                   </button>
@@ -106,13 +127,16 @@ export function CookieBanner() {
 
                 <div className={styles.toggleRow}>
                   <div className={styles.toggleInfo}>
-                    <h5>Marketing Cookies</h5>
-                    <p>Used to track visitors across websites to display relevant advertisements.</p>
+                    <p className={styles.toggleTitle}>Marketing Cookies</p>
+                    <p>Tracks campaign referrals so we can measure ad effectiveness.</p>
                   </div>
-                  <button 
-                    className={`${styles.toggleSwitch} ${marketingEnabled ? styles.switchActive : ''}`} 
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={marketingEnabled}
+                    aria-label="Toggle marketing cookies"
+                    className={`${styles.toggleSwitch} ${marketingEnabled ? styles.switchActive : ''}`}
                     onClick={() => setMarketingEnabled(!marketingEnabled)}
-                    aria-pressed={marketingEnabled}
                   >
                     <div className={`${styles.toggleKnob} ${marketingEnabled ? styles.knobActive : ''}`} />
                   </button>
@@ -120,7 +144,9 @@ export function CookieBanner() {
               </div>
 
               <div className={styles.customizeActions}>
-                <Button variant="outline" onClick={handleAcceptAll}>Accept All</Button>
+                <Button variant="outline" onClick={handleEssentialOnly}>
+                  Essential Only
+                </Button>
                 <Button onClick={handleSaveCustom}>Save Preferences</Button>
               </div>
             </div>

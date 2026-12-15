@@ -248,6 +248,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
   .hero {
     padding: 112px 0 48px;
   }

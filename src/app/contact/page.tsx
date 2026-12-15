@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import ContactClient from './ContactClient';
+import { buildMetadata } from '@/data/siteConfig';
 
-export const metadata: Metadata = {
-  title: 'Contact Polyveda | Request a Packaging Quote',
-  description: 'Get in touch with Polyveda to discuss custom PP corrugated packaging, request prototypes, or get a quote for multi-trip industrial packaging.',
-  openGraph: {
-    title: 'Contact Polyveda | Request a Packaging Quote',
-    description: 'Get in touch with Polyveda to discuss custom PP corrugated packaging.',
-    url: 'https://polyveda.com/contact',
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: 'Contact & Order a Trial Box | Polyveda',
+  description:
+    'Tell Polyveda what you ship and request a sample box, custom tray size, or 50-trip cost estimate.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return <ContactClient />;

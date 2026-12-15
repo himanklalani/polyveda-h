@@ -1,40 +1,43 @@
 import React from 'react';
 import styles from '../privacy-policy/Legal.module.css';
 import { Metadata } from 'next';
+import { SITE_CONFIG, buildMetadata } from '@/data/siteConfig';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Cookies Policy | Polyveda',
-  description: 'Learn how Polyveda uses cookies to improve your browsing experience.',
-};
+  description: 'How Polyveda uses essential cookies and browser storage on this website.',
+  path: '/cookies-policy',
+});
 
 export default function CookiesPolicy() {
   return (
     <div className={styles.legalPage}>
       <div className={styles.container}>
         <h1 className={styles.title}>Cookies Policy</h1>
-        <p className={styles.lastUpdated}>Last Updated: October 2026</p>
+        <p className={styles.lastUpdated}>Last Updated: April 2026</p>
 
         <section className={styles.section}>
           <h2>1. What Are Cookies?</h2>
           <p>
-            Cookies are small text files that are placed on your computer or mobile device by websites that you visit. They are widely used in order to make websites work, or work more efficiently, as well as to provide reporting information.
+            Cookies and local storage entries are small pieces of data saved by your browser when you visit a website. They help the site remember your settings and keep sessions working properly.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2>2. How We Use Cookies</h2>
-          <p>We use cookies for the following purposes:</p>
+          <p>Polyveda uses three categories of browser storage:</p>
           <ul>
-            <li><strong>Essential Cookies:</strong> These are required for the operation of our website. They include, for example, cookies that enable you to securely submit inquiries.</li>
-            <li><strong>Analytical/Performance Cookies:</strong> They allow us to recognize and count the number of visitors and to see how visitors move around our website when they are using it.</li>
-            <li><strong>Functionality Cookies:</strong> These are used to recognize you when you return to our website (e.g., remembering if you have accepted our cookie banner).</li>
+            <li><strong>Essential Storage:</strong> Required for core site navigation, form submission protection, and remembering whether you dismissed the initial loading screen during your visit.</li>
+            <li><strong>Preferences:</strong> Remembers your cookie consent choice so the banner does not keep reappearing on every page.</li>
+            <li><strong>Optional Analytics:</strong> Helps us understand which product pages are helpful. Optional analytics remain turned off unless you choose to enable them.</li>
           </ul>
         </section>
 
         <section className={styles.section}>
           <h2>3. Managing Cookies</h2>
           <p>
-            You can set your browser not to accept cookies. However, in a few cases, some of our website features may not function as a result. You can use our Cookie Consent Banner to explicitly manage your preferences regarding non-essential tracking cookies on this site.
+            You can choose Essential Only or Customize Preferences inside our Cookie Banner, or clear cookies at any time through your browser settings. Questions can be sent to{' '}
+            <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>.
           </p>
         </section>
       </div>

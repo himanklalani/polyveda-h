@@ -4,24 +4,52 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './Posts.module.css';
 
+interface AdminPostItem {
+  _id: string;
+  title: string;
+  category: string;
+  published: boolean;
+  createdAt: string;
+}
+
 export default function PostsAdmin() {
-  const [posts, setPosts] = useState<any[]>([]);
+  const [posts, setPosts] = useState<AdminPostItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/portal-x8f2/posts')
-      .then((res) => res.json())
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error || 'Unable to load posts.');
+        }
+        return Array.isArray(data) ? data : [];
+      })
       .then((data) => {
         setPosts(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : 'Unable to load posts.');
         setLoading(false);
       });
   }, []);
 
   const handleDelete = async (id: string) => {
-    await fetch(`/api/portal-x8f2/posts/${id}`, { method: 'DELETE' });
-    setPosts(posts.filter((p) => p._id !== id));
-    setConfirmDeleteId(null);
+    try {
+      const res = await fetch(`/api/portal-x8f2/posts/${id}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data?.error || 'Delete failed.');
+        return;
+      }
+      setPosts((prev) => prev.filter((p) => p._id !== id));
+      setConfirmDeleteId(null);
+    } catch {
+      setError('Network error while deleting post.');
+    }
   };
 
   return (
@@ -33,70 +61,80 @@ export default function PostsAdmin() {
         </Link>
       </header>
 
+      {error && (
+        <div role="alert" className={styles.uploadError} style={{ marginBottom: '16px' }}>
+          {error}
+        </div>
+      )}
+
       {loading ? (
         <p>Loading posts</p>
       ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Status</th>
-              <th>Date</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {posts.map((post) => (
-              <tr key={post._id}>
-                <td>{post.title}</td>
-                <td>{post.category}</td>
-                <td>
-                  <span className={post.published ? styles.badgeSuccess : styles.badgeDraft}>
-                    {post.published ? 'Published' : 'Draft'}
-                  </span>
-                </td>
-                <td className={styles.dateCell}>{new Date(post.createdAt).toLocaleDateString()}</td>
-                <td className={styles.actions}>
-                  <Link href={`/portal-x8f2/posts/${post._id}`} className={styles.btnSecondary}>
-                    Edit
-                  </Link>
-                  {confirmDeleteId === post._id ? (
-                    <>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {posts.map((post) => (
+                <tr key={post._id}>
+                  <td>{post.title}</td>
+                  <td>{post.category}</td>
+                  <td>
+                    <span className={post.published ? styles.badgeSuccess : styles.badgeDraft}>
+                      {post.published ? 'Published' : 'Draft'}
+                    </span>
+                  </td>
+                  <td className={styles.dateCell}>{new Date(post.createdAt).toLocaleDateString()}</td>
+                  <td className={styles.actions}>
+                    <Link href={`/portal-x8f2/posts/${post._id}`} className={styles.btnSecondary}>
+                      Edit
+                    </Link>
+                    {confirmDeleteId === post._id ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(post._id)}
+                          className={styles.btnDanger}
+                        >
+                          Confirm Delete
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(null)}
+                          className={styles.btnSecondary}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
                       <button
                         type="button"
-                        onClick={() => handleDelete(post._id)}
+                        onClick={() => setConfirmDeleteId(post._id)}
                         className={styles.btnDanger}
                       >
-                        Confirm Delete
+                        Delete
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(null)}
-                        className={styles.btnSecondary}
-                      >
-                        Cancel
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(post._id)}
-                      className={styles.btnDanger}
-                    >
-                      Delete
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {posts.length === 0 && (
-              <tr>
-                <td colSpan={5} className={styles.emptyState}>No posts found. Create your first post!</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {posts.length === 0 && !error && (
+                <tr>
+                  <td colSpan={5} className={styles.emptyState}>
+                    No posts found. Create your first post!
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

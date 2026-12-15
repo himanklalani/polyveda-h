@@ -78,7 +78,7 @@ const CARDS: ProblemCard[] = [
     cadCode: '100% Waterproof',
     benchmarks: [
       { label: 'Water Absorption', value: '0% Absorption' },
-      { label: 'Temperature Range', value: '-40°C to +80°C' },
+      { label: 'Temperature Range', value: '-20°C to +80°C' },
       { label: 'Surface Care', value: 'Washable & Reusable' },
     ],
     illustration: (
@@ -215,14 +215,14 @@ const CARDS: ProblemCard[] = [
   },
   {
     index: '05',
-    category: 'Cleanroom & ESD',
+    category: 'Dust-Free & Static-Safe',
     title: 'Dust-free and static-safe for sensitive goods',
-    description: 'Sheds zero paper fiber, with conductive ESD grades for PCBs and cleanrooms.',
-    cadCode: 'Cleanroom Safe',
+    description: 'Sheds zero paper fiber, with conductive static-safe grades for electronics.',
+    cadCode: 'Zero Paper Dust',
     benchmarks: [
       { label: 'Dust Shedding', value: 'Zero Fibers' },
-      { label: 'ESD Shielding', value: '10⁶ to 10⁹ Ω/sq' },
-      { label: 'Environment', value: 'Class 7 Cleanroom' },
+      { label: 'Static Protection', value: '10⁴ to 10⁸ Ω' },
+      { label: 'Cleanliness', value: 'Washable & Dry-Wipe' },
     ],
     illustration: (
       <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -241,7 +241,7 @@ const CARDS: ProblemCard[] = [
         <path d="M56 113 L160 167 L264 113" stroke="currentColor" strokeWidth="2.4" opacity="0.8" />
         <path d="M56 137 L160 191 L264 137" stroke="currentColor" strokeWidth="2.4" opacity="0.8" />
 
-        {/* Cleanroom Downward Laminar Streamlines */}
+        {/* Dust-Free Downward Airflow Lines */}
         <path d="M120 25 C120 45 125 55 125 75" stroke="currentColor" strokeWidth="1.4" strokeDasharray="4 2" opacity="0.5" />
         <path d="M160 15 C160 40 160 50 160 70" stroke="currentColor" strokeWidth="1.6" opacity="0.7" />
         <path d="M156 62 L160 70 L164 62" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -260,7 +260,7 @@ const CARDS: ProblemCard[] = [
   },
 ];
 
-const SHORT_LABELS = ['Stacking', 'Weather', 'Return', 'Protection', 'Cleanroom'];
+const SHORT_LABELS = ['Stacking', 'Weather', 'Return', 'Protection', 'Dust-Free'];
 
 export function ProblemSolution() {
   const sectionRef = useRef<HTMLDivElement>(null);

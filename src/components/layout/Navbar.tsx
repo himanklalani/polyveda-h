@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, LayoutGroup, Variants } from 'framer-motion';
 import Image from 'next/image';
 import { usePreloader } from '@/context/PreloaderContext';
@@ -24,6 +25,7 @@ const footerLinks = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<number | null>(null);
@@ -169,6 +171,7 @@ export function Navbar() {
   };
 
   return (
+    <header>
     <LayoutGroup>
       {/* Floating Logo — fades out when footer is visible */}
       <AnimatePresence>
@@ -211,8 +214,9 @@ export function Navbar() {
           <span className={styles.mobileBrandText}>Polyveda</span>
         </Link>
 
-        <motion.div 
+        <motion.nav 
           ref={menuRef}
+          aria-label="Primary navigation"
           className={styles.morphedMenu}
           variants={menuAnimation}
           initial="closed"
@@ -222,6 +226,7 @@ export function Navbar() {
             <AnimatePresence>
               {isOpen && navLinks.map((link, i) => {
                 const isHovered = hoveredNav === i;
+                const isActive = pathname === link.url;
                 return (
                   <div key={i} className={styles.navItemContainer}>
                     <motion.div
@@ -248,7 +253,13 @@ export function Navbar() {
                         </svg>
                       </motion.div>
                       
-                      <Link href={link.url} className={styles.navLink} onClick={() => setIsOpen(false)}>
+                      <Link
+                        href={link.url}
+                        className={styles.navLink}
+                        aria-current={isActive ? 'page' : undefined}
+                        style={isActive ? { color: 'var(--color-primary)' } : undefined}
+                        onClick={() => setIsOpen(false)}
+                      >
                         {link.title}
                       </Link>
                     </motion.div>
@@ -264,6 +275,7 @@ export function Navbar() {
                 <div className={styles.footerGrid}>
                   {footerLinks.map((link, i) => {
                     const isHovered = hoveredFooter === i;
+                    const isActive = pathname === link.url;
                     return (
                       <motion.div
                         key={i}
@@ -276,7 +288,13 @@ export function Navbar() {
                         onMouseLeave={() => setHoveredFooter(null)}
                         className={styles.footerLinkContainer}
                       >
-                        <Link href={link.url} className={styles.footerLink} onClick={() => setIsOpen(false)}>
+                        <Link
+                          href={link.url}
+                          className={styles.footerLink}
+                          aria-current={isActive ? 'page' : undefined}
+                          style={isActive ? { color: 'var(--color-primary)' } : undefined}
+                          onClick={() => setIsOpen(false)}
+                        >
                           {link.title}
                         </Link>
                         <motion.div 
@@ -293,10 +311,11 @@ export function Navbar() {
               )}
             </AnimatePresence>
           </div>
-        </motion.div>
+        </motion.nav>
 
         <button 
           ref={btnRef}
+          type="button"
           className={styles.menuToggleBtn}
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
@@ -318,5 +337,6 @@ export function Navbar() {
         </button>
       </div>
     </LayoutGroup>
+    </header>
   );
 }

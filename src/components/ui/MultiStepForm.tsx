@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -25,38 +25,91 @@ interface MultiStepFormProps {
   source: 'ContactPage' | 'FloatingWidget';
   theme?: 'light' | 'dark';
   onSuccess?: () => void;
+  initialProduct?: string;
+  initialIntent?: string;
 }
 
-export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepFormProps) {
+const PRODUCT_SOLUTION_MAP: Record<string, { solutionType: string; note: string }> = {
+  'pp-corrugated-boxes': {
+    solutionType: 'Boxes & Bins',
+    note: 'Interested in reusable PP Corrugated Boxes.',
+  },
+  'pp-trunks-crates': {
+    solutionType: 'Boxes & Bins',
+    note: 'Interested in heavy-duty collapsible PP Trunks & Crates.',
+  },
+  'custom-pp-trays': {
+    solutionType: 'Custom Trays',
+    note: 'Interested in CNC-cut Custom PP Trays.',
+  },
+  'floor-protection-sheets': {
+    solutionType: 'Floor Protection Sheets',
+    note: 'Interested in corrugated PP Floor Protection Sheets.',
+  },
+  'signage-retail-displays': {
+    solutionType: 'Display & Retail',
+    note: 'Interested in printed PP Signage & Retail Displays.',
+  },
+};
+
+export function MultiStepForm({
+  source,
+  theme = 'light',
+  onSuccess,
+  initialProduct,
+  initialIntent,
+}: MultiStepFormProps) {
+  const mappedProduct = initialProduct ? PRODUCT_SOLUTION_MAP[initialProduct] : undefined;
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [submitError, setSubmitError] = useState('');
-  
+  const advanceLockRef = useRef(false);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [answers, setAnswers] = useState<StepAnswers>({
     industry: '',
     customIndustry: '',
     primaryChallenge: '',
     customPrimaryChallenge: '',
-    solutionType: '',
-    estimatedVolume: '',
-    projectDetails: '',
+    solutionType: mappedProduct?.solutionType || '',
+    estimatedVolume: initialIntent === 'trial' ? 'Sample/Prototype' : '',
+    projectDetails: mappedProduct?.note || '',
     fullName: '',
     companyName: '',
     email: '',
     phone: '',
   });
 
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    };
+  }, []);
+
   const updateAnswer = (key: keyof StepAnswers, value: string) => {
-    setAnswers(prev => ({ ...prev, [key]: value }));
+    setAnswers((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleNext = () => setStep(prev => prev + 1);
-  const handleBack = () => setStep(prev => prev - 1);
+  const handleNext = () => {
+    advanceLockRef.current = false;
+    setStep((prev) => Math.min(6, prev + 1));
+  };
+
+  const handleBack = () => {
+    advanceLockRef.current = false;
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    setStep((prev) => Math.max(1, prev - 1));
+  };
 
   const handleOptionSelect = (key: keyof StepAnswers, value: string) => {
     updateAnswer(key, value);
     if (value !== 'Other') {
-      setTimeout(() => handleNext(), 300);
+      if (advanceLockRef.current) return;
+      advanceLockRef.current = true;
+      advanceTimerRef.current = setTimeout(() => {
+        setStep((prev) => Math.min(6, prev + 1));
+        advanceLockRef.current = false;
+      }, 240);
     }
   };
 
@@ -64,9 +117,13 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
     e.preventDefault();
     setStatus('submitting');
     setSubmitError('');
-    
-    const finalIndustry = answers.industry === 'Other' ? answers.customIndustry : answers.industry;
-    const finalChallenge = answers.primaryChallenge === 'Other' ? answers.customPrimaryChallenge : answers.primaryChallenge;
+
+    const finalIndustry =
+      answers.industry === 'Other' ? answers.customIndustry : answers.industry;
+    const finalChallenge =
+      answers.primaryChallenge === 'Other'
+        ? answers.customPrimaryChallenge
+        : answers.primaryChallenge;
 
     const data = {
       fullName: answers.fullName,
@@ -78,7 +135,7 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
       solutionType: answers.solutionType,
       estimatedVolume: answers.estimatedVolume,
       projectDetails: answers.projectDetails || 'No additional details provided.',
-      source
+      source,
     };
 
     try {
@@ -113,7 +170,7 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
     <div className={`${styles.multiStepContainer} ${themeClass}`}>
       <AnimatePresence mode="wait">
         {status === 'success' ? (
-          <motion.div 
+          <motion.div
             key="success"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,23 +178,46 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
             transition={{ duration: 0.4 }}
             className={styles.successState}
           >
-            {theme === 'dark' && <CheckCircle2 size={48} color="var(--color-accent)" style={{marginBottom: '8px'}} />}
+            {theme === 'dark' && (
+              <CheckCircle2
+                size={48}
+                color="var(--color-accent)"
+                style={{ marginBottom: '8px' }}
+              />
+            )}
             <h2>Request Received</h2>
-            <p>Thank you. Our engineering team is reviewing your details and will contact you within 24 hours.</p>
+            <p>
+              Thank you. Our team is reviewing your details and will reply within one business day.
+            </p>
             {onSuccess ? (
-              <Button onClick={onSuccess} variant={theme === 'dark' ? 'outline' : 'primary'} style={{marginTop: '16px'}}>Close Window</Button>
+              <Button
+                onClick={onSuccess}
+                variant={theme === 'dark' ? 'outline' : 'primary'}
+                style={{ marginTop: '16px' }}
+              >
+                Close Window
+              </Button>
             ) : (
-              <Button onClick={() => { setStatus('idle'); setStep(1); }} variant="outline" style={{marginTop: '16px'}}>Submit Another Request</Button>
+              <Button
+                onClick={() => {
+                  setStatus('idle');
+                  setStep(1);
+                }}
+                variant="outline"
+                style={{ marginTop: '16px' }}
+              >
+                Submit Another Request
+              </Button>
             )}
           </motion.div>
         ) : (
-          <motion.form 
+          <motion.form
             key="form"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.4 }}
-            onSubmit={handleSubmit} 
+            onSubmit={handleSubmit}
             className={styles.form}
           >
             <div className={styles.progressHeader}>
@@ -152,13 +232,29 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
             <div className={styles.stepContainer}>
               <AnimatePresence mode="wait">
                 {step === 1 && (
-                  <motion.div key="step1" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>What industry are you operating in?</h3>
+                  <motion.div
+                    key="step1"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>What industry are you operating in?</h2>
                     <div className={styles.optionsGrid}>
-                      {['Automotive', 'E-Commerce', 'Logistics', 'Healthcare', 'Heavy Industries', 'Electronics', 'Other'].map(opt => (
-                        <button 
+                      {[
+                        'Automotive',
+                        'E-Commerce',
+                        'Logistics',
+                        'Healthcare',
+                        'Heavy Industries',
+                        'Electronics',
+                        'Other',
+                      ].map((opt) => (
+                        <button
                           key={opt}
-                          type="button" 
+                          type="button"
                           className={`${styles.optionTile} ${answers.industry === opt ? styles.activeTile : ''}`}
                           onClick={() => handleOptionSelect('industry', opt)}
                         >
@@ -168,28 +264,51 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                     </div>
                     {answers.industry === 'Other' && (
                       <div className={styles.customInputWrapper}>
-                        <Input 
-                          name="customIndustry" 
-                          label="Please specify your industry" 
+                        <Input
+                          name="customIndustry"
+                          label="Please specify your industry"
                           value={answers.customIndustry}
                           onChange={(e) => updateAnswer('customIndustry', e.target.value)}
                           theme={theme}
-                          required 
+                          required
                         />
-                        <Button type="button" onClick={handleNext} disabled={!answers.customIndustry}>Continue</Button>
+                        <Button
+                          type="button"
+                          onClick={handleNext}
+                          disabled={!answers.customIndustry}
+                        >
+                          Continue
+                        </Button>
                       </div>
                     )}
                   </motion.div>
                 )}
 
                 {step === 2 && (
-                  <motion.div key="step2" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>What is your primary packaging challenge right now?</h3>
+                  <motion.div
+                    key="step2"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>
+                      What is your main packaging problem right now?
+                    </h2>
                     <div className={styles.optionsGrid}>
-                      {['Moisture damage', 'High replacement costs (TCO)', 'Box collapsing/stacking', 'Inefficient storage space', 'Need ESD safe handling', 'Other'].map(opt => (
-                        <button 
+                      {[
+                        'Water or moisture damage',
+                        'High repeat box spend',
+                        'Cartons crushing in stacks',
+                        'Wasted return truck space',
+                        'Need static-safe trays',
+                        'Other',
+                      ].map((opt) => (
+                        <button
                           key={opt}
-                          type="button" 
+                          type="button"
                           className={`${styles.optionTile} ${answers.primaryChallenge === opt ? styles.activeTile : ''}`}
                           onClick={() => handleOptionSelect('primaryChallenge', opt)}
                         >
@@ -199,28 +318,48 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                     </div>
                     {answers.primaryChallenge === 'Other' && (
                       <div className={styles.customInputWrapper}>
-                        <Input 
-                          name="customPrimaryChallenge" 
-                          label="Please specify your challenge" 
+                        <Input
+                          name="customPrimaryChallenge"
+                          label="Please describe your challenge"
                           value={answers.customPrimaryChallenge}
                           onChange={(e) => updateAnswer('customPrimaryChallenge', e.target.value)}
                           theme={theme}
-                          required 
+                          required
                         />
-                        <Button type="button" onClick={handleNext} disabled={!answers.customPrimaryChallenge}>Continue</Button>
+                        <Button
+                          type="button"
+                          onClick={handleNext}
+                          disabled={!answers.customPrimaryChallenge}
+                        >
+                          Continue
+                        </Button>
                       </div>
                     )}
                   </motion.div>
                 )}
 
                 {step === 3 && (
-                  <motion.div key="step3" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>Which type of PP Corrugated solution are you looking for?</h3>
+                  <motion.div
+                    key="step3"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>Which type of product are you looking for?</h2>
                     <div className={styles.optionsGrid}>
-                      {['Boxes & Bins', 'Custom Trays', 'Floor Protection Sheets', 'Display & Retail', 'Not Sure Yet'].map(opt => (
-                        <button 
+                      {[
+                        'Boxes & Bins',
+                        'Custom Trays',
+                        'Floor Protection Sheets',
+                        'Display & Retail',
+                        'Not Sure Yet',
+                      ].map((opt) => (
+                        <button
                           key={opt}
-                          type="button" 
+                          type="button"
                           className={`${styles.optionTile} ${answers.solutionType === opt ? styles.activeTile : ''}`}
                           onClick={() => handleOptionSelect('solutionType', opt)}
                         >
@@ -232,13 +371,26 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                 )}
 
                 {step === 4 && (
-                  <motion.div key="step4" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>What is your estimated volume requirement?</h3>
+                  <motion.div
+                    key="step4"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>What quantity do you expect to order?</h2>
                     <div className={styles.optionsGrid}>
-                      {['Sample/Prototype', 'Low Volume (< 1000)', 'Medium Volume (1000 - 5000)', 'High Volume (5000+)'].map(opt => (
-                        <button 
+                      {[
+                        'Sample/Prototype',
+                        'Low Volume (< 1000)',
+                        'Medium Volume (1000 - 5000)',
+                        'High Volume (5000+)',
+                      ].map((opt) => (
+                        <button
                           key={opt}
-                          type="button" 
+                          type="button"
                           className={`${styles.optionTile} ${answers.estimatedVolume === opt ? styles.activeTile : ''}`}
                           onClick={() => handleOptionSelect('estimatedVolume', opt)}
                         >
@@ -250,61 +402,81 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                 )}
 
                 {step === 5 && (
-                  <motion.div key="step5" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>Any specific notes, dimensions, or custom requirements?</h3>
+                  <motion.div
+                    key="step5"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>
+                      Any box sizes, weights, or notes to include?
+                    </h2>
                     <div className={styles.formGroup}>
-                      <textarea 
+                      <textarea
                         name="projectDetails"
-                        className={styles.textarea} 
-                        rows={5} 
-                        placeholder="Describe your load requirements, dimensions, or current packaging pain points"
+                        className={styles.textarea}
+                        rows={5}
+                        placeholder="Share part weights, dimensions, or current carton issues"
                         value={answers.projectDetails}
                         onChange={(e) => updateAnswer('projectDetails', e.target.value)}
                       />
                     </div>
-                    <Button type="button" onClick={handleNext} className={styles.nextBtn}>Continue</Button>
+                    <Button type="button" onClick={handleNext} className={styles.nextBtn}>
+                      Continue
+                    </Button>
                   </motion.div>
                 )}
 
                 {step === 6 && (
-                  <motion.div key="step6" variants={stepVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.3 }} className={styles.stepContent}>
-                    <h3>Where should we send your custom quote?</h3>
+                  <motion.div
+                    key="step6"
+                    variants={stepVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.3 }}
+                    className={styles.stepContent}
+                  >
+                    <h2 className={styles.stepHeading}>Where should we send your custom quote?</h2>
                     <div className={styles.formRow}>
-                      <Input 
-                        name="fullName" 
-                        label="Full Name" 
+                      <Input
+                        name="fullName"
+                        label="Full Name"
                         value={answers.fullName}
                         onChange={(e) => updateAnswer('fullName', e.target.value)}
                         theme={theme}
-                        required 
+                        required
                       />
-                      <Input 
-                        name="companyName" 
-                        label="Company Name" 
+                      <Input
+                        name="companyName"
+                        label="Company Name"
                         value={answers.companyName}
                         onChange={(e) => updateAnswer('companyName', e.target.value)}
                         theme={theme}
-                        required 
+                        required
                       />
                     </div>
                     <div className={styles.formRow}>
-                      <Input 
-                        name="email" 
-                        type="email" 
-                        label="Work Email" 
+                      <Input
+                        name="email"
+                        type="email"
+                        label="Work Email"
                         value={answers.email}
                         onChange={(e) => updateAnswer('email', e.target.value)}
                         theme={theme}
-                        required 
+                        required
                       />
-                      <Input 
-                        name="phone" 
-                        type="tel" 
-                        label="Phone Number" 
+                      <Input
+                        name="phone"
+                        type="tel"
+                        label="Phone Number"
                         value={answers.phone}
                         onChange={(e) => updateAnswer('phone', e.target.value)}
                         theme={theme}
-                        required 
+                        required
                       />
                     </div>
                     {submitError && (
@@ -312,7 +484,11 @@ export function MultiStepForm({ source, theme = 'light', onSuccess }: MultiStepF
                         {submitError}
                       </div>
                     )}
-                    <Button type="submit" disabled={status === 'submitting'} className={styles.submitBtn}>
+                    <Button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className={styles.submitBtn}
+                    >
                       {status === 'submitting' ? 'Submitting' : 'Request Quote'}
                     </Button>
                   </motion.div>

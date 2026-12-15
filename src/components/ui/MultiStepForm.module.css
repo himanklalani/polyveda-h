@@ -58,7 +58,8 @@
   gap: var(--spacing-6);
   width: 100%;
 }
-.stepContent h3 {
+.stepHeading {
+  font-family: var(--font-heading);
   font-size: 24px;
   line-height: 1.3;
   margin-bottom: 0;
@@ -87,6 +88,12 @@
   background-color: rgba(0, 102, 250, 0.04);
   transform: translateY(-2px);
 }
+.optionTile:focus-visible,
+.backButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .activeTile {
   border-color: var(--color-primary);
   background-color: rgba(0, 102, 250, 0.08);
@@ -121,9 +128,11 @@
   width: 100%;
   resize: vertical;
 }
-.textarea:focus {
-  outline: none;
-  border-color: var(--color-accent);
+.textarea:focus,
+.textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
 }
 .submitBtn, .nextBtn {
   margin-top: auto;
@@ -165,7 +174,7 @@
 }
 
 /* Light text mode for dark popup */
-.themeDark .stepContent h3 { color: var(--color-text-light); }
+.themeDark .stepHeading { color: var(--color-text-light); }
 .themeDark .stepIndicator { color: var(--color-accent); }
 .themeDark .backButton { color: var(--color-text-muted-light); }
 .themeDark .backButton:hover { color: var(--color-text-light); }
@@ -179,7 +188,13 @@
   border-color: var(--color-primary);
   background-color: rgba(0, 102, 250, 0.1);
 }
-.themeDark .activeTile {
+.themeDark .optionTile:focus-visible,
+.backButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.activeTile {
   border-color: var(--color-primary);
   color: #FFFFFF;
   background-color: rgba(0, 102, 250, 0.22);
