@@ -8,8 +8,7 @@ import { ArrowRight } from 'lucide-react';
 import { usePreloader } from '@/context/PreloaderContext';
 import styles from './Hero.module.css';
 
-const HERO_VIDEO_URL =
-  'https://res.cloudinary.com/xkeljar3/video/upload/v1797417713/polyveda/videos/hero-reel.mp4';
+const HERO_VIDEO_URL = '/notbad.mp4';
 const HERO_POSTER_URL =
   'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg';
 
