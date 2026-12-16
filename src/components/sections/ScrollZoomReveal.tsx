@@ -192,7 +192,7 @@ export function ScrollZoomReveal() {
                 <X size={20} />
               </button>
               <video
-                src="https://res.cloudinary.com/xkeljar3/video/upload/f_auto,q_auto:good,vc_auto/v1797417717/polyveda/videos/showreel.mp4"
+                src="https://res.cloudinary.com/xkeljar3/video/upload/v1797417717/polyveda/videos/showreel.mp4"
                 controls
                 autoPlay
                 playsInline
