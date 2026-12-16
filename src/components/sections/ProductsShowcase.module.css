@@ -726,7 +726,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 48px 0 56px;
+    padding: 36px 0 56px;
     overflow-x: clip;
   }
 

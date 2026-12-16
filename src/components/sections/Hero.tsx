@@ -259,6 +259,21 @@ export function Hero() {
               </div>
             </div>
           </div>
+
+          <div className={styles.mobileMetricsRow}>
+            <div className={styles.mobileMetricCard}>
+              <span className={styles.mobileMetricVal}>50+</span>
+              <span className={styles.mobileMetricLabel}>Factory Trips</span>
+            </div>
+            <div className={styles.mobileMetricCard}>
+              <span className={styles.mobileMetricVal}>2–20mm</span>
+              <span className={styles.mobileMetricLabel}>Twin-Wall PP</span>
+            </div>
+            <div className={styles.mobileMetricCard}>
+              <span className={styles.mobileMetricVal}>75%</span>
+              <span className={styles.mobileMetricLabel}>Space Saved</span>
+            </div>
+          </div>
         </div>
       </motion.div>
 
