@@ -8,7 +8,8 @@ import { ArrowRight } from 'lucide-react';
 import { usePreloader } from '@/context/PreloaderContext';
 import styles from './Hero.module.css';
 
-const HERO_VIDEO_URL = '/notbad.mp4';
+const HERO_VIDEO_AV1_URL = '/notbad.av1.mp4';
+const HERO_VIDEO_FALLBACK_URL = '/notbad.mp4';
 const HERO_POSTER_URL =
   'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg';
 
@@ -152,7 +153,6 @@ export function Hero() {
           isMobileViewport === false && (
             <video
               ref={videoRef}
-              src={HERO_VIDEO_URL}
               poster={HERO_POSTER_URL}
               autoPlay
               muted
@@ -166,7 +166,10 @@ export function Hero() {
               onPlaying={handleVideoReady}
               onError={markReady}
               onTimeUpdate={handleTimeUpdate}
-            />
+            >
+              <source src={HERO_VIDEO_AV1_URL} type='video/mp4; codecs="av01.0.04M.08"' />
+              <source src={HERO_VIDEO_FALLBACK_URL} type="video/mp4" />
+            </video>
           )
         )}
       </motion.div>
@@ -231,7 +234,6 @@ export function Hero() {
               isMobileViewport === true && (
                 <video
                   ref={videoRef}
-                  src={HERO_VIDEO_URL}
                   poster={HERO_POSTER_URL}
                   autoPlay
                   muted
@@ -244,7 +246,10 @@ export function Hero() {
                   onCanPlayThrough={handleVideoReady}
                   onPlaying={handleVideoReady}
                   onError={markReady}
-                />
+                >
+                  <source src={HERO_VIDEO_AV1_URL} type='video/mp4; codecs="av01.0.04M.08"' />
+                  <source src={HERO_VIDEO_FALLBACK_URL} type="video/mp4" />
+                </video>
               )
             )}
             <div className={styles.mobileTickerBar} aria-hidden="true">
