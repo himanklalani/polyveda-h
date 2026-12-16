@@ -11,25 +11,25 @@ const STEPS = [
     num: '01',
     title: 'Design & Sample Building',
     body: 'Send us your part drawing or odd-shaped component. We model a container around it in 3D and cut working physical samples within days before any production run begins.',
-    image: '/capabilities/design_prototyping.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417732/polyveda/capabilities/design-prototyping.jpg',
   },
   {
     num: '02',
     title: 'CNC & Die Cutting',
     body: 'Flatbed die-cutters and CNC routers slice crisp fold lines, locking tabs, and slotted divider inserts aligned to sheet strength so containers hold tall stacking loads.',
-    image: '/capabilities/custom_die_cutting.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417733/polyveda/capabilities/custom-die-cutting.jpg',
   },
   {
     num: '03',
     title: 'Heat-Welded Seams & Sealed Edges',
     body: 'We fuse sheet seams cleanly with heat and pressure, leaving no loose staples or glue to fail when wet. Edge sealing closes open flutes shut to keep out dirt, rinse water, and dust.',
-    image: '/capabilities/ultrasonic_welding.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417735/polyveda/capabilities/heat-welding.jpg',
   },
   {
     num: '04',
     title: 'Screen & Digital Sheet Printing',
     body: 'Crisp screen printing for high-volume routes and full-color digital printing for store displays or barcodes. Primed ink bonds securely through outdoor sun and repeat factory washes.',
-    image: '/capabilities/screen_digital_printing.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417738/polyveda/capabilities/screen-digital-printing.jpg',
   },
 ];
 

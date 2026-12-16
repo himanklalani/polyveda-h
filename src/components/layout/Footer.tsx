@@ -89,7 +89,7 @@ export function Footer() {
       {/* Full-Bleed Miniature Circular Packaging Diorama */}
       <div className={styles.dioramaStage} aria-hidden="true">
         <Image
-          src="/footer-diorama.jpg"
+          src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417723/polyveda/footer-diorama.jpg"
           alt=""
           width={1376}
           height={768}

@@ -20,7 +20,7 @@ const INDUSTRIES = [
       'Our heavy-duty PP crates stack safely without sagging. Paired with CNC-cut dividers and foam inserts, they keep every machined part separated and scratch-free.',
     stat: '50+ trips',
     statLabel: 'Typical multi-trip service life per container',
-    image: '/industries/automotive.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417740/polyveda/industries/automotive.jpg',
   },
   {
     id: 'ecommerce',
@@ -33,7 +33,7 @@ const INDUSTRIES = [
       'Our fold-flat PP totes collapse quickly after unloading to save up to 75% of storage space and glide cleanly across warehouse rollers and racking.',
     stat: 'Up to 75%',
     statLabel: 'Space saved when empty containers fold flat',
-    image: '/industries/ecommerce.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417742/polyveda/industries/ecommerce.jpg',
   },
   {
     id: 'electronics',
@@ -46,7 +46,7 @@ const INDUSTRIES = [
       'Our carbon-blended static-safe PP bins and slotted trays drain static charge smoothly. Heat-sealed borders keep open flutes closed so zero paper dust reaches your components.',
     stat: '10^4 to 10^8 Ω',
     statLabel: 'Tested surface resistance range for static-safe sheets',
-    image: '/products/pp_trays.png',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417756/polyveda/products/pp-trays.jpg',
   },
   {
     id: 'healthcare',
@@ -59,7 +59,7 @@ const INDUSTRIES = [
       'Polyveda polypropylene stays tough from -20°C to +80°C. Containers tolerate damp cold storage and routine washdowns without flaking, peeling, or warping.',
     stat: '-20°C to +80°C',
     statLabel: 'Working temperature range across cold and wash zones',
-    image: '/industries/healthcare.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417744/polyveda/industries/healthcare.jpg',
   },
   {
     id: 'construction',
@@ -72,7 +72,7 @@ const INDUSTRIES = [
       'Our fluted PP floor protection sheets absorb knocks, block wet paint and grout spills, and trim easily with a utility knife so teams reuse them across multiple sites.',
     stat: '0 marks',
     statLabel: 'Non-staining protection tested on marble, tile, and hardwood',
-    image: '/industries/construction.jpg',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417746/polyveda/industries/construction.jpg',
   },
   {
     id: 'logistics',
@@ -85,7 +85,7 @@ const INDUSTRIES = [
       'Switching repeat hub-and-spoke routes to foldable PP crates reduces packaging spend by up to 84% over 50 trips and supports printed barcodes for clean box tracking.',
     stat: 'Up to 84%',
     statLabel: 'Cost savings modeled across 50 factory trips',
-    image: '/products/pp_trunks.png',
+    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417758/polyveda/products/pp-trunks.jpg',
   },
 ];
 

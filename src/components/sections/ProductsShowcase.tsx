@@ -164,7 +164,7 @@ export function ProductsShowcase() {
                   <div className={styles.heroProductWrap}>
                     <div className={styles.productHaloSky} aria-hidden="true" />
                     <Image
-                      src="/products/prod-box.png"
+                      src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417748/polyveda/products/prod-box.png"
                       alt="PP Corrugated Boxes"
                       width={310}
                       height={260}
@@ -218,7 +218,7 @@ export function ProductsShowcase() {
                   <div className={styles.trayProductWrap}>
                     <div className={styles.productHaloMint} aria-hidden="true" />
                     <Image
-                      src="/products/prod-tray.png"
+                      src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417750/polyveda/products/prod-tray.png"
                       alt="Custom PP Trays"
                       width={240}
                       height={180}
@@ -278,7 +278,7 @@ export function ProductsShowcase() {
                   <div className={styles.compactImgWrap}>
                     <div className={styles.productHaloSoft} aria-hidden="true" />
                     <Image
-                      src="/products/prod-crate.png"
+                      src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417752/polyveda/products/prod-crate.png"
                       alt="PP Trunks & Crates"
                       width={190}
                       height={160}
@@ -325,7 +325,7 @@ export function ProductsShowcase() {
                   <div className={styles.compactImgWrap}>
                     <div className={styles.productHaloSoft} aria-hidden="true" />
                     <Image
-                      src="/products/prod-floor-sheet.png"
+                      src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417754/polyveda/products/prod-floor-sheet.png"
                       alt="Floor Protection Sheets"
                       width={190}
                       height={160}
@@ -372,7 +372,7 @@ export function ProductsShowcase() {
                   <div className={styles.compactImgWrap}>
                     <div className={styles.productHaloSoft} aria-hidden="true" />
                     <Image
-                      src="/products/prod-display.png"
+                      src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417755/polyveda/products/prod-display.png"
                       alt="Signage & Retail Displays"
                       width={190}
                       height={160}

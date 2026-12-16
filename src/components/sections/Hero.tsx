@@ -75,7 +75,7 @@ export function Hero() {
       >
         {shouldReduceMotion ? (
           <Image
-            src="/hero-masterpiece.jpg"
+            src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg"
             alt="Polyveda cobalt blue twin-wall polypropylene pallet container, matte grey corrugated crate, fluted sheets, and charcoal conductive ESD tray in a sunlit studio gallery"
             fill
             priority
@@ -87,8 +87,8 @@ export function Hero() {
         ) : (
           <video
             ref={desktopVideoRef}
-            src="/notbad.mp4"
-            poster="/hero-masterpiece.jpg"
+            src="https://res.cloudinary.com/xkeljar3/video/upload/f_auto,q_auto:good,vc_auto/v1797417713/polyveda/videos/hero-reel.mp4"
+            poster="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg"
             autoPlay
             muted
             loop
@@ -153,7 +153,7 @@ export function Hero() {
           <div className={styles.mobilePhotoFrame}>
             {shouldReduceMotion ? (
               <Image
-                src="/hero-masterpiece.jpg"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg"
                 alt="Polyveda twin-wall polypropylene pallet container, corrugated box, sheets, and ESD tray"
                 fill
                 priority
@@ -163,8 +163,8 @@ export function Hero() {
             ) : (
               <video
                 ref={mobileVideoRef}
-                src="/notbad.mp4"
-                poster="/hero-masterpiece.jpg"
+                src="https://res.cloudinary.com/xkeljar3/video/upload/f_auto,q_auto:good,vc_auto/v1797417713/polyveda/videos/hero-reel.mp4"
+                poster="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417719/polyveda/hero-masterpiece.jpg"
                 autoPlay
                 muted
                 loop

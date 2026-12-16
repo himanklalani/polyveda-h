@@ -104,7 +104,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artHeroWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-cost.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417724/polyveda/bento/problem-cost.png"
                 alt=""
                 width={380}
                 height={380}
@@ -130,7 +130,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artCornerWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-stack.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417725/polyveda/bento/problem-stack.png"
                 alt=""
                 width={220}
                 height={220}
@@ -156,7 +156,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artCornerWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-water.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417726/polyveda/bento/problem-water.png"
                 alt=""
                 width={220}
                 height={220}
@@ -182,7 +182,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artWideWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-fold.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417727/polyveda/bento/problem-fold.png"
                 alt=""
                 width={280}
                 height={280}
@@ -208,7 +208,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artCornerWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-dust.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417730/polyveda/bento/problem-dust.png"
                 alt=""
                 width={220}
                 height={220}
@@ -234,7 +234,7 @@ export function KineticFlow() {
             </div>
             <div className={styles.artCornerWrap} aria-hidden="true">
               <Image
-                src="/bento/problem-recycle.png"
+                src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417731/polyveda/bento/problem-recycle.png"
                 alt=""
                 width={220}
                 height={220}

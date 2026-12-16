@@ -18,7 +18,7 @@ export const editorialBlogPosts: EditorialPost[] = [
     category: 'Logistics',
     excerpt:
       'Single-use cartons make sense only when boxes never come back. On repeat supplier and factory routes, twin-wall PP pays for itself fast.',
-    coverImage: '/polyveda_facility.jpg',
+    coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417722/polyveda/polyveda-facility.jpg',
     metaTitle: 'Reusable PP Boxes vs Cardboard Cost Guide | Polyveda',
     metaDescription:
       'Compare repeat factory trips, rain damage, and fold-flat return freight to see when PP boxes cut costs against cardboard.',
@@ -59,7 +59,7 @@ export const editorialBlogPosts: EditorialPost[] = [
     category: 'Engineering',
     excerpt:
       'How corners are joined decides washdown ease, scratch risk for painted parts, and strength on busy conveyor lines.',
-    coverImage: '/capabilities/ultrasonic_welding.jpg',
+    coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417735/polyveda/capabilities/heat-welding.jpg',
     metaTitle: 'Welded Seams vs Rivets in PP Boxes | Polyveda',
     metaDescription:
       'Learn when heat-welded seams outperform metal rivets on reusable polypropylene boxes and divider trays.',
@@ -96,7 +96,7 @@ export const editorialBlogPosts: EditorialPost[] = [
     category: 'Engineering',
     excerpt:
       'Standard plastic holds static charge and cardboard sheds paper fibers. Carbon-blended PP trays drain static safely while keeping pockets dust-free.',
-    coverImage: '/products/pp_trays.png',
+    coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417756/polyveda/products/pp-trays.jpg',
     metaTitle: 'Static-Safe PP Trays for Electronics | Polyveda',
     metaDescription:
       'How static-safe conductive PP trays protect circuit boards and sensors without cardboard dust.',
@@ -132,7 +132,7 @@ export const editorialBlogPosts: EditorialPost[] = [
     category: 'Logistics',
     excerpt:
       'Wooden crates add dead weight, splinters, and moisture risk on shipping lanes. Reinforced twin-wall PP trunks carry up to 500kg cleanly.',
-    coverImage: '/products/pp_trunks.png',
+    coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417758/polyveda/products/pp-trunks.jpg',
     metaTitle: 'PP Trunks vs Wooden Crates for Shipping | Polyveda',
     metaDescription:
       'Compare timber shipping boxes against lightweight, rainproof heavy-duty polypropylene trunks with custom foam interiors.',
@@ -168,7 +168,7 @@ export const editorialBlogPosts: EditorialPost[] = [
     category: 'Sustainability',
     excerpt:
       'Even rugged plastic containers eventually retire. Single-material polypropylene sheets grind down cleanly into fresh industrial resin.',
-    coverImage: '/industries/construction.jpg',
+    coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417746/polyveda/industries/construction.jpg',
     metaTitle: 'How Retired PP Packaging Gets Recycled | Polyveda',
     metaDescription:
       'See how used twin-wall PP boxes and floor protection sheets are sorted, shredded, and extruded into new reusable products.',

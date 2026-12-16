@@ -165,7 +165,7 @@ export default function AboutPage() {
                 description:
                   'One reusable polypropylene container replaces dozens of single-use cartons over its working life. Once worn out, clean PP panels shred and extrude back into fresh sheets.',
                 icon: Recycle,
-                imageSrc: '/polyveda_facility.jpg',
+                imageSrc: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417722/polyveda/polyveda-facility.jpg',
               }}
               item2={{
                 id: 'engineer',
@@ -173,7 +173,7 @@ export default function AboutPage() {
                 description:
                   'Heat-welded seams, custom CNC cutouts, and optional foam inserts keep containers steady across conveyor drops, wash stations, and stacked pallet runs.',
                 icon: Factory,
-                imageSrc: '/capabilities/ultrasonic_welding.jpg',
+                imageSrc: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417735/polyveda/capabilities/heat-welding.jpg',
               }}
             />
           </AnimatedSection>

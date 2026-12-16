@@ -8,11 +8,11 @@ import { Button } from '@/components/ui/Button';
 import styles from './CtaStrip.module.css';
 
 const SHOWCASE_PRODUCTS = [
-  { src: '/products/prod-box.png', label: 'PP Corrugated Boxes · 50+ Trips' },
-  { src: '/products/prod-tray.png', label: 'Custom CNC Trays · Static-Safe' },
-  { src: '/products/prod-crate.png', label: 'Collapsible Crates · 500+ kg' },
-  { src: '/products/prod-floor-sheet.png', label: 'Floor Protection · Reusable' },
-  { src: '/products/prod-display.png', label: 'Display Stands · UV Printed' },
+  { src: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417748/polyveda/products/prod-box.png', label: 'PP Corrugated Boxes · 50+ Trips' },
+  { src: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417750/polyveda/products/prod-tray.png', label: 'Custom CNC Trays · Static-Safe' },
+  { src: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417752/polyveda/products/prod-crate.png', label: 'Collapsible Crates · 500+ kg' },
+  { src: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417754/polyveda/products/prod-floor-sheet.png', label: 'Floor Protection · Reusable' },
+  { src: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417755/polyveda/products/prod-display.png', label: 'Display Stands · UV Printed' },
 ];
 
 export function CtaStrip() {

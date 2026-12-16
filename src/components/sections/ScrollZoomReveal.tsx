@@ -113,7 +113,7 @@ export function ScrollZoomReveal() {
             style={isMobile && !shouldReduceMotion ? { y: mobilePhotoY } : undefined}
           >
             <Image
-              src="/polyveda_facility.jpg"
+              src="https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417722/polyveda/polyveda-facility.jpg"
               alt="Polyveda Automated Manufacturing Facility"
               fill
               sizes="(max-width: 768px) 94vw, 100vw"
@@ -192,7 +192,7 @@ export function ScrollZoomReveal() {
                 <X size={20} />
               </button>
               <video
-                src="/Products_appearing_one_by_one_202606301200.mp4"
+                src="https://res.cloudinary.com/xkeljar3/video/upload/f_auto,q_auto:good,vc_auto/v1797417717/polyveda/videos/showreel.mp4"
                 controls
                 autoPlay
                 playsInline
