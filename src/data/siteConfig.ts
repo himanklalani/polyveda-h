@@ -4,12 +4,15 @@ const envPhone = (process.env.NEXT_PUBLIC_CONTACT_PHONE || '').trim();
 const envWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
 const envStreetAddress = (process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '').trim();
 
+const defaultPhone = '+91 98339 03131';
+const resolvedPhone = envPhone || defaultPhone;
+
 export const SITE_CONFIG = {
   brandName: 'Polyveda',
   baseUrl: 'https://polyveda.com',
-  email: 'sales@polyveda.com',
-  phone: envPhone,
-  whatsappNumber: envWhatsapp || envPhone.replace(/\D/g, ''),
+  email: 'suparshv@polyveda.com',
+  phone: resolvedPhone,
+  whatsappNumber: envWhatsapp || resolvedPhone.replace(/\D/g, ''),
   city: 'Mumbai, India',
   addressLocality: 'Mumbai',
   addressRegion: 'MH',
