@@ -221,6 +221,10 @@ export function Hero() {
         {/* Mobile-Only Framed Exhibition Reel + Flowing Spec Ticker */}
         <div className={styles.mobileHeroShowcase}>
           <div className={styles.mobilePhotoFrame}>
+            <div className={styles.mobileChapterBadge} aria-hidden="true">
+              <span className={styles.sideWingCode}>{chapter.code}</span>
+              <span className={styles.mobileChapterName}>{chapter.name}</span>
+            </div>
             {shouldReduceMotion ? (
               <Image
                 src={HERO_POSTER_URL}
@@ -246,6 +250,7 @@ export function Hero() {
                   onCanPlayThrough={handleVideoReady}
                   onPlaying={handleVideoReady}
                   onError={markReady}
+                  onTimeUpdate={handleTimeUpdate}
                 >
                   <source src={HERO_VIDEO_AV1_URL} type='video/mp4; codecs="av01.0.04M.08"' />
                   <source src={HERO_VIDEO_FALLBACK_URL} type="video/mp4" />
@@ -257,21 +262,6 @@ export function Hero() {
                 <span>50+ Factory Trips · 100% Waterproof PP · Static-Safe Options · Zero Paper Dust · 100% Recyclable</span>
                 <span>50+ Factory Trips · 100% Waterproof PP · Static-Safe Options · Zero Paper Dust · 100% Recyclable</span>
               </div>
-            </div>
-          </div>
-
-          <div className={styles.mobileMetricsRow}>
-            <div className={styles.mobileMetricCard}>
-              <span className={styles.mobileMetricVal}>50+</span>
-              <span className={styles.mobileMetricLabel}>Factory Trips</span>
-            </div>
-            <div className={styles.mobileMetricCard}>
-              <span className={styles.mobileMetricVal}>2–20mm</span>
-              <span className={styles.mobileMetricLabel}>Twin-Wall PP</span>
-            </div>
-            <div className={styles.mobileMetricCard}>
-              <span className={styles.mobileMetricVal}>75%</span>
-              <span className={styles.mobileMetricLabel}>Space Saved</span>
             </div>
           </div>
         </div>
