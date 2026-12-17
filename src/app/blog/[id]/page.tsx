@@ -94,12 +94,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       '@type': 'Article',
       headline: post.title,
       datePublished: post.createdAt,
+      dateModified: post.updatedAt || post.createdAt,
       image: articleImage,
       mainEntityOfPage: articleUrl,
       author: {
         '@type': 'Organization',
-        name: SITE_CONFIG.brandName,
-        url: SITE_CONFIG.baseUrl,
+        name: post.authorRole || 'Polyveda Packaging Team',
+        url: `${SITE_CONFIG.baseUrl}/about`,
       },
       publisher: {
         '@type': 'Organization',
@@ -142,7 +143,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         <div className={styles.container}>
           <div className={styles.metaRow}>
             <span className={styles.dateLine}>
-              {new Date(post.createdAt).toLocaleDateString('en-IN', {
+              {post.authorRole || 'Polyveda Packaging Team'} ·{' '}
+              {new Date(post.updatedAt || post.createdAt).toLocaleDateString('en-IN', {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric',

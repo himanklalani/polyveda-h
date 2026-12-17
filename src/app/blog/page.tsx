@@ -6,13 +6,13 @@ import { editorialBlogPosts } from '@/data/blogPosts';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Factory Notes & Packaging Guides | Polyveda Blog',
+  title: 'PP Packaging Guides & Cost Notes | Polyveda',
   description:
-    'Practical guides on replacing cardboard cartons, heat-sealing plastic boxes, keeping electronics safe, and saving space on empty return trucks.',
+    'Practical guides on replacing cardboard cartons, heat-welding seams, static-safe electronics trays, and saving return truck space.',
   path: '/blog',
 });
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function BlogPage() {
   let dbPosts: typeof editorialBlogPosts = [];

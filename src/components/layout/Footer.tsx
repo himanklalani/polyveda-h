@@ -40,11 +40,12 @@ export function Footer() {
 
             <div className={styles.column}>
               <h3>Industries</h3>
-              <Link href="/industries#automotive">Automotive</Link>
-              <Link href="/industries#electronics">Electronics</Link>
-              <Link href="/industries#ecommerce">E-Commerce</Link>
-              <Link href="/industries#healthcare">Healthcare &amp; Pharma</Link>
-              <Link href="/industries#construction">Construction</Link>
+              <Link href="/industries/automotive">Automotive</Link>
+              <Link href="/industries/electronics">Electronics</Link>
+              <Link href="/industries/ecommerce">E-Commerce</Link>
+              <Link href="/industries/healthcare">Healthcare &amp; Pharma</Link>
+              <Link href="/industries/construction">Construction</Link>
+              <Link href="/industries/logistics">Business Logistics</Link>
             </div>
 
             <div className={styles.column}>

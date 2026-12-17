@@ -3,9 +3,9 @@ import CapabilitiesClient from './CapabilitiesClient';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Manufacturing Process | Die-Cutting & Heat Sealing | Polyveda',
+  title: 'PP Sheet Die-Cutting & Heat Welding | Polyveda',
   description:
-    'Explore how Polyveda turns custom part drawings into prototypes, CNC die-cut trays, heat-sealed boxes, and branded PP displays.',
+    'See how Polyveda turns part drawings into custom sample boxes, CNC-cut trays, heat-welded seams, and printed twin-wall polypropylene sheets.',
   path: '/capabilities',
 });
 

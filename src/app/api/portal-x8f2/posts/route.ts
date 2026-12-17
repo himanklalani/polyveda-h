@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
 import {
@@ -46,6 +47,8 @@ export async function POST(request: Request) {
     }
 
     const newPost = await Post.create(body);
+    revalidatePath('/blog');
+    revalidatePath('/sitemap.xml');
     return NextResponse.json(newPost, { status: 201 });
   } catch (error: unknown) {
     const err = error as { code?: number; message?: string };

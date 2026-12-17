@@ -3,9 +3,9 @@ import ContactClient from './ContactClient';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact & Order a Trial Box | Polyveda',
+  title: 'Request a PP Packaging Quote or Sample | Polyveda',
   description:
-    'Tell Polyveda what you ship and request a sample box, custom tray size, or 50-trip cost estimate.',
+    'Share your box size, part weight, and monthly quantity to request a custom trial box or pricing quote from Polyveda.',
   path: '/contact',
 });
 

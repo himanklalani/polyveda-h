@@ -199,7 +199,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            Zero paper dust. 50+ factory trips.
+            Reusable PP corrugated boxes, trays, and crates. Zero paper dust across 50+ factory trips.
           </motion.p>
 
           <motion.div

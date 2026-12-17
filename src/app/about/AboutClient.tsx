@@ -69,17 +69,17 @@ export default function AboutPage() {
         <div className={styles.container}>
           <motion.h1
             className={styles.heroTitle}
-            initial={{ opacity: 0, y: 48 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.12 }}
+            initial={false}
+            animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
           >
             We build packaging<br />that gets reused.
           </motion.h1>
           <motion.p
             className={styles.heroSub}
-            initial={{ opacity: 0, y: 24 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.28 }}
+            initial={false}
+            animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
           >
             Single-use cardboard works until rain, weight, or daily handling break the box down. Polyveda builds waterproof polypropylene boxes, trays, and crates that stay in service trip after trip.
           </motion.p>
@@ -180,6 +180,48 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Plant & Buying Credibility */}
+      <section className={styles.ppSection}>
+        <div className={styles.container}>
+          <AnimatedSection className={styles.ppGrid}>
+            <motion.div variants={fadeUp} custom={0}>
+              <h2 className={styles.ppHeading}>Direct from our Mumbai plant to your floor</h2>
+            </motion.div>
+            <div className={styles.ppCards}>
+              {[
+                {
+                  label: 'In-House Extrusion & Cutting',
+                  body: 'We extrude 2mm to 20mm twin-wall polypropylene sheet, rout custom divider pockets, and weld seams under one roof in Mumbai.',
+                },
+                {
+                  label: 'Trial Boxes Before Batch Runs',
+                  body: 'Production orders start at 50+ units per box size, and teams can request a custom trial box first to test load fit on pallets.',
+                },
+                {
+                  label: 'Batch Strength Checks',
+                  body: 'Sheet GSM, static-safe surface resistance between 10^4 and 10^8 ohms, and heat-sealed corners are verified on every dispatched run.',
+                },
+                {
+                  label: 'Built for Six Supply Sectors',
+                  body: 'From automotive castings and electronics benches to cold pharma lanes and interior marble protection, containers match real route loads.',
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.label}
+                  className={styles.ppCard}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  onPointerMove={handlePointerSheen}
+                >
+                  <span className={styles.ppCardLabel}>{item.label}</span>
+                  <p className={styles.ppCardBody}>{item.body}</p>
+                </motion.div>
+              ))}
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* Internal Links Strip */}
       <section className={styles.internalLinksSection}>
         <div className={styles.container}>
@@ -192,9 +234,9 @@ export default function AboutPage() {
               <h3>Browse the product range →</h3>
               <p>Boxes, custom slotted trays, heavy-duty crates, floor sheets, and display stands.</p>
             </Link>
-            <Link href="/quality" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
-              <h3>Strength &amp; batch checks →</h3>
-              <p>How we check load strength, sheet flatness, static control, and dimension accuracy.</p>
+            <Link href="/industries" className={styles.internalLinkCard} onPointerMove={handlePointerSheen}>
+              <h3>Explore by industry →</h3>
+              <p>Specs for automotive, electronics, e-commerce, cold storage, construction, and logistics.</p>
             </Link>
           </div>
         </div>

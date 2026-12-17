@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
 import {
@@ -58,6 +59,9 @@ export async function PUT(
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/blog');
+    revalidatePath(`/blog/${updatedPost.slug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json(updatedPost);
   } catch (error: unknown) {
     const err = error as { code?: number; message?: string };
@@ -85,6 +89,8 @@ export async function DELETE(
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/blog');
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ success: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to delete post.';

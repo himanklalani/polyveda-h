@@ -130,7 +130,7 @@ export default function ProductsPage() {
                     <div className={styles.photoFrame}>
                       <Image
                         src={p.image}
-                        alt={p.name}
+                        alt={p.imageAlt}
                         fill
                         sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 45vw"
                         className={styles.productPhoto}
@@ -150,12 +150,12 @@ export default function ProductsPage() {
           <h2 className={styles.relatedHeading}>Industries we serve</h2>
           <p className={styles.relatedSub}>Our PP corrugated packaging is used across six major industrial sectors in India.</p>
           <div className={styles.relatedGrid}>
-            <Link href="/industries#automotive" className={styles.relatedCard}>Automotive</Link>
-            <Link href="/industries#electronics" className={styles.relatedCard}>Electronics &amp; Semiconductor</Link>
-            <Link href="/industries#ecommerce" className={styles.relatedCard}>E-Commerce &amp; Retail</Link>
-            <Link href="/industries#healthcare" className={styles.relatedCard}>Healthcare &amp; Pharma</Link>
-            <Link href="/industries#construction" className={styles.relatedCard}>Construction</Link>
-            <Link href="/industries#logistics" className={styles.relatedCard}>Business Logistics</Link>
+            <Link href="/industries/automotive" className={styles.relatedCard}>Automotive</Link>
+            <Link href="/industries/electronics" className={styles.relatedCard}>Electronics &amp; Semiconductor</Link>
+            <Link href="/industries/ecommerce" className={styles.relatedCard}>E-Commerce &amp; Retail</Link>
+            <Link href="/industries/healthcare" className={styles.relatedCard}>Healthcare &amp; Pharma</Link>
+            <Link href="/industries/construction" className={styles.relatedCard}>Construction</Link>
+            <Link href="/industries/logistics" className={styles.relatedCard}>Business Logistics</Link>
           </div>
         </div>
       </section>

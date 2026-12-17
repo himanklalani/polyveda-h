@@ -12,9 +12,9 @@ const outfit = Outfit({ subsets: ['latin'], variable: '--font-display' });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.baseUrl),
   ...buildMetadata({
-    title: 'Polyveda | Reusable Fluted PP Packaging Boxes & Trays',
+    title: 'Reusable PP Corrugated Boxes & Trays | Polyveda India',
     description:
-      'Polyveda designs and supplies reusable twin-wall fluted polypropylene boxes, custom trays, heavy crates, and protection sheets for 50+ factory trips.',
+      'Reusable twin-wall polypropylene (PP) corrugated boxes, custom trays, heavy crates, and floor sheets built for 50+ factory trips across India.',
     path: '/',
   }),
 };

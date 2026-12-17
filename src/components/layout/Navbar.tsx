@@ -146,135 +146,129 @@ export function Navbar() {
           <span className={styles.mobileBrandText}>Polyveda</span>
         </Link>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.nav
-              ref={menuRef}
-              aria-label="Primary navigation"
-              className={styles.morphedMenu}
-              initial={
-                isMobile
-                  ? { opacity: 0, y: -10, scale: 0.97 }
-                  : { opacity: 0, y: -8, scale: 0.96 }
-              }
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={
-                isMobile
-                  ? { opacity: 0, y: -8, scale: 0.97 }
-                  : { opacity: 0, y: -6, scale: 0.97 }
-              }
-              transition={{ duration: 0.24, ease: MENU_EASE }}
-            >
-              <div className={styles.navLinksWrapper}>
-                {navLinks.map((link, i) => {
-                  const isHovered = hoveredNav === i;
-                  const isActive = pathname === link.url;
-                  return (
-                    <div key={link.url} className={styles.navItemContainer}>
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                        transition={{
-                          duration: 0.22,
-                          delay: 0.03 + i * 0.025,
-                          ease: MENU_EASE,
-                        }}
-                        onMouseEnter={() => setHoveredNav(i)}
-                        onMouseLeave={() => setHoveredNav(null)}
-                        className={styles.navLinkRow}
+        <motion.nav
+          ref={menuRef}
+          aria-label="Primary navigation"
+          aria-hidden={!isOpen}
+          className={`${styles.morphedMenu} ${isOpen ? styles.morphedMenuOpen : ''}`}
+          initial={false}
+          animate={
+            isOpen
+              ? { opacity: 1, y: 0, scale: 1 }
+              : isMobile
+              ? { opacity: 0, y: -8, scale: 0.97 }
+              : { opacity: 0, y: -6, scale: 0.97 }
+          }
+          transition={{ duration: 0.24, ease: MENU_EASE }}
+        >
+          <div className={styles.navLinksWrapper}>
+            {navLinks.map((link, i) => {
+              const isHovered = hoveredNav === i;
+              const isActive = pathname === link.url;
+              return (
+                <div key={link.url} className={styles.navItemContainer}>
+                  <motion.div
+                    initial={false}
+                    animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                    transition={
+                      isOpen
+                        ? { duration: 0.22, delay: 0.03 + i * 0.025, ease: MENU_EASE }
+                        : { duration: 0.12 }
+                    }
+                    onMouseEnter={() => setHoveredNav(i)}
+                    onMouseLeave={() => setHoveredNav(null)}
+                    className={styles.navLinkRow}
+                  >
+                    <motion.div
+                      animate={{
+                        width: isHovered ? 48 : 0,
+                        marginRight: isHovered ? 12 : 0,
+                      }}
+                      transition={{ duration: 0.2, ease: MENU_EASE }}
+                      style={{
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <svg
+                        width="48"
+                        height="31"
+                        viewBox="0 0 105 62"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{ flexShrink: 0, minWidth: '48px' }}
                       >
-                        <motion.div
-                          animate={{
-                            width: isHovered ? 48 : 0,
-                            marginRight: isHovered ? 12 : 0,
-                          }}
-                          transition={{ duration: 0.2, ease: MENU_EASE }}
-                          style={{
-                            overflow: 'hidden',
-                            display: 'flex',
-                            alignItems: 'center',
-                            flexShrink: 0,
-                          }}
-                        >
-                          <svg
-                            width="48"
-                            height="31"
-                            viewBox="0 0 105 62"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            style={{ flexShrink: 0, minWidth: '48px' }}
-                          >
-                            <path
-                              d="M0 31 H103 M73.5 1.5 L103 31 L73.5 60.5"
-                              stroke="var(--color-bg-dark)"
-                              strokeWidth="4"
-                              strokeLinejoin="miter"
-                              strokeLinecap="square"
-                              vectorEffect="non-scaling-stroke"
-                            />
-                          </svg>
-                        </motion.div>
-
-                        <Link
-                          href={link.url}
-                          className={styles.navLink}
-                          aria-current={isActive ? 'page' : undefined}
-                          style={isActive ? { color: 'var(--color-primary)' } : undefined}
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {link.title}
-                        </Link>
-                      </motion.div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className={styles.footerLinksWrapper}>
-                <div className={styles.footerGrid}>
-                  {footerLinks.map((link, i) => {
-                    const isHovered = hoveredFooter === i;
-                    const isActive = pathname === link.url;
-                    return (
-                      <motion.div
-                        key={link.url}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                        transition={{
-                          duration: 0.22,
-                          delay: 0.14 + i * 0.025,
-                          ease: MENU_EASE,
-                        }}
-                        onMouseEnter={() => setHoveredFooter(i)}
-                        onMouseLeave={() => setHoveredFooter(null)}
-                        className={styles.footerLinkContainer}
-                      >
-                        <Link
-                          href={link.url}
-                          className={styles.footerLink}
-                          aria-current={isActive ? 'page' : undefined}
-                          style={isActive ? { color: 'var(--color-primary)' } : undefined}
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {link.title}
-                        </Link>
-                        <motion.div
-                          className={styles.footerHoverLine}
-                          animate={{ scaleX: isHovered ? 1 : 0 }}
-                          initial={{ scaleX: 0 }}
-                          style={{ transformOrigin: 'left' }}
-                          transition={{ duration: 0.18, ease: MENU_EASE }}
+                        <path
+                          d="M0 31 H103 M73.5 1.5 L103 31 L73.5 60.5"
+                          stroke="var(--color-bg-dark)"
+                          strokeWidth="4"
+                          strokeLinejoin="miter"
+                          strokeLinecap="square"
+                          vectorEffect="non-scaling-stroke"
                         />
-                      </motion.div>
-                    );
-                  })}
+                      </svg>
+                    </motion.div>
+
+                    <Link
+                      href={link.url}
+                      className={styles.navLink}
+                      tabIndex={isOpen ? undefined : -1}
+                      aria-current={isActive ? 'page' : undefined}
+                      style={isActive ? { color: 'var(--color-primary)' } : undefined}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                  </motion.div>
                 </div>
-              </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
+              );
+            })}
+          </div>
+
+          <div className={styles.footerLinksWrapper}>
+            <div className={styles.footerGrid}>
+              {footerLinks.map((link, i) => {
+                const isHovered = hoveredFooter === i;
+                const isActive = pathname === link.url;
+                return (
+                  <motion.div
+                    key={link.url}
+                    initial={false}
+                    animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                    transition={
+                      isOpen
+                        ? { duration: 0.22, delay: 0.14 + i * 0.025, ease: MENU_EASE }
+                        : { duration: 0.1 }
+                    }
+                    onMouseEnter={() => setHoveredFooter(i)}
+                    onMouseLeave={() => setHoveredFooter(null)}
+                    className={styles.footerLinkContainer}
+                  >
+                    <Link
+                      href={link.url}
+                      className={styles.footerLink}
+                      tabIndex={isOpen ? undefined : -1}
+                      aria-current={isActive ? 'page' : undefined}
+                      style={isActive ? { color: 'var(--color-primary)' } : undefined}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                    <motion.div
+                      className={styles.footerHoverLine}
+                      animate={{ scaleX: isHovered ? 1 : 0 }}
+                      initial={{ scaleX: 0 }}
+                      style={{ transformOrigin: 'left' }}
+                      transition={{ duration: 0.18, ease: MENU_EASE }}
+                    />
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.nav>
 
         <button
           ref={btnRef}

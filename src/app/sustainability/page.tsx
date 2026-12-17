@@ -3,9 +3,9 @@ import SustainabilityClient from './SustainabilityClient';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Sustainability & Zero-Waste Reuse | Polyveda',
+  title: 'Reusable & Recyclable PP Packaging | Polyveda',
   description:
-    'Replace 50+ single-use cardboard boxes with one recyclable PP container that folds flat on empty trips and remakes into new sheets.',
+    'Replace 50+ single-use cardboard cartons with one recyclable polypropylene box that folds flat on empty return trucks and remakes into new sheets.',
   path: '/sustainability',
 });
 

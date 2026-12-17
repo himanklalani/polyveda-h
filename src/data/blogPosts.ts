@@ -7,8 +7,10 @@ export interface EditorialPost {
   coverImage: string;
   metaTitle: string;
   metaDescription: string;
+  authorRole?: string;
   published: boolean;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export const editorialBlogPosts: EditorialPost[] = [
@@ -21,9 +23,11 @@ export const editorialBlogPosts: EditorialPost[] = [
     coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417722/polyveda/polyveda-facility.jpg',
     metaTitle: 'Reusable PP Boxes vs Cardboard Cost Guide | Polyveda',
     metaDescription:
-      'Compare repeat factory trips, rain damage, and fold-flat return freight to see when PP boxes cut costs against cardboard.',
+      'Compare repeat factory trips, rain resistance, cardboard failure rates, and fold-flat return freight to see when reusable PP boxes cut costs.',
+    authorRole: 'Polyveda Packaging Team',
     published: true,
     createdAt: '2026-11-18T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
     content: `
       <p>Paper cartons are still the practical choice for one-way home deliveries where picking up the empty box costs more than buying a new one. That math flips the moment boxes travel back and forth between suppliers, warehouses, and your assembly plant.</p>
 
@@ -43,7 +47,8 @@ export const editorialBlogPosts: EditorialPost[] = [
 
       <ul class="article-links">
         <li>Explore <a href="/products/pp-corrugated-boxes">PP Corrugated Boxes</a> built for 50+ factory trips</li>
-        <li>See how <a href="/products/pp-trunks-crates">Collapsible PP Trunks & Crates</a> handle heavy loads</li>
+        <li>See how <a href="/products/pp-trunks-crates">Collapsible PP Trunks &amp; Crates</a> handle heavy loads</li>
+        <li>Read how <a href="/industries/logistics">Business Logistics teams</a> cut ongoing carton purchases</li>
       </ul>
 
       <div class="article-cta">
@@ -62,9 +67,11 @@ export const editorialBlogPosts: EditorialPost[] = [
     coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417735/polyveda/capabilities/heat-welding.jpg',
     metaTitle: 'Welded Seams vs Rivets in PP Boxes | Polyveda',
     metaDescription:
-      'Learn when heat-welded seams outperform metal rivets on reusable polypropylene boxes and divider trays.',
+      'Compare heat-welded seams against rivets on twin-wall PP boxes for washdown lines, scratch-free painted trim, and heavy 500kg factory loads.',
+    authorRole: 'Polyveda Packaging Team',
     published: true,
     createdAt: '2026-11-09T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
     content: `
       <p>Extruded twin-wall PP sheets fold cleanly along heat creases, but the way corners are fastened decides how sturdy the box stays over dozens of trips. Most buyers choose between glue, metal rivets, and clean plastic welding.</p>
 
@@ -79,6 +86,8 @@ export const editorialBlogPosts: EditorialPost[] = [
       <p>Open channels along raw sheet edges can collect shop dust or rinse water over time. Sealed borders close those flutes shut so boxes wipe dry cleanly across temperatures from -20°C to +80°C.</p>
 
       <ul class="article-links">
+        <li>Explore <a href="/products/pp-corrugated-boxes">PP Corrugated Boxes</a> with welded, staple-free seams</li>
+        <li>See how <a href="/industries/healthcare">Healthcare &amp; cold storage lines</a> use sealed, wipeable bins</li>
         <li>Read about our <a href="/capabilities">sheet extrusion and seam welding process</a></li>
         <li>Review our <a href="/quality">drop, weight, and batch check methods</a></li>
       </ul>
@@ -97,11 +106,13 @@ export const editorialBlogPosts: EditorialPost[] = [
     excerpt:
       'Standard plastic holds static charge and cardboard sheds paper fibers. Carbon-blended PP trays drain static safely while keeping pockets dust-free.',
     coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417756/polyveda/products/pp-trays.jpg',
-    metaTitle: 'Static-Safe PP Trays for Electronics | Polyveda',
+    metaTitle: 'How Static-Safe PP Trays Protect Circuit Boards | Polyveda',
     metaDescription:
-      'How static-safe conductive PP trays protect circuit boards and sensors without cardboard dust.',
+      'How carbon-blended static-safe twin-wall PP trays drain charge at 10^4 to 10^8 ohms and keep circuit board assembly lines free of paper dust.',
+    authorRole: 'Polyveda Packaging Team',
     published: true,
     createdAt: '2026-10-28T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
     content: `
       <p>Plain plastic is a natural insulator. When circuit boards slide or vibrate inside a standard plastic tray during road transit, friction builds static electricity that can quietly ruin delicate sensors when handled at the assembly station.</p>
 
@@ -116,7 +127,7 @@ export const editorialBlogPosts: EditorialPost[] = [
 
       <ul class="article-links">
         <li>See specs for <a href="/products/custom-pp-trays">Custom PP Trays</a> with static-safe options</li>
-        <li>Explore solutions for <a href="/industries#electronics">Electronics & Semiconductor lines</a></li>
+        <li>Explore solutions for <a href="/industries/electronics">Electronics &amp; Semiconductor lines</a></li>
       </ul>
 
       <div class="article-cta">
@@ -135,9 +146,11 @@ export const editorialBlogPosts: EditorialPost[] = [
     coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417758/polyveda/products/pp-trunks.jpg',
     metaTitle: 'PP Trunks vs Wooden Crates for Shipping | Polyveda',
     metaDescription:
-      'Compare timber shipping boxes against lightweight, rainproof heavy-duty polypropylene trunks with custom foam interiors.',
+      'Compare heavy nailed wooden shipping boxes against lightweight, rainproof twin-wall polypropylene trunks with custom foam interiors up to 500kg.',
+    authorRole: 'Polyveda Packaging Team',
     published: true,
     createdAt: '2026-10-14T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
     content: `
       <p>Moving machined housings or heavy components in nailed wooden crates adds empty weight before a single part goes inside. Timber also swells in damp port weather, leaves loose splinters around finished hardware, and requires bulky disposal at destination docks.</p>
 
@@ -152,7 +165,7 @@ export const editorialBlogPosts: EditorialPost[] = [
 
       <ul class="article-links">
         <li>Inspect <a href="/products/pp-trunks-crates">PP Trunks & Crates</a> load ratings and dimensions</li>
-        <li>See how <a href="/industries#automotive">Automotive supply teams</a> deploy foldable crates</li>
+        <li>See how <a href="/industries/automotive">Automotive supply teams</a> deploy foldable crates</li>
       </ul>
 
       <div class="article-cta">
@@ -171,9 +184,11 @@ export const editorialBlogPosts: EditorialPost[] = [
     coverImage: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417746/polyveda/industries/construction.jpg',
     metaTitle: 'How Retired PP Packaging Gets Recycled | Polyveda',
     metaDescription:
-      'See how used twin-wall PP boxes and floor protection sheets are sorted, shredded, and extruded into new reusable products.',
+      'See how retired twin-wall PP boxes and floor protection sheets are sorted, washed, shredded, and re-extruded into fresh industrial PP sheets.',
+    authorRole: 'Polyveda Packaging Team',
     published: true,
     createdAt: '2026-10-02T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
     content: `
       <p>Reusable boxes last far longer than disposable cartons, yet every container eventually retires after dozens of factory loops or when a product model changes. What happens next depends on how cleanly the container was built.</p>
 
@@ -188,8 +203,9 @@ export const editorialBlogPosts: EditorialPost[] = [
       </ul>
 
       <ul class="article-links">
-        <li>Read our full approach on the <a href="/sustainability">Circular PP Loop</a> page</li>
+        <li>Read our full approach on the <a href="/sustainability">Material Reuse &amp; Recycling</a> page</li>
         <li>Learn more about <a href="/products/floor-protection-sheets">reusable Floor Protection Sheets</a></li>
+        <li>See how <a href="/industries/construction">Construction fit-out crews</a> reuse protective panels across sites</li>
       </ul>
 
       <div class="article-cta">

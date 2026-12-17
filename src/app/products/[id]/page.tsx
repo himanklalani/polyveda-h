@@ -69,21 +69,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         '@type': 'Brand',
         name: SITE_CONFIG.brandName,
       },
+      material: 'Twin-Wall Polypropylene (PP)',
       manufacturer: {
         '@type': 'Organization',
         name: SITE_CONFIG.brandName,
         url: SITE_CONFIG.baseUrl,
       },
-      offers: {
-        '@type': 'Offer',
-        url: productUrl,
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'INR',
-        seller: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.brandName,
-        },
-      },
+      additionalProperty: product.specs.map((spec) => ({
+        '@type': 'PropertyValue',
+        name: spec.label,
+        value: spec.value,
+      })),
     },
     {
       '@context': 'https://schema.org',
@@ -93,6 +89,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_CONFIG.baseUrl}/products` },
         { '@type': 'ListItem', position: 3, name: product.name, item: productUrl },
       ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: product.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
     },
   ];
 
@@ -125,7 +133,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <div className={styles.hudOverlay} />
                 <Image
                   src={product.image}
-                  alt={`${product.name} reusable polypropylene packaging by Polyveda`}
+                  alt={product.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -147,7 +155,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   <span className={styles.idealForLabel}>Ideal for:</span>
                   <div className={styles.idealForTags}>
                     {product.industries.map((ind) => (
-                      <Link key={ind} href={`/industries#${ind}`} className={styles.industryTag}>
+                      <Link key={ind} href={`/industries/${ind}`} className={styles.industryTag}>
                         {INDUSTRY_NAMES[ind] || ind}
                       </Link>
                     ))}
@@ -196,6 +204,32 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+
+          {/* Ordering & Buying Guide */}
+          <div className={styles.buyingPanel}>
+            <h2 className={styles.sectionHeading}>Ordering &amp; Customization</h2>
+            <div className={styles.buyingGrid}>
+              {product.buyingSpecs.map((item) => (
+                <div key={item.label} className={styles.buyingItem}>
+                  <span className={styles.buyingLabel}>{item.label}</span>
+                  <span className={styles.buyingValue}>{item.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Product Questions */}
+          <div className={styles.productFaqBlock}>
+            <h2 className={styles.sectionHeading}>Common Questions About {product.name}</h2>
+            <div className={styles.productFaqGrid}>
+              {product.faqs.map((item) => (
+                <article key={item.question} className={styles.productFaqCard}>
+                  <h3 className={styles.productFaqQuestion}>{item.question}</h3>
+                  <p className={styles.productFaqAnswer}>{item.answer}</p>
+                </article>
+              ))}
             </div>
           </div>
         </div>

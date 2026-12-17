@@ -4,90 +4,33 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { Car, ShoppingCart, Cpu, ShieldPlus, HardHat, Briefcase } from 'lucide-react';
+import { Car, ShoppingCart, Cpu, ShieldPlus, HardHat, Briefcase, LucideIcon } from 'lucide-react';
+import { industriesData } from '@/data/industries';
 import { handlePointerSheen } from '@/lib/pointerSheen';
 import styles from './Industries.module.css';
 
-const INDUSTRIES = [
-  {
-    id: 'automotive',
-    icon: Car,
-    title: 'Automotive',
-    headline: 'Keep heavy metal assemblies safe between vendor plants and assembly lines.',
-    body1:
-      'Engine mounts, gearboxes, and precision brackets are heavy and awkwardly shaped. Cardboard cartons crush under pallet stacks and soak up moisture that puts bare metal at risk of rust.',
-    body2:
-      'Our heavy-duty PP crates stack safely without sagging. Paired with CNC-cut dividers and foam inserts, they keep every machined part separated and scratch-free.',
-    stat: '50+ trips',
-    statLabel: 'Typical multi-trip service life per container',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417740/polyveda/industries/automotive.jpg',
-  },
-  {
-    id: 'ecommerce',
-    icon: ShoppingCart,
-    title: 'E-Commerce & Retail',
-    headline: 'Faster order picking with foldable warehouse totes.',
-    body1:
-      'Cardboard storage bins sag quickly on busy packing belts and leave paper dust across shelves. Every wasted square foot of return space adds hidden freight cost.',
-    body2:
-      'Our fold-flat PP totes collapse quickly after unloading to save up to 75% of storage space and glide cleanly across warehouse rollers and racking.',
-    stat: 'Up to 75%',
-    statLabel: 'Space saved when empty containers fold flat',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417742/polyveda/industries/ecommerce.jpg',
-  },
-  {
-    id: 'electronics',
-    icon: Cpu,
-    title: 'Electronics & Semiconductor',
-    headline: 'Static-safe, dust-free trays for sensitive circuit boards.',
-    body1:
-      'Cardboard boxes shed loose paper fibers that foul assembly benches, while standard plastic trays can build static charges that harm circuit boards and sensors.',
-    body2:
-      'Our carbon-blended static-safe PP bins and slotted trays drain static charge smoothly. Heat-sealed borders keep open flutes closed so zero paper dust reaches your components.',
-    stat: '10^4 to 10^8 Ω',
-    statLabel: 'Tested surface resistance range for static-safe sheets',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417756/polyveda/products/pp-trays.jpg',
-  },
-  {
-    id: 'healthcare',
-    icon: ShieldPlus,
-    title: 'Healthcare & Pharma',
-    headline: 'Washable cold-room containers that do not crack when chilled.',
-    body1:
-      'Rigid brittle plastics split in deep freezers, while paperboard absorbs condensation moisture and softens inside cold trucks.',
-    body2:
-      'Polyveda polypropylene stays tough from -20°C to +80°C. Containers tolerate damp cold storage and routine washdowns without flaking, peeling, or warping.',
-    stat: '-20°C to +80°C',
-    statLabel: 'Working temperature range across cold and wash zones',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417744/polyveda/industries/healthcare.jpg',
-  },
-  {
-    id: 'construction',
-    icon: HardHat,
-    title: 'Construction',
-    headline: 'Guard finished marble, tile, and hardwood during fit-outs.',
-    body1:
-      'Scaffolding feet, ladder legs, paint tins, and dropped hand tools scratch brand-new stone and wood flooring weeks before project handover.',
-    body2:
-      'Our fluted PP floor protection sheets absorb knocks, block wet paint and grout spills, and trim easily with a utility knife so teams reuse them across multiple sites.',
-    stat: '0 marks',
-    statLabel: 'Non-staining protection tested on marble, tile, and hardwood',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417746/polyveda/industries/construction.jpg',
-  },
-  {
-    id: 'logistics',
-    icon: Briefcase,
-    title: 'Business Logistics',
-    headline: 'Replace weekly carton purchases with one reusable fleet.',
-    body1:
-      'The real drain is buying new disposable cardboard every single week and baling torn cartons at the dock.',
-    body2:
-      'Switching repeat hub-and-spoke routes to foldable PP crates reduces packaging spend by up to 84% over 50 trips and supports printed barcodes for clean box tracking.',
-    stat: 'Up to 84%',
-    statLabel: 'Cost savings modeled across 50 factory trips',
-    image: 'https://res.cloudinary.com/xkeljar3/image/upload/f_auto,q_auto/v1797417758/polyveda/products/pp-trunks.jpg',
-  },
-];
+const ICON_BY_SLUG: Record<string, LucideIcon> = {
+  automotive: Car,
+  ecommerce: ShoppingCart,
+  electronics: Cpu,
+  healthcare: ShieldPlus,
+  construction: HardHat,
+  logistics: Briefcase,
+};
+
+const INDUSTRIES = industriesData.map((sector) => ({
+  id: sector.slug,
+  slug: sector.slug,
+  icon: ICON_BY_SLUG[sector.slug] || Briefcase,
+  title: sector.name,
+  headline: sector.subheadline,
+  body1: sector.body1,
+  body2: sector.body2,
+  stat: sector.stat,
+  statLabel: sector.statLabel,
+  image: sector.image,
+  imageAlt: sector.imageAlt,
+}));
 
 export default function IndustriesPage() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -107,27 +50,27 @@ export default function IndustriesPage() {
         <div className={styles.container}>
           <motion.h1
             className={styles.heroTitle}
-            initial={{ opacity: 0, y: 48 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.14 }}
+            initial={false}
+            animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            Six sectors.<br />Built for repeat use.
+            Reusable packaging<br />by industry.
           </motion.h1>
 
           <motion.p
             className={styles.heroSub}
-            initial={{ opacity: 0, y: 24 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.28 }}
+            initial={false}
+            animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
           >
             Twin-wall polypropylene adapts across factory floors, chilled rooms, electronics benches, and active construction sites because cardboard breaks wherever weight, water, or reuse enter the picture.
           </motion.p>
 
           <nav className={styles.sectorJumpRow} aria-label="Sector directory">
             {INDUSTRIES.map((ind) => (
-              <a key={ind.id} href={`#${ind.id}`} className={styles.sectorJumpPill}>
+              <Link key={ind.id} href={`/industries/${ind.slug}`} className={styles.sectorJumpPill}>
                 {ind.title}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -220,6 +163,10 @@ export default function IndustriesPage() {
                       <span className={styles.statVal}>{ind.stat}</span>
                       <span className={styles.statLabel}>{ind.statLabel}</span>
                     </div>
+
+                    <Link href={`/industries/${ind.slug}`} className={styles.sectorDetailLink}>
+                      Explore {ind.title} packaging specs →
+                    </Link>
                   </div>
                 </div>
               );

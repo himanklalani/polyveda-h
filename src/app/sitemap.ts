@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { productsData } from '@/data/products';
+import { industriesData } from '@/data/industries';
 import { editorialBlogPosts } from '@/data/blogPosts';
 import { SITE_CONFIG } from '@/data/siteConfig';
 import dbConnect from '@/lib/mongoose';
 import { Post } from '@/models/Post';
 
-const STATIC_LAST_MODIFIED = new Date('2026-12-15T00:00:00.000Z');
+const STATIC_LAST_MODIFIED = new Date('2026-12-17T00:00:00.000Z');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -28,6 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: 'monthly' as const,
     priority: route === '' ? 1 : route === '/products' || route === '/industries' ? 0.9 : 0.8,
+  }));
+
+  const dynamicIndustryRoutes = industriesData.map((sector) => ({
+    url: `${baseUrl}/industries/${sector.slug}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
   }));
 
   const dynamicProductRoutes = productsData.map((product) => ({
@@ -74,5 +82,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return [...staticRoutes, ...dynamicProductRoutes, ...blogEntries];
+  return [...staticRoutes, ...dynamicIndustryRoutes, ...dynamicProductRoutes, ...blogEntries];
 }

@@ -256,6 +256,28 @@
   color: var(--color-text-dark);
 }
 
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 10px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.cardLink:hover {
+  transform: translateX(3px);
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* Accent line */
 .accentLine {
   position: absolute;
@@ -321,6 +343,7 @@
 @media (max-width: 768px) {
   .carouselTrack {
     height: 340px;
+    overflow-x: clip;
   }
 
   .card3d {

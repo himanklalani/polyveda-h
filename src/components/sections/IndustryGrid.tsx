@@ -239,6 +239,14 @@ function CoverFlowCard({
         <div className={styles.cardBody}>
           <h3 className={styles.cardTitle}>{ind.title}</h3>
           <p className={styles.cardDesc}>{ind.desc}</p>
+          <Link
+            href={`/industries/${ind.id}`}
+            className={styles.cardLink}
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            Explore specs →
+          </Link>
         </div>
 
         <div className={styles.accentLine} aria-hidden />

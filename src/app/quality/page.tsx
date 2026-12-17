@@ -3,9 +3,9 @@ import QualityClient from './QualityClient';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Quality & Batch Testing | Polyveda',
+  title: 'PP Box Strength & Batch Testing | Polyveda',
   description:
-    'How Polyveda checks sheet thickness, static safety, crush load, and heat-sealed seams before boxes reach your floor.',
+    'How Polyveda tests sheet thickness, static-safe trays, stacking weight, and heat-welded seams before boxes ship to your factory floor.',
   path: '/quality',
 });
 

@@ -3,9 +3,9 @@ import AboutClient from './AboutClient';
 import { buildMetadata } from '@/data/siteConfig';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About Polyveda | Fluted PP Packaging Manufacturer',
+  title: 'About Polyveda | Twin-Wall PP Packaging Manufacturer',
   description:
-    'Learn how Polyveda builds reusable, waterproof fluted plastic boxes, trays, and heavy crates designed to outlast single-use cardboard.',
+    'Learn how Polyveda builds waterproof, reusable twin-wall polypropylene boxes, custom trays, and heavy crates made to outlast cardboard.',
   path: '/about',
 });
 

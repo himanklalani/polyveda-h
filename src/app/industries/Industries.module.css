@@ -386,6 +386,30 @@
   text-transform: uppercase;
 }
 
+.sectorDetailLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 2px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: #0066fa;
+  text-decoration: none;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+.sectorDetailLink:hover {
+  color: #0052cc;
+  transform: translateX(3px);
+}
+
+.sectorDetailLink:focus-visible {
+  outline: 2px solid #0066fa;
+  outline-offset: 2px;
+}
+
 /* ── Closing Carbon Anchor CTA ── */
 .cta {
   position: relative;

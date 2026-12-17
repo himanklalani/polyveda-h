@@ -33,12 +33,15 @@ async function dbConnect() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      serverSelectionTimeoutMS: 2000,
+      connectTimeoutMS: 2500,
     };
 
     cached.promise = mongoose
       .connect(MONGODB_URI, opts)
       .then((m) => m)
       .catch(() => {
+        cached!.promise = null;
         console.warn('MongoDB Connection failed (expected if local DB is not running).');
         return null;
       });
